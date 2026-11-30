@@ -281,16 +281,9 @@
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
                                     <a href="{{ route('jenis-laporan.index') }}"
-                                        class="nav-link {{ request()->routeIs('jenis-laporan.*') || request()->is('admin/jenis-laporan*') ? 'active' : '' }}">
+                                        class="nav-link {{ request()->routeIs('jenis-laporan.*') || request()->is('admin/jenis-laporan*') || request()->routeIs('admin.investor.ringkasan-kinerja.*') || request()->is('admin/investor/ringkasan-kinerja*') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
                                         <p>Laporan Keuangan</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('admin.investor.ringkasan-kinerja.index') }}"
-                                        class="nav-link {{ request()->routeIs('admin.investor.ringkasan-kinerja.*') || request()->is('admin/investor/ringkasan-kinerja*') ? 'active' : '' }}">
-                                        <i class="far fa-circle nav-icon text-info"></i>
-                                        <p>Ringkasan Kinerja 5 Thn</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">

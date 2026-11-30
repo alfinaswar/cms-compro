@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\JenisLaporanKeuangan;
 use App\Models\LaporanKeuanganDetail;
+use App\Models\RingkasanKinerjaPos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -27,6 +28,9 @@ class JenisLaporanKeuanganController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('JumlahDokumen', function ($row) {
+                    if ($row->Slug === 'financial-highlight') {
+                        return '<span class="badge badge-info">' . RingkasanKinerjaPos::count() . ' Pos</span>';
+                    }
                     $count = $row->allDetails()->count();
                     return '<span class="badge badge-info">' . $count . ' Dokumen</span>';
                 })
@@ -41,6 +45,13 @@ class JenisLaporanKeuanganController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $btn = '<div class="btn-group btn-group-sm">';
+                    if ($row->Slug === 'financial-highlight') {
+                        if (auth()->user()->can('investor.view')) {
+                            $btn .= '<a href="' . route('admin.investor.ringkasan-kinerja.index') . '" class="btn btn-info" title="Lihat Ringkasan Kinerja 5 Thn"><i class="fa fa-eye"></i></a>';
+                        }
+                        $btn .= '</div>';
+                        return $btn;
+                    }
                     if (auth()->user()->can('investor.edit')) {
                         $btn .= '<a href="' . route('jenis-laporan.edit', $row->id) . '" class="btn btn-warning" title="Edit"><i class="fa fa-edit"></i></a>';
                     }

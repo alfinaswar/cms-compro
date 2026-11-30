@@ -18,9 +18,6 @@
     <section class="content">
         <div class="row mb-3">
             <div class="col d-flex justify-content-end">
-                <a class="btn btn-info mr-2 shadow-sm" href="{{ route('admin.investor.ringkasan-kinerja.index') }}">
-                    <i class="fas fa-chart-column mr-2"></i> Kelola Ringkasan Kinerja (5 Thn)
-                </a>
                 @can('investor.create')
                     <a class="btn btn-primary" href="{{ route('jenis-laporan.create') }}">
                         <i class="fa fa-plus mr-2"></i> Tambah Jenis Laporan

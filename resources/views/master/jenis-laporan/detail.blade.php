@@ -38,213 +38,128 @@
     $years = $details->map(function($item) {
         return $item->TahunPeriode ? $item->TahunPeriode->format('Y') : null;
     })->filter()->unique()->sortDesc();
+    $isProspektus = \Illuminate\Support\Str::contains(strtolower($jenis->Slug ?? ''), 'prospe');
+    $isAnnual = \Illuminate\Support\Str::contains(strtolower($jenis->Slug ?? ''), 'annual');
+    $isQuarterly = \Illuminate\Support\Str::contains(strtolower($jenis->Slug ?? ''), 'quarter');
 @endphp
 
         <div class="row">
             <div class="col-12">
-                <div class="card card-primary card-outline card-outline-tabs shadow-sm">
-                    <!-- HEADER INFO & PENCARIAN -->
-                    <div class="card-header p-0 border-bottom-0">
-                        <div class="d-flex justify-content-between align-items-center p-3 bg-white border-bottom flex-wrap">
+                <div class="card card-primary card-outline shadow-sm">
+                    <!-- HEADER INFO, FILTER TAHUN DROPDOWN & PENCARIAN -->
+                    <div class="card-header bg-white">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: 0.75rem;">
                             <h3 class="card-title my-1">
                                 <span class="badge badge-{{ $jenis->WarnaBadge }} mr-2">
                                     <i class="fa {{ $jenis->IconKategori }}"></i> {{ $jenis->NamaJenis }}
                                 </span>
                                 <small class="text-muted ml-1">{{ $jenis->Deskripsi }}</small>
                             </h3>
-                            <div class="card-tools ml-auto my-1" style="min-width: 250px;">
-                                <div class="input-group input-group-sm">
-                                    <input type="text" id="searchDokumen" class="form-control" placeholder="Cari judul atau deskripsi...">
-                                    <div class="input-group-append">
-                                        <span class="input-group-text"><i class="fa fa-search"></i></span>
-                                    </div>
-                                </div>
+                            <div class="d-flex align-items-center ml-auto flex-wrap" style="gap: 0.5rem;">
+                                <select id="filterTahunAdmin" class="form-control form-control-sm" style="width: 190px;">
+                                    <option value="">Semua Tahun ({{ $details->count() }})</option>
+                                    @foreach($years as $yr)
+                                        @php
+                                            $yrCount = $details->filter(fn($d) => $d->TahunPeriode && $d->TahunPeriode->format('Y') == $yr)->count();
+                                        @endphp
+                                        <option value="{{ $yr }}">{{ $yr }} ({{ $yrCount }})</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
-
-                        <!-- NAVIGATION TABS TAHUN -->
-                        <ul class="nav nav-tabs px-3 pt-2" id="yearTabs" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link active font-weight-bold" id="tab-all-link" data-toggle="pill" href="#tab-all" role="tab">
-                                    <i class="fa fa-layer-group mr-1"></i> Semua Tahun
-                                    <span class="badge badge-secondary ml-1">{{ $details->count() }}</span>
-                                </a>
-                            </li>
-                            @foreach($years as $yr)
-                                <li class="nav-item">
-                                    <a class="nav-link font-weight-bold" id="tab-{{ $yr }}-link" data-toggle="pill" href="#tab-{{ $yr }}" role="tab">
-                                        <i class="fa fa-calendar-alt mr-1"></i> {{ $yr }}
-                                        <span class="badge badge-info ml-1">{{ $details->filter(fn($d) => $d->TahunPeriode && $d->TahunPeriode->format('Y') == $yr)->count() }}</span>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
                     </div>
 
-                    <div class="card-body p-0">
-                        <div class="tab-content" id="yearTabsContent">
-                            <!-- TAB SEMUA TAHUN -->
-                            <div class="tab-pane fade show active" id="tab-all" role="tabpanel">
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-hover mb-0" style="width: 100%;">
-                                        <thead class="bg-light">
-                                            <tr>
-                                                <th style="width: 5%" class="text-center">#</th>
-                                                <th style="width: 30%">Judul Dokumen</th>
-                                                <th style="width: 12%" class="text-center">Tahun</th>
-                                                <th style="width: 8%" class="text-center">Bahasa</th>
-                                                <th style="width: 10%" class="text-center">File Size</th>
-                                                <th style="width: 10%" class="text-center">Download</th>
-                                                <th style="width: 8%" class="text-center">Status</th>
-                                                <th style="width: 17%" class="text-center">Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse($details as $i => $item)
-                                            <tr>
-                                                <td class="text-center">{{ $i + 1 }}</td>
-                                                <td>
-                                                    <strong>{{ $item->Judul }}</strong>
-                                                    @if($item->Deskripsi)
-                                                        <br><small class="text-muted">{{ Str::limit($item->Deskripsi, 60) }}</small>
-                                                    @endif
-                                                </td>
-                                                <td class="text-center">{{ $item->TahunPeriode ? $item->TahunPeriode->format('Y') : '-' }}</td>
-                                                <td class="text-center"><span class="badge badge-secondary">{{ $item->Bahasa }}</span></td>
-                                                <td class="text-center"><small>{{ $item->FileSize }} MB</small></td>
-                                                <td class="text-center"><i class="fa fa-download text-muted"></i> {{ $item->JumlahDownload }}</td>
-                                                <td class="text-center">
-                                                    @if($item->Status == 'Aktif')
-                                                        <span class="badge badge-success">Aktif</span>
-                                                    @else
-                                                        <span class="badge badge-danger">Nonaktif</span>
-                                                    @endif
-                                                </td>
-                                                <td class="text-center">
-                                                    <div class="btn-group btn-group-sm">
-                                                        @can('investor.edit')
-                                                            <button class="btn btn-warning btn-edit-detail"
-                                                                    data-id="{{ $item->id }}"
-                                                                    data-judul="{{ $item->Judul }}"
-                                                                    data-deskripsi="{{ $item->Deskripsi }}"
-                                                                    data-tahun="{{ $item->TahunPeriode ? $item->TahunPeriode->format('Y-m-d') : '' }}"
-                                                                    data-bahasa="{{ $item->Bahasa }}"
-                                                                    data-urutan="{{ $item->Urutan }}"
-                                                                    data-status="{{ $item->Status }}"
-                                                                    title="Edit">
-                                                                <i class="fa fa-edit"></i>
-                                                            </button>
-                                                        @endcan
-                                                        <a href="{{ route('laporan.download', $item->id) }}" class="btn btn-info" title="Download">
-                                                            <i class="fa fa-download"></i>
-                                                        </a>
-                                                        @can('investor.delete')
-                                                            <button class="btn btn-danger btn-delete-detail"
-                                                                    data-id="{{ $item->id }}"
-                                                                    data-judul="{{ $item->Judul }}"
-                                                                    title="Hapus">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        @endcan
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="8" class="text-center text-muted py-4">
-                                                    <i class="fa fa-folder-open fa-2x mb-2"></i><br>
-                                                    Belum ada dokumen dalam kategori ini.
-                                                </td>
-                                            </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <!-- TAB PER TAHUN -->
-                            @foreach($years as $yr)
-                                @php
-                                    $yearDetails = $details->filter(fn($d) => $d->TahunPeriode && $d->TahunPeriode->format('Y') == $yr);
-                                @endphp
-                                <div class="tab-pane fade" id="tab-{{ $yr }}" role="tabpanel">
-                                    <div class="table-responsive">
-                                        <table class="table table-bordered table-hover mb-0" style="width: 100%;">
-                                            <thead class="bg-light">
-                                                <tr>
-                                                    <th style="width: 5%" class="text-center">#</th>
-                                                    <th style="width: 30%">Judul Dokumen</th>
-                                                    <th style="width: 12%" class="text-center">Tahun</th>
-                                                    <th style="width: 8%" class="text-center">Bahasa</th>
-                                                    <th style="width: 10%" class="text-center">File Size</th>
-                                                    <th style="width: 10%" class="text-center">Download</th>
-                                                    <th style="width: 8%" class="text-center">Status</th>
-                                                    <th style="width: 17%" class="text-center">Aksi</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @forelse($yearDetails as $idx => $item)
-                                                <tr>
-                                                    <td class="text-center">{{ $loop->iteration }}</td>
-                                                    <td>
-                                                        <strong>{{ $item->Judul }}</strong>
-                                                        @if($item->Deskripsi)
-                                                            <br><small class="text-muted">{{ Str::limit($item->Deskripsi, 60) }}</small>
-                                                        @endif
-                                                    </td>
-                                                    <td class="text-center">{{ $yr }}</td>
-                                                    <td class="text-center"><span class="badge badge-secondary">{{ $item->Bahasa }}</span></td>
-                                                    <td class="text-center"><small>{{ $item->FileSize }} MB</small></td>
-                                                    <td class="text-center"><i class="fa fa-download text-muted"></i> {{ $item->JumlahDownload }}</td>
-                                                    <td class="text-center">
-                                                        @if($item->Status == 'Aktif')
-                                                            <span class="badge badge-success">Aktif</span>
-                                                        @else
-                                                            <span class="badge badge-danger">Nonaktif</span>
-                                                        @endif
-                                                    </td>
-                                                    <td class="text-center">
-                                                        <div class="btn-group btn-group-sm">
-                                                            @can('investor.edit')
-                                                                <button class="btn btn-warning btn-edit-detail"
-                                                                        data-id="{{ $item->id }}"
-                                                                        data-judul="{{ $item->Judul }}"
-                                                                        data-deskripsi="{{ $item->Deskripsi }}"
-                                                                        data-tahun="{{ $item->TahunPeriode ? $item->TahunPeriode->format('Y-m-d') : '' }}"
-                                                                        data-bahasa="{{ $item->Bahasa }}"
-                                                                        data-urutan="{{ $item->Urutan }}"
-                                                                        data-status="{{ $item->Status }}"
-                                                                        title="Edit">
-                                                                    <i class="fa fa-edit"></i>
-                                                                </button>
-                                                            @endcan
-                                                            <a href="{{ route('laporan.download', $item->id) }}" class="btn btn-info" title="Download">
-                                                                <i class="fa fa-download"></i>
-                                                            </a>
-                                                            @can('investor.delete')
-                                                                <button class="btn btn-danger btn-delete-detail"
-                                                                        data-id="{{ $item->id }}"
-                                                                        data-judul="{{ $item->Judul }}"
-                                                                        title="Hapus">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </button>
-                                                            @endcan
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                @empty
-                                                <tr>
-                                                    <td colspan="8" class="text-center text-muted py-4">
-                                                        <i class="fa fa-folder-open fa-2x mb-2"></i><br>
-                                                        Belum ada dokumen untuk tahun {{ $yr }}.
-                                                    </td>
-                                                </tr>
-                                                @endforelse
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            @endforeach
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="tableDokumen" class="table table-bordered table-striped table-hover" style="width: 100%;">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th style="width: 5%" class="text-center">#</th>
+                                        @if($isAnnual)
+                                            <th style="width: 7%" class="text-center">Cover</th>
+                                        @endif
+                                        <th>Judul Dokumen</th>
+                                        <th style="width: 10%" class="text-center">Tahun</th>
+                                        <th style="width: 8%" class="text-center">Bahasa</th>
+                                        <th style="width: 10%" class="text-center">File Size</th>
+                                        <th style="width: 10%" class="text-center">Download</th>
+                                        <th style="width: 8%" class="text-center">Status</th>
+                                        <th style="width: 16%" class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($details as $i => $item)
+                                    @php
+                                        $itemYear = $item->TahunPeriode ? $item->TahunPeriode->format('Y') : '';
+                                    @endphp
+                                    <tr data-year="{{ $itemYear }}">
+                                        <td class="text-center">{{ $i + 1 }}</td>
+                                        @if($isAnnual)
+                                            <td class="text-center">
+                                                @if($item->PathCover)
+                                                    <img src="{{ asset('storage/' . $item->PathCover) }}" alt="Cover {{ $itemYear }}"
+                                                         class="img-thumbnail" style="width: 40px; height: 54px; object-fit: cover;">
+                                                @else
+                                                    <span class="badge badge-light border text-muted" title="Cover 3D Default">
+                                                        <i class="fa fa-book"></i>
+                                                    </span>
+                                                @endif
+                                            </td>
+                                        @endif
+                                        <td>
+                                            <strong>{{ $item->Judul }}</strong>
+                                            @if($isQuarterly && $item->LabelStatus)
+                                                <span class="badge badge-info ml-1">{{ $item->LabelStatus }}</span>
+                                            @endif
+                                            @if($item->Deskripsi)
+                                                <br><small class="text-muted">{{ Str::limit($item->Deskripsi, 60) }}</small>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">{{ $itemYear ?: '-' }}</td>
+                                        <td class="text-center"><span class="badge badge-secondary">{{ $item->Bahasa }}</span></td>
+                                        <td class="text-center"><small>{{ $item->FileSize }} MB</small></td>
+                                        <td class="text-center"><i class="fa fa-download text-muted"></i> {{ $item->JumlahDownload }}</td>
+                                        <td class="text-center">
+                                            @if($item->Status == 'Aktif')
+                                                <span class="badge badge-success">Aktif</span>
+                                            @else
+                                                <span class="badge badge-danger">Nonaktif</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-sm">
+                                                @can('investor.edit')
+                                                    <button class="btn btn-warning btn-edit-detail"
+                                                            data-id="{{ $item->id }}"
+                                                            data-judul="{{ $item->Judul }}"
+                                                            data-deskripsi="{{ $item->Deskripsi }}"
+                                                            data-tahun="{{ $item->TahunPeriode ? $item->TahunPeriode->format('Y-m-d') : '' }}"
+                                                            data-bahasa="{{ $item->Bahasa }}"
+                                                            data-label="{{ $item->LabelStatus }}"
+                                                            data-urutan="{{ $item->Urutan }}"
+                                                            data-status="{{ $item->Status }}"
+                                                            data-cover="{{ $item->PathCover ? asset('storage/' . $item->PathCover) : '' }}"
+                                                            title="Edit">
+                                                        <i class="fa fa-edit"></i>
+                                                    </button>
+                                                @endcan
+                                                <a href="{{ route('laporan.download', $item->id) }}" class="btn btn-info" title="Download">
+                                                    <i class="fa fa-download"></i>
+                                                </a>
+                                                @can('investor.delete')
+                                                    <button class="btn btn-danger btn-delete-detail"
+                                                            data-id="{{ $item->id }}"
+                                                            data-judul="{{ $item->Judul }}"
+                                                            title="Hapus">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -272,32 +187,50 @@
                             <textarea name="Deskripsi" class="form-control" rows="2"></textarea>
                         </div>
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
                                 <div class="form-group">
                                     <label>Tahun Periode <span class="text-danger">*</span></label>
                                     <input type="date" name="TahunPeriode" class="form-control" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
                                 <div class="form-group">
                                     <label>Bahasa <span class="text-danger">*</span></label>
                                     <select name="Bahasa" class="form-control" required>
                                         <option value="ID">Indonesia</option>
                                         <option value="EN">English</option>
                                     </select>
+                                    <small class="text-muted">Unggah 1 dokumen per bahasa (ID &amp; EN terpisah).</small>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label>Urutan</label>
-                                    <input type="number" name="Urutan" class="form-control" value="0" min="0">
+                            @if ($isProspektus)
+                                <input type="hidden" name="Urutan" value="0">
+                            @else
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Urutan</label>
+                                        <input type="number" name="Urutan" class="form-control" value="0" min="0">
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
-                        <div class="form-group">
-                            <label>Upload File <span class="text-danger">*</span></label>
-                            <input type="file" name="PathFile" class="form-control" accept=".pdf,.xlsx,.xls,.doc,.docx" required>
-                            <small class="text-muted">PDF, Excel, Word. Maksimal 10MB.</small>
+                        <div class="row">
+                            <div class="{{ $isAnnual ? 'col-md-6' : 'col-12' }}">
+                                <div class="form-group">
+                                    <label>Upload File <span class="text-danger">*</span></label>
+                                    <input type="file" name="PathFile" class="form-control" accept=".pdf,.xlsx,.xls,.doc,.docx" required>
+                                    <small class="text-muted">PDF, Excel, Word. Maksimal 10MB.</small>
+                                </div>
+                            </div>
+                            @if($isAnnual)
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Cover Laporan (Opsional)</label>
+                                        <input type="file" name="PathCover" class="form-control" accept="image/jpeg,image/png,image/webp">
+                                        <small class="text-muted">JPG/PNG/WEBP, maks. 3MB (rasio portrait).</small>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                         <div class="form-group">
                             <label>Status</label>
@@ -306,6 +239,14 @@
                                 <option value="Nonaktif">Nonaktif</option>
                             </select>
                         </div>
+                        @if($isQuarterly)
+                            <div class="form-group">
+                                <label>Label Status Laporan (Audit / Review / dlsb)</label>
+                                <input type="text" name="LabelStatus" class="form-control" list="labelStatusOptions"
+                                       placeholder="Contoh: Audit, Review, Unaudited">
+                                <small class="text-muted">Tampil sebagai badge pada kartu laporan triwulanan (kosongkan untuk default).</small>
+                            </div>
+                        @endif
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
@@ -337,32 +278,50 @@
                             <textarea name="Deskripsi" id="edit_Deskripsi" class="form-control" rows="2"></textarea>
                         </div>
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
                                 <div class="form-group">
                                     <label>Tahun Periode <span class="text-danger">*</span></label>
                                     <input type="date" name="TahunPeriode" id="edit_TahunPeriode" class="form-control" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
                                 <div class="form-group">
                                     <label>Bahasa <span class="text-danger">*</span></label>
                                     <select name="Bahasa" id="edit_Bahasa" class="form-control" required>
                                         <option value="ID">Indonesia</option>
                                         <option value="EN">English</option>
                                     </select>
+                                    <small class="text-muted">Unggah 1 dokumen per bahasa (ID &amp; EN terpisah).</small>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label>Urutan</label>
-                                    <input type="number" name="Urutan" id="edit_Urutan" class="form-control" min="0">
+                            @if ($isProspektus)
+                                <input type="hidden" name="Urutan" id="edit_Urutan" value="0">
+                            @else
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Urutan</label>
+                                        <input type="number" name="Urutan" id="edit_Urutan" class="form-control" min="0">
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
-                        <div class="form-group">
-                            <label>Ganti File (Opsional)</label>
-                            <input type="file" name="PathFile" class="form-control" accept=".pdf,.xlsx,.xls,.doc,.docx">
-                            <small class="text-muted">Kosongkan jika tidak ingin mengganti file.</small>
+                        <div class="row">
+                            <div class="{{ $isAnnual ? 'col-md-6' : 'col-12' }}">
+                                <div class="form-group">
+                                    <label>Ganti File (Opsional)</label>
+                                    <input type="file" name="PathFile" class="form-control" accept=".pdf,.xlsx,.xls,.doc,.docx">
+                                    <small class="text-muted">Kosongkan jika tidak ingin mengganti file.</small>
+                                </div>
+                            </div>
+                            @if($isAnnual)
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Ganti Cover Laporan (Opsional)</label>
+                                        <input type="file" name="PathCover" class="form-control" accept="image/jpeg,image/png,image/webp">
+                                        <div id="edit_cover_preview" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                         <div class="form-group">
                             <label>Status</label>
@@ -371,6 +330,14 @@
                                 <option value="Nonaktif">Nonaktif</option>
                             </select>
                         </div>
+                        @if($isQuarterly)
+                            <div class="form-group">
+                                <label>Label Status Laporan (Audit / Review / dlsb)</label>
+                                <input type="text" name="LabelStatus" id="edit_LabelStatus" class="form-control" list="labelStatusOptions"
+                                       placeholder="Contoh: Audit, Review, Unaudited">
+                                <small class="text-muted">Tampil sebagai badge pada kartu laporan triwulanan (kosongkan untuk default).</small>
+                            </div>
+                        @endif
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
@@ -382,6 +349,15 @@
             </div>
         </div>
     </div>
+
+    @if($isQuarterly)
+        <datalist id="labelStatusOptions">
+            <option value="Audit">
+            <option value="Review">
+            <option value="Unaudited">
+            <option value="Limited Review">
+        </datalist>
+    @endif
 @endsection
 
 @push('scripts')
@@ -394,40 +370,41 @@
     <script>
         $(document).ready(function() {
             // ==========================================
-            // ✅ 1. FITUR PENCARIAN DOKUMEN (REAL-TIME)
+            // ✅ 1. DATATABLES + FILTER TAHUN DROPDOWN
             // ==========================================
-            $('#searchDokumen').on('keyup', function() {
-                var value = $(this).val().toLowerCase();
-                var visibleCount = 0;
+            var tahunColIdx = {{ $isAnnual ? 3 : 2 }};
+            var nonOrderableCols = {{ $isAnnual ? '[0, 1, 8]' : '[0, 7]' }};
 
-                $("table tbody tr").each(function() {
-                    // Abaikan baris "Belum ada dokumen" atau "Tidak ditemukan" (yang pakai colspan)
-                    if ($(this).find('td').attr('colspan')) {
-                        return;
-                    }
-
-                    // Cek apakah teks baris mengandung kata kunci pencarian
-                    if ($(this).text().toLowerCase().indexOf(value) > -1) {
-                        $(this).show();
-                        visibleCount++;
-                    } else {
-                        $(this).hide();
-                    }
-                });
-
-                // Tampilkan pesan "Tidak ditemukan" jika hasil search 0
-                var $noResultRow = $('#no-result-row');
-                if (visibleCount === 0 && value !== '') {
-                    if ($noResultRow.length === 0) {
-                        $('table tbody').append('<tr id="no-result-row"><td colspan="8" class="text-center text-muted py-4"><i class="fa fa-search fa-2x mb-2"></i><br>Dokumen tidak ditemukan.</td></tr>');
-                    } else {
-                        $noResultRow.show();
-                    }
-                } else {
-                    if ($noResultRow.length > 0) {
-                        $noResultRow.hide();
-                    }
+            var tableDokumen = $('#tableDokumen').DataTable({
+                responsive: true,
+                autoWidth: false,
+                order: [[tahunColIdx, 'desc']],
+                columnDefs: [
+                    { orderable: false, targets: nonOrderableCols }
+                ],
+                language: {
+                    emptyTable: 'Belum ada dokumen dalam kategori ini.',
+                    zeroRecords: 'Dokumen tidak ditemukan.',
+                    search: 'Cari:',
+                    lengthMenu: 'Tampilkan _MENU_ data',
+                    info: 'Menampilkan _START_ - _END_ dari _TOTAL_ dokumen',
+                    infoEmpty: 'Tidak ada data',
+                    paginate: { next: '>>', previous: '<<' }
                 }
+            });
+
+            // Perbarui nomor urut kolom # saat sort/filter/paging
+            tableDokumen.on('order.dt search.dt', function() {
+                let i = 1;
+                tableDokumen.cells(null, 0, { search: 'applied', order: 'applied' }).every(function() {
+                    this.data(i++);
+                });
+            }).draw();
+
+            $('#filterTahunAdmin').on('change', function() {
+                var val = $(this).val();
+                var pattern = val ? '^' + $.fn.dataTable.util.escapeRegex(val) + '$' : '';
+                tableDokumen.column(tahunColIdx).search(pattern, true, false).draw();
             });
 
             // ==========================================
@@ -442,8 +419,17 @@
                 $('#edit_Deskripsi').val(btn.data('deskripsi') || '');
                 $('#edit_TahunPeriode').val(btn.data('tahun'));
                 $('#edit_Bahasa').val(btn.data('bahasa'));
+                if ($('#edit_LabelStatus').length) {
+                    $('#edit_LabelStatus').val(btn.data('label') || '');
+                }
                 $('#edit_Urutan').val(btn.data('urutan'));
                 $('#edit_Status').val(btn.data('status'));
+                if ($('#edit_cover_preview').length) {
+                    var coverUrl = btn.data('cover');
+                    $('#edit_cover_preview').html(coverUrl
+                        ? `<img src="${coverUrl}" class="img-thumbnail" style="max-height:70px;">`
+                        : '<small class="text-muted">Belum ada cover (pakai cover 3D default).</small>');
+                }
                 $('#modalEditDetail').modal('show');
             });
 

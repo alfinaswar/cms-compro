@@ -166,8 +166,10 @@ class AdminRingkasanKinerjaController extends Controller
         $validated = $request->validate([
             'Kategori' => 'required|string|in:Laba Rugi,Posisi Keuangan,Rasio,Saham & Dividen',
             'NamaPos' => 'required|string|max:255',
+            'NamaPosEn' => 'nullable|string|max:255',
             'KodePos' => 'nullable|string|max:100',
             'Catatan' => 'nullable|string|max:255',
+            'CatatanEn' => 'nullable|string|max:255',
             'Satuan' => 'nullable|string|max:50',
             'Urutan' => 'nullable|integer',
             'nilais' => 'nullable|array',
@@ -176,8 +178,8 @@ class AdminRingkasanKinerjaController extends Controller
         $validated['IsSubPos'] = $request->has('IsSubPos');
         $validated['IsBold'] = $request->has('IsBold');
         $validated['IsHighlight'] = $request->has('IsHighlight');
-        $validated['Urutan'] = $request->input('Urutan', 0);
-        $validated['Satuan'] = $request->input('Satuan', 'Jutaan IDR');
+        $validated['Urutan'] = (int) ($request->input('Urutan') ?? 0);
+        $validated['Satuan'] = $request->input('Satuan') ?: 'Jutaan IDR';
         $validated['KodePos'] = $request->input('KodePos') ?: Str::slug($request->input('NamaPos'), '_');
         $validated['UserCreate'] = auth()->user()->name ?? 'Administrator';
 
@@ -208,8 +210,10 @@ class AdminRingkasanKinerjaController extends Controller
         $validated = $request->validate([
             'Kategori' => 'required|string|in:Laba Rugi,Posisi Keuangan,Rasio,Saham & Dividen',
             'NamaPos' => 'required|string|max:255',
+            'NamaPosEn' => 'nullable|string|max:255',
             'KodePos' => 'nullable|string|max:100',
             'Catatan' => 'nullable|string|max:255',
+            'CatatanEn' => 'nullable|string|max:255',
             'Satuan' => 'nullable|string|max:50',
             'Urutan' => 'nullable|integer',
             'nilais' => 'nullable|array',
@@ -218,8 +222,8 @@ class AdminRingkasanKinerjaController extends Controller
         $validated['IsSubPos'] = $request->has('IsSubPos');
         $validated['IsBold'] = $request->has('IsBold');
         $validated['IsHighlight'] = $request->has('IsHighlight');
-        $validated['Urutan'] = $request->input('Urutan', $pos->Urutan);
-        $validated['Satuan'] = $request->input('Satuan', $pos->Satuan ?? 'Jutaan IDR');
+        $validated['Urutan'] = (int) ($request->input('Urutan') ?? $pos->Urutan);
+        $validated['Satuan'] = $request->input('Satuan') ?: ($pos->Satuan ?? 'Jutaan IDR');
         $validated['UserUpdate'] = auth()->user()->name ?? 'Administrator';
 
         $pos->update($validated);
@@ -246,7 +250,8 @@ class AdminRingkasanKinerjaController extends Controller
             if ($pos) {
                 $pos->update([
                     'NamaPos' => $values['NamaPos'] ?? $pos->NamaPos,
-                    'Urutan' => $values['Urutan'] ?? $pos->Urutan,
+                    'NamaPosEn' => $values['NamaPosEn'] ?? $pos->NamaPosEn,
+                    'Urutan' => (int) ($values['Urutan'] ?? $pos->Urutan),
                     'UserUpdate' => $userName,
                 ]);
 

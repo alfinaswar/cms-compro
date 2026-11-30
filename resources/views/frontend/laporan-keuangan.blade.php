@@ -136,39 +136,19 @@
                             </div>
 
                             <nav class="space-y-1.5" id="sidebar-nav">
-                                <a href="#prospektus"
-                                    class="sidebar-link active group flex items-center justify-between px-3.5 py-2.5 text-xs md:text-sm text-[#45464D] rounded-xl transition-all duration-200 hover:bg-blue-50 hover:text-[#0099ff] hover:translate-x-1.5 aria-[current=true]:bg-blue-50 aria-[current=true]:text-[#0099ff] aria-[current=true]:translate-x-1.5 aria-[current=true]:font-semibold"
-                                    aria-current="true">
-                                    <span class="flex items-center gap-2.5">
+                                @foreach ($documentCategories as $cat)
+                                    <a href="#section-{{ $cat->Slug }}"
+                                        class="sidebar-link {{ $loop->first ? 'active' : '' }} group flex items-center justify-between px-3.5 py-2.5 text-xs md:text-sm text-[#45464D] rounded-xl transition-all duration-200 hover:bg-blue-50 hover:text-[#0099ff] hover:translate-x-1.5 aria-[current=true]:bg-blue-50 aria-[current=true]:text-[#0099ff] aria-[current=true]:translate-x-1.5 aria-[current=true]:font-semibold"
+                                        @if ($loop->first) aria-current="true" @endif>
+                                        <span class="flex items-center gap-2.5">
+                                            <i
+                                                class="fa-solid {{ $cat->IconKategori ?: 'fa-file-lines' }} w-4 text-center {{ $loop->first ? 'text-slate-400' : 'text-[#45464D]' }} group-hover:text-[#0099ff] [.active_&]:text-[#0099ff]"></i>
+                                            {{ $cat->NamaJenis }}
+                                        </span>
                                         <i
-                                            class="fa-regular fa-file-lines w-4 text-center text-slate-400 group-hover:text-[#0099ff] [.active_&]:text-[#0099ff]"></i>
-                                        {{ __('Prospectus') }}
-                                    </span>
-                                    <i
-                                        class="fa-solid fa-chevron-right text-[10px] text-slate-300 group-hover:text-[#0099ff] group-hover:translate-x-0.5 [.active_&]:text-[#0099ff] transition-transform"></i>
-                                </a>
-
-                                <a href="#laporan-tahunan"
-                                    class="sidebar-link group flex items-center justify-between px-3.5 py-2.5 text-xs md:text-sm text-[#45464D] rounded-xl transition-all duration-200 hover:bg-blue-50 hover:text-[#0099ff] hover:translate-x-1.5 aria-[current=true]:bg-blue-50 aria-[current=true]:text-[#0099ff] aria-[current=true]:translate-x-1.5 aria-[current=true]:font-semibold">
-                                    <span class="flex items-center gap-2.5">
-                                        <i
-                                            class="fa-solid fa-book-bookmark w-4 text-center text-[#45464D] group-hover:text-[#0099ff] [.active_&]:text-[#0099ff]"></i>
-                                        {{ $currentLocale === 'en' ? 'Annual Report' : 'Laporan Tahunan' }}
-                                    </span>
-                                    <i
-                                        class="fa-solid fa-chevron-right text-[10px] text-slate-300 group-hover:text-[#0099ff] group-hover:translate-x-0.5 [.active_&]:text-[#0099ff] transition-transform"></i>
-                                </a>
-
-                                <a href="#laporan-triwulanan"
-                                    class="sidebar-link group flex items-center justify-between px-3.5 py-2.5 text-xs md:text-sm text-[#45464D] rounded-xl transition-all duration-200 hover:bg-blue-50 hover:text-[#0099ff] hover:translate-x-1.5 aria-[current=true]:bg-blue-50 aria-[current=true]:text-[#0099ff] aria-[current=true]:translate-x-1.5 aria-[current=true]:font-semibold">
-                                    <span class="flex items-center gap-2.5">
-                                        <i
-                                            class="fa-regular fa-calendar-check w-4 text-center text-[#45464D] group-hover:text-[#0099ff] [.active_&]:text-[#0099ff]"></i>
-                                        {{ $currentLocale === 'en' ? 'Quarterly Report' : 'Laporan Triwulanan' }}
-                                    </span>
-                                    <i
-                                        class="fa-solid fa-chevron-right text-[10px] text-slate-300 group-hover:text-[#0099ff] group-hover:translate-x-0.5 [.active_&]:text-[#0099ff] transition-transform"></i>
-                                </a>
+                                            class="fa-solid fa-chevron-right text-[10px] text-slate-300 group-hover:text-[#0099ff] group-hover:translate-x-0.5 [.active_&]:text-[#0099ff] transition-transform"></i>
+                                    </a>
+                                @endforeach
                                 <a href="#ringkasan-kinerja"
                                     class="sidebar-link group flex items-center justify-between px-3.5 py-2.5 text-xs md:text-sm text-[#45464D] rounded-xl transition-all duration-200 hover:bg-blue-50 hover:text-[#0099ff] hover:translate-x-1.5 aria-[current=true]:bg-blue-50 aria-[current=true]:text-[#0099ff] aria-[current=true]:translate-x-1.5 aria-[current=true]:font-semibold">
                                     <span class="flex items-center gap-2.5">
@@ -236,28 +216,31 @@
                 <div class="lg:col-span-9 space-y-10">
 
                     {{-- ========================================== --}}
-                    {{-- SECTION 1: PROSPEKTUS & KETERBUKAAN --}}
+                    {{-- KATEGORI LAPORAN DINAMIS DARI CMS --}}
                     {{-- ========================================== --}}
-                    <div id="prospektus"
-                        class="scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
-                        <div class="flex items-start gap-3.5 pb-5 mb-6 border-b border-slate-100">
-                            <div
-                                class="w-10 h-10 rounded-xl bg-blue-50 text-[#0099ff] flex items-center justify-center text-lg flex-shrink-0">
-                                <i class="fa-solid fa-file-contract"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-xl md:text-2xl font-bold text-slate-900">
-                                    {{ $currentLocale === 'en' ? 'Prospectus & Corporate Disclosure' : 'Prospektus' }}
-                                </h2>
-                                <p class="text-xs md:text-sm text-slate-500 mt-1">
-                                    {{ $currentLocale === 'en' ? 'Official prospectus and material corporate action disclosures filed on the IDX (JTPE).' : 'Dokumen resmi prospektus penawaran umum perdana dan keterbukaan informasi perseroan di BEI (IDX: JTPE).' }}
-                                </p>
-                            </div>
-                        </div>
+                    @foreach ($documentCategories as $cat)
+                        @if ($cat->Slug !== 'annual-report' && $cat->Slug !== 'quarterly-report')
+                            <div id="section-{{ $cat->Slug }}"
+                                class="scroll-target scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
+                                <div class="flex items-start gap-3.5 pb-5 mb-6 border-b border-slate-100">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-blue-50 text-[#0099ff] flex items-center justify-center text-lg flex-shrink-0">
+                                        <i class="fa-solid {{ $cat->IconKategori ?: 'fa-file-contract' }}"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">
+                                            {{ $cat->NamaJenis }}
+                                        </h2>
+                                        @if (!empty($cat->Deskripsi))
+                                            <p class="text-xs md:text-sm text-slate-500 mt-1">
+                                                {{ $cat->Deskripsi }}
+                                            </p>
+                                        @endif
+                                    </div>
+                                </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            {{-- @dd($categories); --}}
-                            @forelse ($prospektus as $kat)
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    @forelse ($cat->details as $kat)
                                 <div
                                     class="report-card bg-[#EEF4FF] rounded-2xl p-6 flex flex-col justify-between border border-transparent hover:border-slate-200 transition-all">
                                     <div>
@@ -275,7 +258,7 @@
                                                 <div class="flex items-center gap-2.5 mb-2 flex-wrap">
                                                     <span
                                                         class="px-3 py-1 rounded-md text-[11px] font-bold bg-[#2B1704] text-[#FFDEC9] tracking-wide uppercase">
-                                                        {{ $kat->jenisLaporan->NamaJenis ?? ($currentLocale === 'en' ? 'DOCUMENT' : 'DOKUMEN') }}
+                                                        {{ $cat->NamaJenis }}
                                                     </span>
                                                     <span class="text-xs text-slate-500 font-normal">
                                                         {{ \Carbon\Carbon::parse($kat->TahunPeriode)->format('Y') }}
@@ -326,40 +309,43 @@
                         </div>
                     </div>
 
-                    {{-- ========================================== --}}
-                    {{-- SECTION 2: LAPORAN TAHUNAN (ANNUAL REPORT) --}}
-                    {{-- ========================================== --}}
-                    <div id="laporan-tahunan"
-                        class="scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
+                        @elseif ($cat->Slug === 'annual-report')
+                            @php $annualReports = $cat->details; @endphp
+                            {{-- ========================================== --}}
+                            {{-- SECTION 2: LAPORAN TAHUNAN (ANNUAL REPORT) --}}
+                            {{-- ========================================== --}}
+                            <div id="section-{{ $cat->Slug }}"
+                                class="scroll-target scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
 
-                        {{-- ============ HEADER + DROPDOWN TAHUN ============ --}}
-                        <div
-                            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
-                            <div class="flex items-start gap-3.5">
+                                {{-- ============ HEADER + DROPDOWN TAHUN ============ --}}
                                 <div
-                                    class="w-10 h-10 rounded-xl bg-blue-50 text-[#0099ff] flex items-center justify-center text-lg flex-shrink-0">
-                                    <i class="fa-solid fa-book-bookmark"></i>
-                                </div>
-                                <div>
-                                    <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-                                        {{ $currentLocale === 'en' ? 'Annual Report' : 'Laporan Tahunan' }}
-                                    </h2>
-                                    <p class="text-xs md:text-sm text-slate-500 mt-1">
-                                        {{ $currentLocale === 'en'
-                                            ? 'Annual and sustainability reports covering overall corporate operations and finances.'
-                                            : 'Laporan tahunan perusahaan mencakup kinerja keuangan dan operasional secara komprehensif.' }}
-                                    </p>
-                                </div>
-                            </div>
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+                                    <div class="flex items-start gap-3.5">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-blue-50 text-[#0099ff] flex items-center justify-center text-lg flex-shrink-0">
+                                            <i class="fa-solid {{ $cat->IconKategori ?: 'fa-book-bookmark' }}"></i>
+                                        </div>
+                                        <div>
+                                            <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+                                                {{ $cat->NamaJenis }}
+                                            </h2>
+                                            @if (!empty($cat->Deskripsi))
+                                                <p class="text-xs md:text-sm text-slate-500 mt-1">
+                                                    {{ $cat->Deskripsi }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    </div>
 
                             {{-- Year Dropdown Filter --}}
                             @if ($annualReports->isNotEmpty())
                                 @php
-                                    $currentYear = now()->year;
-                                    // Ambil tahun TERBESAR dari data sebagai default tahun yang ditampilkan
-                                    $maxYear = $annualReports->max(
-                                        fn($r) => \Carbon\Carbon::parse($r->TahunPeriode)->format('Y'),
-                                    );
+                                    $annualYears = $annualReports
+                                        ->map(fn($r) => \Carbon\Carbon::parse($r->TahunPeriode)->format('Y'))
+                                        ->unique()
+                                        ->sortDesc()
+                                        ->values();
+                                    $maxYear = $annualYears->first();
                                 @endphp
 
                                 <div class="flex items-center gap-2">
@@ -370,14 +356,12 @@
                                     <div class="relative inline-block">
                                         <select id="annualYearSelect" onchange="filterAnnualReport(this.value)"
                                             class="pl-4 pr-10 py-1.5 text-xs md:text-sm font-semibold text-slate-800 bg-[#EEF4FF] hover:bg-[#e1edff] border border-slate-300 rounded-xl outline-none focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] cursor-pointer appearance-none transition-colors">
-                                            @for ($i = 0; $i < 5; $i++)
-                                                @php $year = $currentYear - $i; @endphp
-                                                {{-- Pilih tahun yang sama dengan $maxYear sebagai default --}}
+                                            @foreach ($annualYears as $year)
                                                 <option value="{{ $year }}"
                                                     @if ($year == $maxYear) selected @endif>
                                                     {{ $year }}
                                                 </option>
-                                            @endfor
+                                            @endforeach
                                         </select>
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500">
@@ -424,6 +408,7 @@
                             ];
                         @endphp
 
+                        <div class="space-y-4">
                         @forelse($annualReports as $report)
                             @php
                                 $tahun = \Carbon\Carbon::parse($report->TahunPeriode)->format('Y');
@@ -442,35 +427,43 @@
 
                                     {{-- 3D Book Cover --}}
                                     <div class="md:col-span-4 flex justify-center">
-                                        <div
-                                            class="book-3d w-44 sm:w-48 h-64 rounded-xl relative overflow-hidden bg-gradient-to-br {{ $palette['gradient'] }} text-white p-5 flex flex-col justify-between border-l-4 {{ $palette['accent'] }}">
+                                        @if (!empty($report->PathCover))
+                                            <div class="book-3d w-44 sm:w-48 h-64 rounded-xl relative overflow-hidden bg-slate-900 border border-slate-200">
+                                                <img src="{{ asset('storage/' . $report->PathCover) }}"
+                                                    alt="{{ $report->Judul }}"
+                                                    class="w-full h-full object-cover">
+                                            </div>
+                                        @else
                                             <div
-                                                class="flex justify-between items-center text-[10px] text-white/70 font-semibold tracking-wider">
-                                                <span>ANNUAL REPORT</span>
-                                                <span
-                                                    class="px-1.5 py-0.5 rounded bg-white/10 text-white font-sans">{{ $tahun }}</span>
-                                            </div>
-                                            <div class="my-auto text-center">
+                                                class="book-3d w-44 sm:w-48 h-64 rounded-xl relative overflow-hidden bg-gradient-to-br {{ $palette['gradient'] }} text-white p-5 flex flex-col justify-between border-l-4 {{ $palette['accent'] }}">
                                                 <div
-                                                    class="text-[9px] uppercase tracking-widest {{ $palette['tag'] }} font-semibold mb-1">
-                                                    PT JASUINDO TIGA PERKASA TBK
+                                                    class="flex justify-between items-center text-[10px] text-white/70 font-semibold tracking-wider">
+                                                    <span>ANNUAL REPORT</span>
+                                                    <span
+                                                        class="px-1.5 py-0.5 rounded bg-white/10 text-white font-sans">{{ $tahun }}</span>
+                                                </div>
+                                                <div class="my-auto text-center">
+                                                    <div
+                                                        class="text-[9px] uppercase tracking-widest {{ $palette['tag'] }} font-semibold mb-1">
+                                                        PT JASUINDO TIGA PERKASA TBK
+                                                    </div>
+                                                    <div
+                                                        class="text-base font-sans font-extrabold tracking-tight text-white leading-tight px-1">
+                                                        {{ $report->Judul }}
+                                                    </div>
+                                                    <div class="w-8 h-0.5 {{ $palette['divider'] }} mx-auto my-2 rounded">
+                                                    </div>
+                                                    <div class="text-[10px] text-white/80 italic">
+                                                        {{ $bahasaLabel }} &bull; {{ $report->FileSize }} MB
+                                                    </div>
                                                 </div>
                                                 <div
-                                                    class="text-base font-sans font-extrabold tracking-tight text-white leading-tight px-1">
-                                                    {{ $report->Judul }}
-                                                </div>
-                                                <div class="w-8 h-0.5 {{ $palette['divider'] }} mx-auto my-2 rounded">
-                                                </div>
-                                                <div class="text-[10px] text-white/80 italic">
-                                                    {{ $bahasaLabel }} &bull; {{ $report->FileSize }} MB
+                                                    class="flex justify-between items-center text-[10px] text-white/70 pt-2 border-t border-white/10">
+                                                    <span>IDX: JTPE</span>
+                                                    <i class="fa-solid fa-barcode text-sm opacity-60"></i>
                                                 </div>
                                             </div>
-                                            <div
-                                                class="flex justify-between items-center text-[10px] text-white/70 pt-2 border-t border-white/10">
-                                                <span>IDX: JTPE</span>
-                                                <i class="fa-solid fa-barcode text-sm opacity-60"></i>
-                                            </div>
-                                        </div>
+                                        @endif
                                     </div>
 
                                     {{-- Details & Highlights --}}
@@ -530,7 +523,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <br>
                         @empty
                             <div class="text-center py-12">
                                 <div
@@ -540,40 +532,42 @@
                                 <p class="text-sm text-slate-500">{{ __('No annual reports available yet.') }}</p>
                             </div>
                         @endforelse
+                        </div>
                     </div>
-                    <div id="laporan-triwulanan"
-                        class="scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
+                        @elseif ($cat->Slug === 'quarterly-report')
+                            @php $quarterlyReports = $cat->details; @endphp
+                            <div id="section-{{ $cat->Slug }}"
+                                class="scroll-target scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
 
-                        {{-- ============ HEADER + DROPDOWN TAHUN ============ --}}
-                        <div
-                            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
-                            <div class="flex items-start gap-3.5">
+                                {{-- ============ HEADER + DROPDOWN TAHUN ============ --}}
                                 <div
-                                    class="w-10 h-10 rounded-xl bg-blue-50 text-[#0099ff] flex items-center justify-center text-lg flex-shrink-0">
-                                    <i class="fa-regular fa-calendar-check"></i>
-                                </div>
-                                <div>
-                                    <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-                                        {{ $currentLocale === 'en' ? 'Quarterly Financial Reports' : 'Laporan Keuangan Triwulanan' }}
-                                    </h2>
-                                    <p class="text-xs md:text-sm text-slate-500 mt-1">
-                                        {{ $currentLocale === 'en'
-                                            ? 'Periodic quarterly financial statements audited and reviewed.'
-                                            : 'Laporan keuangan triwulanan perusahaan yang diaudit dan dipublikasikan.' }}
-                                    </p>
-                                </div>
-                            </div>
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+                                    <div class="flex items-start gap-3.5">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-blue-50 text-[#0099ff] flex items-center justify-center text-lg flex-shrink-0">
+                                            <i class="fa-solid {{ $cat->IconKategori ?: 'fa-calendar-check' }}"></i>
+                                        </div>
+                                        <div>
+                                            <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+                                                {{ $cat->NamaJenis }}
+                                            </h2>
+                                            @if (!empty($cat->Deskripsi))
+                                                <p class="text-xs md:text-sm text-slate-500 mt-1">
+                                                    {{ $cat->Deskripsi }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    </div>
 
                             {{-- Year Dropdown Filter --}}
                             @if ($quarterlyReports->isNotEmpty())
                                 @php
-                                    $currentYear = now()->year;
-                                    $maxYear = $quarterlyReports->max(
-                                        fn($r) => (int) \Carbon\Carbon::parse($r->TahunPeriode)->format('Y'),
-                                    );
-                                    // Default tahun = maxYear kalau dalam range 5 tahun ke belakang, kalau tidak pakai tahun terbaru di range
-                                    $minDropdownYear = $currentYear - 4;
-                                    $defaultYear = $maxYear >= $minDropdownYear ? $maxYear : $currentYear;
+                                    $quarterYears = $quarterlyReports
+                                        ->map(fn($r) => (int) \Carbon\Carbon::parse($r->TahunPeriode)->format('Y'))
+                                        ->unique()
+                                        ->sortDesc()
+                                        ->values();
+                                    $defaultYear = $quarterYears->first() ?? now()->year;
                                 @endphp
 
                                 <div class="flex items-center gap-2">
@@ -584,13 +578,12 @@
                                     <div class="relative inline-block">
                                         <select id="quarterYearSelect" onchange="filterQuarterReport(this.value)"
                                             class="pl-4 pr-10 py-1.5 text-xs md:text-sm font-semibold text-slate-800 bg-[#EEF4FF] hover:bg-[#e1edff] border border-slate-300 rounded-xl outline-none focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] cursor-pointer appearance-none transition-colors">
-                                            @for ($i = 0; $i < 5; $i++)
-                                                @php $year = $currentYear - $i; @endphp
+                                            @foreach ($quarterYears as $year)
                                                 <option value="{{ $year }}"
                                                     @if ($year == $defaultYear) selected @endif>
                                                     {{ $year }}
                                                 </option>
-                                            @endfor
+                                            @endforeach
                                         </select>
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500">
@@ -646,11 +639,10 @@
                             });
                         @endphp
 
-                        {{-- ============ GRID PER TAHUN (5 TAHUN KEBELAKANG) ============ --}}
+                        {{-- ============ GRID PER TAHUN (DINAMIS DARI DATABASE) ============ --}}
                         @if ($quarterlyReports->isNotEmpty())
-                            @for ($i = 0; $i < 5; $i++)
+                            @foreach ($quarterYears as $year)
                                 @php
-                                    $year = $currentYear - $i;
                                     $isHidden = $year != $defaultYear ? 'hidden' : '';
                                 @endphp
 
@@ -674,9 +666,18 @@
                                                             class="w-9 h-9 rounded-xl {{ $meta['iconBg'] }} text-white font-extrabold flex items-center justify-center text-xs shadow-sm">
                                                             Q{{ $qNum }}
                                                         </div>
+                                                        @php
+                                                            $badgeText = !empty($report->LabelStatus) ? $report->LabelStatus : $meta['badge'];
+                                                            $badgeLower = strtolower($badgeText);
+                                                            $badgeColor = str_contains($badgeLower, 'audit') && !str_contains($badgeLower, 'unaudit')
+                                                                ? 'bg-emerald-100 text-emerald-800'
+                                                                : (str_contains($badgeLower, 'review')
+                                                                    ? 'bg-blue-100 text-blue-800'
+                                                                    : 'bg-amber-100 text-amber-800');
+                                                        @endphp
                                                         <span
-                                                            class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $meta['badgeColor'] }}">
-                                                            {{ $meta['badge'] }}
+                                                            class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $badgeColor }}">
+                                                            {{ $badgeText }}
                                                         </span>
                                                     </div>
                                                     <h4 class="font-bold text-slate-900 text-sm mb-1">
@@ -745,7 +746,7 @@
                                         @endif
                                     @endforeach
                                 </div>
-                            @endfor
+                            @endforeach
                         @else
                             {{-- ============ EMPTY STATE ============ --}}
                             <div class="text-center py-12">
@@ -757,6 +758,8 @@
                             </div>
                         @endif
                     </div>
+                        @endif
+                    @endforeach
                     <div id="ringkasan-kinerja"
                         class="scroll-mt-40 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
                         <div
@@ -905,10 +908,14 @@
                                             </td>
                                         </tr>
                                         @foreach ($labaRugi as $row)
-                                            @if ($row->Catatan)
+                                            @php
+                                                $dispNamaPos = $currentLocale === 'en' ? ($row->NamaPosEn ?: $row->NamaPos) : $row->NamaPos;
+                                                $dispCatatan = $currentLocale === 'en' ? ($row->CatatanEn ?: $row->Catatan) : $row->Catatan;
+                                            @endphp
+                                            @if ($dispCatatan)
                                                 <tr class="text-slate-500 italic bg-slate-50/40">
                                                     <td colspan="{{ count($financialYears) + 1 }}"
-                                                        class="py-1.5 px-4 text-[11px]">{{ $row->Catatan }}</td>
+                                                        class="py-1.5 px-4 text-[11px]">{{ $dispCatatan }}</td>
                                                 </tr>
                                             @endif
                                             <tr
@@ -916,7 +923,7 @@
                                                 <td class="py-2 {{ $row->IsSubPos ? 'px-6' : 'px-4' }}">
                                                     @if ($row->IsSubPos)
                                                         &bull;
-                                                    @endif{{ $row->NamaPos }}
+                                                    @endif{{ $dispNamaPos }}
                                                 </td>
                                                 @foreach ($financialYears as $yr)
                                                     <td
@@ -935,10 +942,14 @@
                                             </td>
                                         </tr>
                                         @foreach ($posisiKeuangan as $row)
-                                            @if ($row->Catatan)
+                                            @php
+                                                $dispNamaPos = $currentLocale === 'en' ? ($row->NamaPosEn ?: $row->NamaPos) : $row->NamaPos;
+                                                $dispCatatan = $currentLocale === 'en' ? ($row->CatatanEn ?: $row->Catatan) : $row->Catatan;
+                                            @endphp
+                                            @if ($dispCatatan)
                                                 <tr class="text-slate-500 italic bg-slate-50/40">
                                                     <td colspan="{{ count($financialYears) + 1 }}"
-                                                        class="py-1.5 px-4 text-[11px]">{{ $row->Catatan }}</td>
+                                                        class="py-1.5 px-4 text-[11px]">{{ $dispCatatan }}</td>
                                                 </tr>
                                             @endif
                                             <tr
@@ -946,7 +957,7 @@
                                                 <td class="py-2 {{ $row->IsSubPos ? 'px-6' : 'px-4' }}">
                                                     @if ($row->IsSubPos)
                                                         &bull;
-                                                    @endif{{ $row->NamaPos }}
+                                                    @endif{{ $dispNamaPos }}
                                                 </td>
                                                 @foreach ($financialYears as $yr)
                                                     <td
@@ -965,10 +976,14 @@
                                             </td>
                                         </tr>
                                         @foreach ($rasioKeuangan as $row)
-                                            @if ($row->Catatan)
+                                            @php
+                                                $dispNamaPos = $currentLocale === 'en' ? ($row->NamaPosEn ?: $row->NamaPos) : $row->NamaPos;
+                                                $dispCatatan = $currentLocale === 'en' ? ($row->CatatanEn ?: $row->Catatan) : $row->Catatan;
+                                            @endphp
+                                            @if ($dispCatatan)
                                                 <tr class="text-slate-500 italic bg-slate-50/40">
                                                     <td colspan="{{ count($financialYears) + 1 }}"
-                                                        class="py-1.5 px-4 text-[11px]">{{ $row->Catatan }}</td>
+                                                        class="py-1.5 px-4 text-[11px]">{{ $dispCatatan }}</td>
                                                 </tr>
                                             @endif
                                             <tr
@@ -976,7 +991,7 @@
                                                 <td class="py-2 {{ $row->IsSubPos ? 'px-6' : 'px-4' }}">
                                                     @if ($row->IsSubPos)
                                                         &bull;
-                                                    @endif{{ $row->NamaPos }}
+                                                    @endif{{ $dispNamaPos }}
                                                 </td>
                                                 @foreach ($financialYears as $yr)
                                                     <td
@@ -995,10 +1010,14 @@
                                             </td>
                                         </tr>
                                         @foreach ($sahamDividen as $row)
-                                            @if ($row->Catatan)
+                                            @php
+                                                $dispNamaPos = $currentLocale === 'en' ? ($row->NamaPosEn ?: $row->NamaPos) : $row->NamaPos;
+                                                $dispCatatan = $currentLocale === 'en' ? ($row->CatatanEn ?: $row->Catatan) : $row->Catatan;
+                                            @endphp
+                                            @if ($dispCatatan)
                                                 <tr class="text-slate-500 italic bg-slate-50/40">
                                                     <td colspan="{{ count($financialYears) + 1 }}"
-                                                        class="py-1.5 px-4 text-[11px]">{{ $row->Catatan }}</td>
+                                                        class="py-1.5 px-4 text-[11px]">{{ $dispCatatan }}</td>
                                                 </tr>
                                             @endif
                                             <tr
@@ -1006,7 +1025,7 @@
                                                 <td class="py-2 {{ $row->IsSubPos ? 'px-6' : 'px-4' }}">
                                                     @if ($row->IsSubPos)
                                                         &bull;
-                                                    @endif{{ $row->NamaPos }}
+                                                    @endif{{ $dispNamaPos }}
                                                 </td>
                                                 @foreach ($financialYears as $yr)
                                                     <td

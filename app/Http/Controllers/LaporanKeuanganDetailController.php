@@ -31,8 +31,10 @@ class LaporanKeuanganDetailController extends Controller
             'Judul' => 'required|string|max:255',
             'Deskripsi' => 'nullable|string',
             'PathFile' => 'required|file|mimes:pdf,xlsx,xls,doc,docx|max:10240',
+            'PathCover' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
             'TahunPeriode' => 'required|date',
             'Bahasa' => 'required|in:ID,EN',
+            'LabelStatus' => 'nullable|string|max:50',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
@@ -41,6 +43,10 @@ class LaporanKeuanganDetailController extends Controller
             $file = $request->file('PathFile');
             $validated['PathFile'] = $file->store('laporan-keuangan', 'public');
             $validated['FileSize'] = round($file->getSize() / 1024 / 1024, 2);
+        }
+
+        if ($request->hasFile('PathCover')) {
+            $validated['PathCover'] = $request->file('PathCover')->store('laporan-keuangan/covers', 'public');
         }
 
         $validated['JenisLaporanId'] = $jenisId;
@@ -61,8 +67,10 @@ class LaporanKeuanganDetailController extends Controller
             'Judul' => 'required|string|max:255',
             'Deskripsi' => 'nullable|string',
             'PathFile' => 'nullable|file|mimes:pdf,xlsx,xls,doc,docx|max:10240',
+            'PathCover' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
             'TahunPeriode' => 'required|date',
             'Bahasa' => 'required|in:ID,EN',
+            'LabelStatus' => 'nullable|string|max:50',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
@@ -74,6 +82,13 @@ class LaporanKeuanganDetailController extends Controller
             $file = $request->file('PathFile');
             $validated['PathFile'] = $file->store('laporan-keuangan', 'public');
             $validated['FileSize'] = round($file->getSize() / 1024 / 1024, 2);
+        }
+
+        if ($request->hasFile('PathCover')) {
+            if ($detail->PathCover && Storage::disk('public')->exists($detail->PathCover)) {
+                Storage::disk('public')->delete($detail->PathCover);
+            }
+            $validated['PathCover'] = $request->file('PathCover')->store('laporan-keuangan/covers', 'public');
         }
 
         $validated['UserUpdate'] = auth()->user()->name;
@@ -92,6 +107,9 @@ class LaporanKeuanganDetailController extends Controller
 
         if ($detail->PathFile && Storage::disk('public')->exists($detail->PathFile)) {
             Storage::disk('public')->delete($detail->PathFile);
+        }
+        if ($detail->PathCover && Storage::disk('public')->exists($detail->PathCover)) {
+            Storage::disk('public')->delete($detail->PathCover);
         }
 
         $detail->update(['UserDelete' => auth()->user()->name]);
@@ -112,6 +130,10 @@ class LaporanKeuanganDetailController extends Controller
         }
         $detail->increment('JumlahDownload');
 
-        return Storage::disk('public')->download($detail->PathFile);
+        $ext = pathinfo($detail->PathFile, PATHINFO_EXTENSION) ?: 'pdf';
+        $safeTitle = trim(preg_replace('/\s+/', ' ', preg_replace('/[\\\\\/:*?"<>|]+/', ' ', (string) $detail->Judul)));
+        $filename = ($safeTitle !== '' ? $safeTitle : 'laporan-' . $detail->id) . '.' . $ext;
+
+        return Storage::disk('public')->download($detail->PathFile, $filename);
     }
 }

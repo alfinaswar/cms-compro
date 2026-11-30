@@ -209,7 +209,7 @@
                         <button type="button" class="btn btn-sm btn-success font-weight-bold shadow-sm" data-toggle="modal" data-target="#modalTambahPos">
                             <i class="fas fa-plus mr-1"></i> Tambah Pos Keuangan
                         </button>
-                        <a href="{{ url('/id/laporan-keuangan#ringkasan-kinerja') }}" target="_blank" class="btn btn-sm btn-outline-primary ml-1">
+                        <a href="{{ \App\Services\LocalizedUrlService::route('frontend.laporan-keuangan', [], 'id') }}#ringkasan-kinerja" target="_blank" class="btn btn-sm btn-outline-primary ml-1">
                             <i class="fas fa-external-link-alt mr-1"></i> Preview Frontend
                         </a>
                     </div>
@@ -240,6 +240,9 @@
                                             <td class="{{ $row->IsBold ? 'font-weight-bold text-dark' : '' }} {{ $row->IsSubPos ? 'pl-4 text-muted' : '' }}">
                                                 @if($row->IsSubPos)&bull; @endif
                                                 {{ $row->NamaPos }}
+                                                @if($row->NamaPosEn)
+                                                    <small class="d-block text-info">{{ $row->NamaPosEn }}</small>
+                                                @endif
                                                 @if($row->Catatan)
                                                     <small class="d-block text-muted font-italic">{{ $row->Catatan }}</small>
                                                 @endif
@@ -254,8 +257,10 @@
                                                         data-id="{{ $row->id }}"
                                                         data-kategori="{{ $row->Kategori }}"
                                                         data-namapos="{{ $row->NamaPos }}"
+                                                        data-namaposen="{{ $row->NamaPosEn }}"
                                                         data-kodepos="{{ $row->KodePos }}"
                                                         data-catatan="{{ $row->Catatan }}"
+                                                        data-catatanen="{{ $row->CatatanEn }}"
                                                         data-satuan="{{ $row->Satuan }}"
                                                         data-issubpos="{{ $row->IsSubPos ? 1 : 0 }}"
                                                         data-isbold="{{ $row->IsBold ? 1 : 0 }}"
@@ -302,6 +307,9 @@
                                             <td class="{{ $row->IsBold ? 'font-weight-bold text-dark' : '' }} {{ $row->IsSubPos ? 'pl-4 text-muted' : '' }}">
                                                 @if($row->IsSubPos)&bull; @endif
                                                 {{ $row->NamaPos }}
+                                                @if($row->NamaPosEn)
+                                                    <small class="d-block text-info">{{ $row->NamaPosEn }}</small>
+                                                @endif
                                                 @if($row->Catatan)
                                                     <small class="d-block text-muted font-italic">{{ $row->Catatan }}</small>
                                                 @endif
@@ -316,8 +324,10 @@
                                                         data-id="{{ $row->id }}"
                                                         data-kategori="{{ $row->Kategori }}"
                                                         data-namapos="{{ $row->NamaPos }}"
+                                                        data-namaposen="{{ $row->NamaPosEn }}"
                                                         data-kodepos="{{ $row->KodePos }}"
                                                         data-catatan="{{ $row->Catatan }}"
+                                                        data-catatanen="{{ $row->CatatanEn }}"
                                                         data-satuan="{{ $row->Satuan }}"
                                                         data-issubpos="{{ $row->IsSubPos ? 1 : 0 }}"
                                                         data-isbold="{{ $row->IsBold ? 1 : 0 }}"
@@ -363,6 +373,9 @@
                                             <td class="text-center font-weight-bold">{{ $row->Urutan }}</td>
                                             <td class="{{ $row->IsBold ? 'font-weight-bold text-dark' : '' }} {{ $row->IsSubPos ? 'pl-4 text-muted' : '' }}">
                                                 {{ $row->NamaPos }}
+                                                @if($row->NamaPosEn)
+                                                    <small class="d-block text-info">{{ $row->NamaPosEn }}</small>
+                                                @endif
                                                 @if($row->Catatan)
                                                     <small class="d-block text-muted font-italic">{{ $row->Catatan }}</small>
                                                 @endif
@@ -377,8 +390,10 @@
                                                         data-id="{{ $row->id }}"
                                                         data-kategori="{{ $row->Kategori }}"
                                                         data-namapos="{{ $row->NamaPos }}"
+                                                        data-namaposen="{{ $row->NamaPosEn }}"
                                                         data-kodepos="{{ $row->KodePos }}"
                                                         data-catatan="{{ $row->Catatan }}"
+                                                        data-catatanen="{{ $row->CatatanEn }}"
                                                         data-satuan="{{ $row->Satuan }}"
                                                         data-issubpos="{{ $row->IsSubPos ? 1 : 0 }}"
                                                         data-isbold="{{ $row->IsBold ? 1 : 0 }}"
@@ -424,6 +439,9 @@
                                             <td class="text-center font-weight-bold">{{ $row->Urutan }}</td>
                                             <td class="{{ $row->IsBold ? 'font-weight-bold text-dark' : '' }} {{ $row->IsSubPos ? 'pl-4 text-muted' : '' }}">
                                                 {{ $row->NamaPos }}
+                                                @if($row->NamaPosEn)
+                                                    <small class="d-block text-info">{{ $row->NamaPosEn }}</small>
+                                                @endif
                                                 @if($row->Catatan)
                                                     <small class="d-block text-muted font-italic">{{ $row->Catatan }}</small>
                                                 @endif
@@ -438,8 +456,10 @@
                                                         data-id="{{ $row->id }}"
                                                         data-kategori="{{ $row->Kategori }}"
                                                         data-namapos="{{ $row->NamaPos }}"
+                                                        data-namaposen="{{ $row->NamaPosEn }}"
                                                         data-kodepos="{{ $row->KodePos }}"
                                                         data-catatan="{{ $row->Catatan }}"
+                                                        data-catatanen="{{ $row->CatatanEn }}"
                                                         data-satuan="{{ $row->Satuan }}"
                                                         data-issubpos="{{ $row->IsSubPos ? 1 : 0 }}"
                                                         data-isbold="{{ $row->IsBold ? 1 : 0 }}"
@@ -478,10 +498,11 @@
                                     <thead class="bg-dark text-white sticky-top">
                                         <tr class="text-center">
                                             <th style="width: 4%">No</th>
-                                            <th style="width: 14%">Kategori</th>
-                                            <th style="width: 24%">Nama Pos Keuangan</th>
+                                            <th style="width: 12%">Kategori</th>
+                                            <th style="width: 18%">Nama Pos (ID)</th>
+                                            <th style="width: 18%">Nama Pos (EN)</th>
                                             @foreach ($activeYears as $yr)
-                                                <th style="min-width: 110px;" class="{{ $loop->last ? 'bg-primary' : '' }}">
+                                                <th style="min-width: 100px;" class="{{ $loop->last ? 'bg-primary' : '' }}">
                                                     {{ $yr }} {{ $loop->last ? '(Terbaru)' : '' }}
                                                 </th>
                                             @endforeach
@@ -498,6 +519,9 @@
                                                 </td>
                                                 <td class="p-1">
                                                     <input type="text" name="rows[{{ $r->id }}][NamaPos]" class="form-control form-control-sm {{ $r->IsBold ? 'font-weight-bold' : '' }}" value="{{ $r->NamaPos }}">
+                                                </td>
+                                                <td class="p-1">
+                                                    <input type="text" name="rows[{{ $r->id }}][NamaPosEn]" class="form-control form-control-sm" value="{{ $r->NamaPosEn }}" placeholder="English...">
                                                 </td>
                                                 @foreach ($activeYears as $yr)
                                                     <td class="p-1 {{ $loop->last ? 'table-primary' : '' }}">
@@ -557,7 +581,7 @@
                         </div>
                         <div class="col-md-5">
                             <div class="form-group">
-                                <label>Nama Pos Keuangan <span class="text-danger">*</span></label>
+                                <label>Nama Pos Keuangan (ID) <span class="text-danger">*</span></label>
                                 <input type="text" name="NamaPos" class="form-control" placeholder="Contoh: Pendapatan Usaha" required>
                             </div>
                         </div>
@@ -570,16 +594,31 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-md-6">
                             <div class="form-group">
-                                <label>Catatan / Sub-keterangan (Opsional)</label>
-                                <input type="text" name="Catatan" class="form-control" placeholder="Contoh: Laba yang dapat diatribusikan kepada:">
+                                <label>Nama Pos Keuangan (EN)</label>
+                                <input type="text" name="NamaPosEn" class="form-control" placeholder="Example: Revenue">
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label>Satuan (Opsional)</label>
                                 <input type="text" name="Satuan" class="form-control" placeholder="Jutaan IDR / % / Rupiah" value="Jutaan IDR">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Catatan / Sub-keterangan (ID - Opsional)</label>
+                                <input type="text" name="Catatan" class="form-control" placeholder="Contoh: Laba yang dapat diatribusikan kepada:">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Catatan / Sub-keterangan (EN - Opsional)</label>
+                                <input type="text" name="CatatanEn" class="form-control" placeholder="Example: Profit attributable to:">
                             </div>
                         </div>
                     </div>
@@ -654,7 +693,7 @@
                         </div>
                         <div class="col-md-5">
                             <div class="form-group">
-                                <label>Nama Pos Keuangan <span class="text-danger">*</span></label>
+                                <label>Nama Pos Keuangan (ID) <span class="text-danger">*</span></label>
                                 <input type="text" name="NamaPos" id="editNamaPos" class="form-control" required>
                             </div>
                         </div>
@@ -667,16 +706,31 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-md-6">
                             <div class="form-group">
-                                <label>Catatan / Sub-keterangan (Opsional)</label>
-                                <input type="text" name="Catatan" id="editCatatan" class="form-control">
+                                <label>Nama Pos Keuangan (EN)</label>
+                                <input type="text" name="NamaPosEn" id="editNamaPosEn" class="form-control" placeholder="English name">
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label>Satuan (Opsional)</label>
                                 <input type="text" name="Satuan" id="editSatuan" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Catatan / Sub-keterangan (ID - Opsional)</label>
+                                <input type="text" name="Catatan" id="editCatatan" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Catatan / Sub-keterangan (EN - Opsional)</label>
+                                <input type="text" name="CatatanEn" id="editCatatanEn" class="form-control">
                             </div>
                         </div>
                     </div>
@@ -798,7 +852,9 @@
             var id = $(this).data('id');
             var kategori = $(this).data('kategori');
             var namaPos = $(this).data('namapos');
+            var namaPosEn = $(this).data('namaposen') || '';
             var catatan = $(this).data('catatan') || '';
+            var catatanEn = $(this).data('catatanen') || '';
             var satuan = $(this).data('satuan') || 'Jutaan IDR';
             var isSubPos = $(this).data('issubpos') == 1;
             var isBold = $(this).data('isbold') == 1;
@@ -811,7 +867,9 @@
 
             $('#editKategori').val(kategori);
             $('#editNamaPos').val(namaPos);
+            $('#editNamaPosEn').val(namaPosEn);
             $('#editCatatan').val(catatan);
+            $('#editCatatanEn').val(catatanEn);
             $('#editSatuan').val(satuan);
             $('#editIsSubPos').prop('checked', isSubPos);
             $('#editIsBold').prop('checked', isBold);

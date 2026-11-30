@@ -30,11 +30,14 @@ class InvestorFrontendController extends Controller
      */
     public function laporanKeuangan($locale = 'id')
     {
+        $bahasa = strtoupper((string) ($locale ?: app()->getLocale())) === 'EN' ? 'EN' : 'ID';
+
         $categories = JenisLaporanKeuangan::where('Status', 'Aktif')
             ->orderBy('Urutan', 'asc')
             ->with([
-                'details' => function ($query) {
+                'details' => function ($query) use ($bahasa) {
                     $query->where('Status', 'Aktif')
+                        ->where('Bahasa', $bahasa)
                         ->orderBy('TahunPeriode', 'desc')
                         ->orderBy('Urutan', 'asc');
                 },
@@ -43,6 +46,7 @@ class InvestorFrontendController extends Controller
             ->get();
 
         $availableYears = LaporanKeuanganDetail::where('Status', 'Aktif')
+            ->where('Bahasa', $bahasa)
             ->selectRaw('YEAR(TahunPeriode) as tahun')
             ->distinct()
             ->orderBy('tahun', 'desc')
@@ -50,6 +54,7 @@ class InvestorFrontendController extends Controller
 
         $activeTab = 'laporan-keuangan';
 
+        $documentCategories = $categories->reject(fn ($c) => $c->Slug === 'financial-highlight')->values();
         $prospektus = $categories->firstWhere('Slug', 'prospektus-keterbukaan-informasi')?->details ?? collect();
         $annualReports = $categories->firstWhere('Slug', 'annual-report')?->details ?? collect();
         $quarterlyReports = $categories->firstWhere('Slug', 'quarterly-report')?->details ?? collect();
@@ -98,6 +103,7 @@ class InvestorFrontendController extends Controller
         // dd($annualReports);
         return view('frontend.laporan-keuangan', compact(
             'categories',
+            'documentCategories',
             'availableYears',
             'activeTab',
             'prospektus',
