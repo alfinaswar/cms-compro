@@ -106,13 +106,82 @@ class TataKelolaRevisionTest extends TestCase
         $this->assertNull($doc->PathFile);
         $this->assertEquals('Kebijakan Operasional', $doc->Kategori);
 
-        // Frontend has category filter container and badges
+        // Frontend: filter removed in Charter section, only Dokumen Tata Kelola rendered in #grid-dokumen-gcg
         $frontendResponse = $this->get('/id/laporan-investor/tata-kelola-perusahaan/');
         $frontendResponse->assertStatus(200);
-        $frontendResponse->assertSee('id="filter-kategori-gcg"', false);
-        $frontendResponse->assertSee('btn-gcg-cat', false);
-        $frontendResponse->assertSee('data-filter="Dokumen Tata Kelola"', false);
-        $frontendResponse->assertSee('data-filter="Kebijakan Operasional"', false);
+        $frontendResponse->assertDontSee('id="filter-kategori-gcg"', false);
+        $frontendResponse->assertDontSee('data-filter="Kebijakan Operasional"', false);
+    }
+
+    public function test_bagan_lightbox_dual_lang_and_two_files_for_komite_audit(): void
+    {
+        // Ensure bagan has an image so lightbox link renders
+        $bagan = BaganOrganisasi::first();
+        if ($bagan) {
+            $bagan->update(['PathGambar' => 'investor/bagan/test-chart.png']);
+        } else {
+            BaganOrganisasi::create([
+                'Judul' => 'Bagan Test',
+                'PathGambar' => 'investor/bagan/test-chart.png',
+            ]);
+        }
+
+        // Admin form has dual-language & 2nd file inputs
+        $adminRes = $this->actingAs($this->admin)->get(route('admin.investor.tata-kelola.index'));
+        $adminRes->assertStatus(200);
+        $adminRes->assertSee('name="JudulEn"', false);
+        $adminRes->assertSee('name="DeskripsiEn"', false);
+        $adminRes->assertSee('name="FileDokumen2"', false);
+        $adminRes->assertSee('name="LabelFile2"', false);
+
+        // Create Dokumen Tata Kelola (dual language)
+        DokumenTataKelola::create([
+            'Judul' => 'Piagam Uji ID',
+            'JudulEn' => 'Charter Test EN',
+            'Kategori' => 'Dokumen Tata Kelola',
+            'Deskripsi' => 'Deskripsi Piagam ID',
+            'DeskripsiEn' => 'Charter Desc EN',
+            'Status' => 'Aktif',
+            'Urutan' => 1,
+        ]);
+
+        // Update or create Komite Audit with 2 files & labels
+        DokumenTataKelola::where('Kategori', 'Komite Audit')->delete();
+        DokumenTataKelola::create([
+            'Judul' => 'Komite Audit',
+            'JudulEn' => 'Audit Committee',
+            'Kategori' => 'Komite Audit',
+            'Deskripsi' => 'Deskripsi Komite ID',
+            'DeskripsiEn' => 'Audit Committee Desc EN',
+            'PathFile' => 'investor/dokumen-gcg/charter.pdf',
+            'FileSize' => '0.5 MB',
+            'LabelFile1' => 'Piagam Komite Audit',
+            'LabelFile1En' => 'Audit Committee Charter',
+            'PathFile2' => 'investor/dokumen-gcg/appointment.pdf',
+            'FileSize2' => '0.3 MB',
+            'LabelFile2' => 'Pengangkatan Anggota Komite Audit',
+            'LabelFile2En' => "Audit Committee's Member Appointment",
+            'Status' => 'Aktif',
+            'Urutan' => 1,
+        ]);
+
+        // Verify FE ID
+        $feId = $this->get('/id/laporan-investor/tata-kelola-perusahaan/');
+        $feId->assertStatus(200);
+        $feId->assertSee('class="glightbox', false);
+        $feId->assertSee('data-gallery="bagan-organisasi"', false);
+        $feId->assertSee('Piagam Uji ID');
+        $feId->assertSee('Deskripsi Piagam ID');
+        $feId->assertSee('Piagam Komite Audit');
+        $feId->assertSee('Pengangkatan Anggota Komite Audit');
+
+        // Verify FE EN
+        $feEn = $this->get('/en/investor-relations/corporate-governance/');
+        $feEn->assertStatus(200);
+        $feEn->assertSee('Charter Test EN');
+        $feEn->assertSee('Charter Desc EN');
+        $feEn->assertSee('Audit Committee Charter');
+        $feEn->assertSee("Audit Committee&#039;s Member Appointment", false);
     }
 
     /**

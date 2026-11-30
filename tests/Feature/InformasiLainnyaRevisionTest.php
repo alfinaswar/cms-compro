@@ -113,4 +113,68 @@ class InformasiLainnyaRevisionTest extends TestCase
         $permintaanIndexRes->assertStatus(200);
         $permintaanIndexRes->assertSee('Permintaan Laporan Fisik');
     }
+
+    public function test_informasi_lainnya_dual_lang_takeout_layanan_pagination_and_download_filename(): void
+    {
+        // Admin view: dual language inputs exist, Layanan field taken out
+        $adminRes = $this->actingAs($this->admin)->get(route('admin.investor.informasi-lainnya.index'));
+        $adminRes->assertStatus(200);
+        $adminRes->assertSee('name="JudulEn"', false);
+        $adminRes->assertSee('name="DeskripsiEn"', false);
+        $adminRes->assertSee('name="AfiliasiEn"', false);
+        $adminRes->assertSee('name="KantorPusatEn"', false);
+        $adminRes->assertSee('name="CabangEn"', false);
+        $adminRes->assertDontSee('name="Layanan"', false);
+        $adminRes->assertDontSee('Jasa / Layanan yang Diberikan');
+
+        // Store Lembaga with dual language
+        $this->actingAs($this->admin)->post(route('admin.investor.informasi-lainnya.store-lembaga'), [
+            'NamaInstitusi' => 'PT Lembaga Uji',
+            'Kategori' => 'Biro Administrasi Efek (BAE)',
+            'Afiliasi' => 'Afiliasi ID Uji',
+            'AfiliasiEn' => 'Test EN Affiliation',
+            'KantorPusat' => 'Kantor Pusat ID',
+            'KantorPusatEn' => 'Head Office EN',
+            'Status' => 'Aktif',
+        ])->assertSessionHas('success');
+
+        // Create Keterbukaan with fake PDF in public storage
+        \Illuminate\Support\Facades\Storage::disk('public')->put('investor/keterbukaan/random_hash_test.pdf', '%PDF-1.4 test');
+        $ket = KeterbukaanInformasi::create([
+            'Judul' => 'Dividen Tunai Uji 2026',
+            'JudulEn' => 'Interim Cash Dividend Test 2026',
+            'Kategori' => 'Dividen',
+            'TanggalPublikasi' => '2026-11-30',
+            'Deskripsi' => 'Ringkasan ID',
+            'DeskripsiEn' => 'Summary EN',
+            'PathFile' => 'investor/keterbukaan/random_hash_test.pdf',
+            'FileSize' => '0.01 MB',
+            'Status' => 'Aktif',
+            'Urutan' => 1,
+        ]);
+
+        // FE ID
+        $feId = $this->get('/id/laporan-investor/informasi-lainnya/');
+        $feId->assertStatus(200);
+        $feId->assertSee('id="keterbukaan-pagination"', false);
+        $feId->assertSee('Afiliasi ID Uji');
+        $feId->assertSee('Dividen Tunai Uji 2026');
+
+        // FE EN
+        $feEn = $this->get('/en/investor-relations/other-information/');
+        $feEn->assertStatus(200);
+        $feEn->assertSee('Test EN Affiliation');
+        $feEn->assertSee('Interim Cash Dividend Test 2026');
+
+        // Download filename matches ID title vs EN title
+        $dlId = $this->get("/id/laporan-investor/keterbukaan/{$ket->id}/unduh/");
+        $dlId->assertStatus(200);
+        $this->assertStringContainsString('Dividen Tunai Uji 2026.pdf', (string) $dlId->headers->get('content-disposition'));
+
+        $dlEn = $this->get("/en/investor-relations/disclosure/{$ket->id}/download/");
+        $dlEn->assertStatus(200);
+        $this->assertStringContainsString('Interim Cash Dividend Test 2026.pdf', (string) $dlEn->headers->get('content-disposition'));
+
+        \Illuminate\Support\Facades\Storage::disk('public')->delete('investor/keterbukaan/random_hash_test.pdf');
+    }
 }

@@ -147,42 +147,57 @@ class AdminInvestorTataKelolaController extends Controller
     {
         $validated = $request->validate([
             'Judul' => 'required|string|max:255',
+            'JudulEn' => 'nullable|string|max:255',
             'Kategori' => 'required|in:Dokumen Tata Kelola,Kebijakan Operasional,Komite Audit,Satuan Audit Internal',
             'Deskripsi' => 'nullable|string',
+            'DeskripsiEn' => 'nullable|string',
+            'LabelFile1' => 'nullable|string|max:255',
+            'LabelFile1En' => 'nullable|string|max:255',
+            'LabelFile2' => 'nullable|string|max:255',
+            'LabelFile2En' => 'nullable|string|max:255',
             'FileDokumen' => 'nullable',
             'FileDokumen.*' => 'nullable|file|mimes:pdf,docx,xlsx|max:10240',
+            'FileDokumen2' => 'nullable|file|mimes:pdf,docx,xlsx|max:10240',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
 
+        $payload = [
+            'Judul' => $validated['Judul'],
+            'JudulEn' => $validated['JudulEn'] ?? null,
+            'Kategori' => $validated['Kategori'],
+            'Deskripsi' => $validated['Deskripsi'] ?? null,
+            'DeskripsiEn' => $validated['DeskripsiEn'] ?? null,
+            'LabelFile1' => $validated['LabelFile1'] ?? null,
+            'LabelFile1En' => $validated['LabelFile1En'] ?? null,
+            'LabelFile2' => $validated['LabelFile2'] ?? null,
+            'LabelFile2En' => $validated['LabelFile2En'] ?? null,
+            'Urutan' => (int) ($validated['Urutan'] ?? 0),
+            'Status' => $validated['Status'],
+            'UserCreate' => auth()->user()->name,
+        ];
+
         if ($request->hasFile('FileDokumen')) {
             $uploaded = $request->file('FileDokumen');
-            $files = is_array($uploaded) ? $uploaded : [$uploaded];
-            $baseUrutan = (int) ($validated['Urutan'] ?? 0);
-
-            foreach ($files as $idx => $file) {
-                $path = $file->store('investor/dokumen-gcg', 'public');
-                $size = round($file->getSize() / 1024 / 1024, 2) . ' MB';
-                $judul = count($files) > 1
-                    ? $validated['Judul'] . ' (' . pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME) . ')'
-                    : $validated['Judul'];
-
-                DokumenTataKelola::create([
-                    'Judul' => $judul,
-                    'Kategori' => $validated['Kategori'],
-                    'Deskripsi' => $validated['Deskripsi'] ?? null,
-                    'PathFile' => $path,
-                    'FileSize' => $size,
-                    'Urutan' => $baseUrutan + $idx,
-                    'Status' => $validated['Status'],
-                    'UserCreate' => auth()->user()->name,
-                ]);
+            $file1 = is_array($uploaded) ? ($uploaded[0] ?? null) : $uploaded;
+            if ($file1) {
+                $payload['PathFile'] = $file1->store('investor/dokumen-gcg', 'public');
+                $payload['FileSize'] = round($file1->getSize() / 1024 / 1024, 2) . ' MB';
             }
-        } else {
-            unset($validated['FileDokumen']);
-            $validated['UserCreate'] = auth()->user()->name;
-            DokumenTataKelola::create($validated);
+            // Jika multi-upload dikirim via FileDokumen[] dan FileDokumen2 kosong, pakai file ke-2
+            if (is_array($uploaded) && isset($uploaded[1]) && !$request->hasFile('FileDokumen2')) {
+                $payload['PathFile2'] = $uploaded[1]->store('investor/dokumen-gcg', 'public');
+                $payload['FileSize2'] = round($uploaded[1]->getSize() / 1024 / 1024, 2) . ' MB';
+            }
         }
+
+        if ($request->hasFile('FileDokumen2')) {
+            $file2 = $request->file('FileDokumen2');
+            $payload['PathFile2'] = $file2->store('investor/dokumen-gcg', 'public');
+            $payload['FileSize2'] = round($file2->getSize() / 1024 / 1024, 2) . ' MB';
+        }
+
+        DokumenTataKelola::create($payload);
 
         return redirect()->back()->with('success', 'Dokumen tata kelola berhasil ditambahkan.');
     }
@@ -193,9 +208,16 @@ class AdminInvestorTataKelolaController extends Controller
 
         $validated = $request->validate([
             'Judul' => 'required|string|max:255',
+            'JudulEn' => 'nullable|string|max:255',
             'Kategori' => 'required|in:Dokumen Tata Kelola,Kebijakan Operasional,Komite Audit,Satuan Audit Internal',
             'Deskripsi' => 'nullable|string',
+            'DeskripsiEn' => 'nullable|string',
+            'LabelFile1' => 'nullable|string|max:255',
+            'LabelFile1En' => 'nullable|string|max:255',
+            'LabelFile2' => 'nullable|string|max:255',
+            'LabelFile2En' => 'nullable|string|max:255',
             'FileDokumen' => 'nullable|file|mimes:pdf,docx,xlsx|max:10240',
+            'FileDokumen2' => 'nullable|file|mimes:pdf,docx,xlsx|max:10240',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
@@ -208,7 +230,23 @@ class AdminInvestorTataKelolaController extends Controller
             $validated['PathFile'] = $file->store('investor/dokumen-gcg', 'public');
             $validated['FileSize'] = round($file->getSize() / 1024 / 1024, 2) . ' MB';
         }
-        unset($validated['FileDokumen']);
+
+        if ($request->boolean('HapusFile2')) {
+            if ($doc->PathFile2 && Storage::disk('public')->exists($doc->PathFile2)) {
+                Storage::disk('public')->delete($doc->PathFile2);
+            }
+            $validated['PathFile2'] = null;
+            $validated['FileSize2'] = null;
+        } elseif ($request->hasFile('FileDokumen2')) {
+            if ($doc->PathFile2 && Storage::disk('public')->exists($doc->PathFile2)) {
+                Storage::disk('public')->delete($doc->PathFile2);
+            }
+            $file2 = $request->file('FileDokumen2');
+            $validated['PathFile2'] = $file2->store('investor/dokumen-gcg', 'public');
+            $validated['FileSize2'] = round($file2->getSize() / 1024 / 1024, 2) . ' MB';
+        }
+
+        unset($validated['FileDokumen'], $validated['FileDokumen2']);
 
         $validated['UserUpdate'] = auth()->user()->name;
         $doc->update($validated);
@@ -221,6 +259,9 @@ class AdminInvestorTataKelolaController extends Controller
         $doc = DokumenTataKelola::findOrFail($id);
         if ($doc->PathFile && Storage::disk('public')->exists($doc->PathFile)) {
             Storage::disk('public')->delete($doc->PathFile);
+        }
+        if ($doc->PathFile2 && Storage::disk('public')->exists($doc->PathFile2)) {
+            Storage::disk('public')->delete($doc->PathFile2);
         }
         $doc->update(['UserDelete' => auth()->user()->name]);
         $doc->delete();

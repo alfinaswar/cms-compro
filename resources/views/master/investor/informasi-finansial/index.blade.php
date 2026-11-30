@@ -50,15 +50,28 @@
                     <!-- TAB 1: STRUKTUR KEPEMILIKAN SAHAM -->
                     <!-- ============================================ -->
                     <div class="tab-pane fade show active" id="tab-struktur" role="tabpanel">
-                        <div class="d-flex justify-content-between mb-3">
-                            <h5 class="font-weight-bold text-secondary mb-0">Tabel Komposisi Pemegang Saham</h5>
-                            <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modalTambahStruktur">
-                                <i class="fas fa-plus mr-1"></i> Tambah Baris Kepemilikan
-                            </button>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+                            <h5 class="font-weight-bold text-secondary mb-2 mb-md-0">Tabel Komposisi Pemegang Saham</h5>
+                            <div class="d-flex align-items-center">
+                                <div class="mr-2" style="min-width: 180px;">
+                                    <select id="filterTahunStrukturAdmin" class="form-control form-control-sm">
+                                        <option value="">Semua Tahun</option>
+                                        @php
+                                            $uniqueStrukturYears = $strukturList->pluck('PeriodeTahun')->filter()->unique()->sortDesc();
+                                        @endphp
+                                        @foreach($uniqueStrukturYears as $yr)
+                                            <option value="{{ $yr }}">{{ $yr }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modalTambahStruktur">
+                                    <i class="fas fa-plus mr-1"></i> Tambah Baris Kepemilikan
+                                </button>
+                            </div>
                         </div>
 
                         <div class="table-responsive">
-                            <table class="table table-bordered table-hover">
+                            <table id="tableStruktur" class="table table-bordered table-hover" style="width: 100%;">
                                 <thead class="bg-light">
                                     <tr>
                                         <th style="width: 5%">No</th>
@@ -72,15 +85,20 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse($strukturList as $idx => $item)
-                                        <tr>
+                                    @foreach($strukturList as $idx => $item)
+                                        <tr data-tahun="{{ $item->PeriodeTahun }}">
                                             <td class="text-center">{{ $idx + 1 }}</td>
                                             <td>
                                                 <span class="badge {{ $item->TipePemodal === 'Pemodal Nasional' ? 'badge-primary' : 'badge-info' }}">
                                                     {{ $item->TipePemodal }}
                                                 </span>
                                             </td>
-                                            <td class="font-weight-bold">{{ $item->KategoriPemegang }}</td>
+                                            <td class="font-weight-bold">
+                                                {{ $item->KategoriPemegang }}
+                                                @if($item->KategoriPemegangEn)
+                                                    <small class="d-block text-info font-weight-normal">{{ $item->KategoriPemegangEn }}</small>
+                                                @endif
+                                            </td>
                                             <td class="text-right">{{ number_format($item->JumlahSaham, 0, ',', '.') }}</td>
                                             <td class="text-right font-weight-bold">{{ number_format($item->Persentase, 2, ',', '.') }}%</td>
                                             <td>{{ $item->PeriodeBulan }} {{ $item->PeriodeTahun }}</td>
@@ -94,6 +112,7 @@
                                                         data-id="{{ $item->id }}"
                                                         data-tipe="{{ $item->TipePemodal }}"
                                                         data-kategori="{{ $item->KategoriPemegang }}"
+                                                        data-kategori-en="{{ $item->KategoriPemegangEn }}"
                                                         data-saham="{{ $item->JumlahSaham }}"
                                                         data-persen="{{ $item->Persentase }}"
                                                         data-bulan="{{ $item->PeriodeBulan }}"
@@ -109,11 +128,7 @@
                                                 </button>
                                             </td>
                                         </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="8" class="text-center text-muted py-3">Belum ada data struktur kepemilikan.</td>
-                                        </tr>
-                                    @endforelse
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -128,13 +143,13 @@
                             <div class="row">
                                 <div class="col-md-8">
                                     <div class="form-group">
-                                        <label>Judul Bagan <span class="text-danger">*</span></label>
-                                        <input type="text" name="Judul" class="form-control" value="{{ old('Judul', $skema->Judul ?? 'Bagan Struktur Kepemilikan Saham & Pemegang Saham Utama Pengendali') }}" required>
+                                        <label>Keterangan / Catatan Kaki (ID)</label>
+                                        <textarea name="Keterangan" rows="3" class="form-control" placeholder="Catatan kaki dalam Bahasa Indonesia...">{{ old('Keterangan', $skema->Keterangan) }}</textarea>
                                     </div>
 
                                     <div class="form-group">
-                                        <label>Keterangan / Catatan Kaki</label>
-                                        <textarea name="Keterangan" rows="3" class="form-control">{{ old('Keterangan', $skema->Keterangan) }}</textarea>
+                                        <label>Keterangan / Catatan Kaki (EN)</label>
+                                        <textarea name="KeteranganEn" rows="3" class="form-control" placeholder="Footnote in English...">{{ old('KeteranganEn', $skema->KeteranganEn) }}</textarea>
                                     </div>
 
                                     <div class="row">
@@ -199,7 +214,7 @@
                         </div>
 
                         <div class="table-responsive">
-                            <table class="table table-bordered table-hover">
+                            <table id="tableEntitas" class="table table-bordered table-hover" style="width: 100%;">
                                 <thead class="bg-light">
                                     <tr>
                                         <th style="width: 5%">No</th>
@@ -214,7 +229,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse($entitasList as $idx => $anak)
+                                    @foreach($entitasList as $idx => $anak)
                                         <tr>
                                             <td class="text-center">{{ $idx + 1 }}</td>
                                             <td class="font-weight-bold">{{ $anak->NamaEntitas }}</td>
@@ -226,7 +241,12 @@
                                             <td>{{ $anak->Lokasi ?? '-' }}</td>
                                             <td class="text-right font-weight-bold text-primary">{{ number_format($anak->PersentaseKepemilikan, 2, ',', '.') }}%</td>
                                             <td>{{ $anak->TahunBergabung ?? '-' }}</td>
-                                            <td class="small">{{ Str::limit($anak->BidangUsaha, 70) }}</td>
+                                            <td class="small">
+                                                {{ Str::limit($anak->BidangUsaha, 70) }}
+                                                @if($anak->BidangUsahaEn)
+                                                    <small class="d-block text-info">{{ Str::limit($anak->BidangUsahaEn, 70) }}</small>
+                                                @endif
+                                            </td>
                                             <td class="text-center">
                                                 <span class="badge {{ $anak->Status === 'Aktif' ? 'badge-success' : 'badge-danger' }}">
                                                     {{ $anak->Status }}
@@ -241,6 +261,7 @@
                                                         data-persen="{{ $anak->PersentaseKepemilikan }}"
                                                         data-tahun="{{ $anak->TahunBergabung }}"
                                                         data-bidang="{{ $anak->BidangUsaha }}"
+                                                        data-bidang-en="{{ $anak->BidangUsahaEn }}"
                                                         data-url="{{ $anak->UrlWebsite }}"
                                                         data-urutan="{{ $anak->Urutan }}"
                                                         data-status="{{ $anak->Status }}">
@@ -253,11 +274,7 @@
                                                 </button>
                                             </td>
                                         </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="9" class="text-center text-muted py-3">Belum ada data entitas.</td>
-                                        </tr>
-                                    @endforelse
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -289,8 +306,12 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Kategori Pemegang Saham <span class="text-danger">*</span></label>
-                        <input type="text" name="KategoriPemegang" class="form-control" required placeholder="Contoh: Perorangan Indonesia / Badan Usaha Asing">
+                        <label>Kategori Pemegang Saham (ID) <span class="text-danger">*</span></label>
+                        <input type="text" name="KategoriPemegang" class="form-control" required placeholder="Contoh: Perorangan / Korporasi">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori Pemegang Saham (EN)</label>
+                        <input type="text" name="KategoriPemegangEn" class="form-control" placeholder="Example: Individual / Corporation">
                     </div>
                     <div class="row">
                         <div class="col-6">
@@ -398,8 +419,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Bidang Usaha &amp; Fokus Operasional</label>
-                        <textarea name="BidangUsaha" rows="3" class="form-control" placeholder="Jelaskan lini bisnis atau solusi yang diproduksi..."></textarea>
+                        <label>Bidang Usaha &amp; Fokus Operasional (ID)</label>
+                        <textarea name="BidangUsaha" rows="3" class="form-control" placeholder="Jelaskan lini bisnis atau solusi yang diproduksi (Bahasa Indonesia)..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bidang Usaha &amp; Fokus Operasional (EN)</label>
+                        <textarea name="BidangUsahaEn" rows="3" class="form-control" placeholder="Describe the business line or solutions (English)..."></textarea>
                     </div>
 
                     <div class="row">
@@ -454,8 +479,12 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Kategori Pemegang Saham <span class="text-danger">*</span></label>
+                        <label>Kategori Pemegang Saham (ID) <span class="text-danger">*</span></label>
                         <input type="text" name="KategoriPemegang" id="editKategoriPemegang" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori Pemegang Saham (EN)</label>
+                        <input type="text" name="KategoriPemegangEn" id="editKategoriPemegangEn" class="form-control" placeholder="Example: Individual / Corporation">
                     </div>
                     <div class="row">
                         <div class="col-6">
@@ -563,8 +592,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Bidang Usaha &amp; Fokus Operasional</label>
+                        <label>Bidang Usaha &amp; Fokus Operasional (ID)</label>
                         <textarea name="BidangUsaha" id="editBidangUsaha" rows="3" class="form-control"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bidang Usaha &amp; Fokus Operasional (EN)</label>
+                        <textarea name="BidangUsahaEn" id="editBidangUsahaEn" rows="3" class="form-control" placeholder="Describe the business line or solutions (English)..."></textarea>
                     </div>
 
                     <div class="row">
@@ -605,13 +638,48 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // Edit Struktur
-        $('.btn-edit-struktur').on('click', function () {
+        const dtLang = {
+            search: 'Cari:',
+            lengthMenu: 'Tampilkan _MENU_ data',
+            info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',
+            infoEmpty: 'Tidak ada data',
+            zeroRecords: 'Data tidak ditemukan',
+            emptyTable: 'Belum ada data',
+            paginate: { next: '>>', previous: '<<' }
+        };
+
+        const tableStruktur = $('#tableStruktur').DataTable({
+            responsive: true,
+            autoWidth: false,
+            language: Object.assign({}, dtLang, { emptyTable: 'Belum ada data struktur kepemilikan.' }),
+            columnDefs: [{ orderable: false, searchable: false, targets: [7] }]
+        });
+
+        $('#tableEntitas').DataTable({
+            responsive: true,
+            autoWidth: false,
+            language: Object.assign({}, dtLang, { emptyTable: 'Belum ada data entitas.' }),
+            columnDefs: [{ orderable: false, searchable: false, targets: [8] }]
+        });
+
+        $('a[data-toggle="pill"]').on('shown.bs.tab', function () {
+            $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+        });
+
+        // Filter Tahun Struktur Kepemilikan via DataTable kolom Periode (index 5)
+        $('#filterTahunStrukturAdmin').on('change', function () {
+            const selected = $(this).val();
+            tableStruktur.column(5).search(selected ? selected : '').draw();
+        });
+
+        // Edit Struktur (delegated agar tetap jalan di semua halaman DataTable)
+        $(document).on('click', '.btn-edit-struktur', function () {
             const id = $(this).data('id');
             const url = '{{ route('admin.investor.finansial.update-struktur', ':id') }}'.replace(':id', id);
             $('#formEditStruktur').attr('action', url);
             $('#editTipePemodal').val($(this).data('tipe'));
             $('#editKategoriPemegang').val($(this).data('kategori'));
+            $('#editKategoriPemegangEn').val($(this).data('kategori-en') || '');
             $('#editJumlahSaham').val($(this).data('saham'));
             $('#editPersentase').val($(this).data('persen'));
             $('#editPeriodeBulan').val($(this).data('bulan'));
@@ -622,7 +690,7 @@
         });
 
         // Edit Entitas
-        $('.btn-edit-entitas').on('click', function () {
+        $(document).on('click', '.btn-edit-entitas', function () {
             const id = $(this).data('id');
             const url = '{{ route('admin.investor.finansial.update-entitas', ':id') }}'.replace(':id', id);
             $('#formEditEntitas').attr('action', url);
@@ -632,6 +700,7 @@
             $('#editTahunBergabung').val($(this).data('tahun'));
             $('#editLokasi').val($(this).data('lokasi'));
             $('#editBidangUsaha').val($(this).data('bidang'));
+            $('#editBidangUsahaEn').val($(this).data('bidang-en') || '');
             $('#editUrlWebsite').val($(this).data('url'));
             $('#editUrutanEntitas').val($(this).data('urutan'));
             $('#editStatusEntitas').val($(this).data('status'));
@@ -639,7 +708,7 @@
         });
 
         // Delete button confirmation
-        $('.btn-delete-row').on('click', function () {
+        $(document).on('click', '.btn-delete-row', function () {
             const url = $(this).data('url');
             const nama = $(this).data('nama');
 

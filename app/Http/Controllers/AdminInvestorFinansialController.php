@@ -79,6 +79,7 @@ class AdminInvestorFinansialController extends Controller
         $validated = $request->validate([
             'TipePemodal' => 'required|in:Pemodal Nasional,Pemodal Asing',
             'KategoriPemegang' => 'required|string|max:255',
+            'KategoriPemegangEn' => 'nullable|string|max:255',
             'JumlahSaham' => 'required|integer|min:0',
             'Persentase' => 'required|numeric|min:0|max:100',
             'PeriodeBulan' => 'required|string|max:30',
@@ -105,6 +106,7 @@ class AdminInvestorFinansialController extends Controller
         $validated = $request->validate([
             'TipePemodal' => 'required|in:Pemodal Nasional,Pemodal Asing',
             'KategoriPemegang' => 'required|string|max:255',
+            'KategoriPemegangEn' => 'nullable|string|max:255',
             'JumlahSaham' => 'required|integer|min:0',
             'Persentase' => 'required|numeric|min:0|max:100',
             'PeriodeBulan' => 'required|string|max:30',
@@ -143,8 +145,8 @@ class AdminInvestorFinansialController extends Controller
     public function updateSkema(Request $request)
     {
         $validated = $request->validate([
-            'Judul' => 'required|string|max:255',
             'Keterangan' => 'nullable|string',
+            'KeteranganEn' => 'nullable|string',
             'GambarBagan' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:5120',
             'FileSkemaPdf' => 'nullable|file|mimes:pdf|max:10240',
         ]);
@@ -174,15 +176,16 @@ class AdminInvestorFinansialController extends Controller
                 ->causedBy(auth()->user())
                 ->performedOn($skema)
                 ->withProperties(['old' => $oldData, 'attributes' => $validated])
-                ->log('Memperbarui skema pengendali: ' . $validated['Judul']);
+                ->log('Memperbarui skema pengendali');
         } else {
+            $validated['Judul'] = 'Bagan Pengendali';
             $validated['UserCreate'] = auth()->user()->name;
             $skema = SkemaPengendali::create($validated);
             activity()
                 ->causedBy(auth()->user())
                 ->performedOn($skema)
                 ->withProperties(['attributes' => $validated])
-                ->log('Memperbarui skema pengendali: ' . $validated['Judul']);
+                ->log('Memperbarui skema pengendali');
         }
 
         return redirect()->back()->with('success', 'Bagan skema pengendali berhasil diperbarui.');
@@ -198,6 +201,7 @@ class AdminInvestorFinansialController extends Controller
             'PersentaseKepemilikan' => 'required|numeric|min:0|max:100',
             'TahunBergabung' => 'nullable|string|max:50',
             'BidangUsaha' => 'nullable|string',
+            'BidangUsahaEn' => 'nullable|string',
             'UrlWebsite' => 'nullable|url|max:255',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
@@ -220,6 +224,7 @@ class AdminInvestorFinansialController extends Controller
             'PersentaseKepemilikan' => 'required|numeric|min:0|max:100',
             'TahunBergabung' => 'nullable|string|max:50',
             'BidangUsaha' => 'nullable|string',
+            'BidangUsahaEn' => 'nullable|string',
             'UrlWebsite' => 'nullable|url|max:255',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',

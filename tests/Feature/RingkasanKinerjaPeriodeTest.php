@@ -104,4 +104,76 @@ class RingkasanKinerjaPeriodeTest extends TestCase
 
         $response->assertSessionHasErrors(['TahunSelesai']);
     }
+
+    public function test_frontend_en_renders_english_financial_metrics_and_notes(): void
+    {
+        $response = $this->get('/en/investor-relations/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Revenue');
+        $response->assertSee('Cost of Goods Sold');
+        $response->assertSee('Gross Profit');
+        $response->assertSee('Profit attributable to:');
+        $response->assertSee('Owners of the Parent');
+        $response->assertSee('Non-Controlling Interest');
+        $response->assertSee('Net Profit for the Year');
+        $response->assertSee('Basic Earnings per Share (IDR)');
+        $response->assertSee('Total Current Assets');
+        $response->assertSee('Total Non-Current Assets');
+
+        $response->assertDontSee('Pendapatan Usaha');
+        $response->assertDontSee('Beban Pokok Pendapatan');
+        $response->assertDontSee('Laba yang dapat diatribusikan kepada:');
+    }
+
+    public function test_financial_highlight_unified_in_jenis_laporan_and_removed_from_sidebar(): void
+    {
+        $page = $this->actingAs($this->admin)->get(route('jenis-laporan.index'));
+        $page->assertStatus(200);
+        $page->assertDontSee('Ringkasan Kinerja 5 Thn');
+        $page->assertDontSee('Kelola Ringkasan Kinerja (5 Thn)');
+
+        $ajax = $this->actingAs($this->admin)
+            ->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->get(route('jenis-laporan.index'));
+        $ajax->assertStatus(200);
+
+        $rows = collect($ajax->json('data'));
+        $fh = $rows->firstWhere('Slug', 'financial-highlight');
+        $this->assertNotNull($fh, 'Financial Highlight row must exist in jenis_laporan_keuangan');
+        $this->assertStringContainsString(route('admin.investor.ringkasan-kinerja.index'), $fh['action']);
+        $this->assertStringContainsString('fa-eye', $fh['action']);
+        $this->assertStringNotContainsString('fa-edit', $fh['action']);
+        $this->assertStringNotContainsString('fa-trash', $fh['action']);
+    }
+
+    public function test_newly_added_pos_appears_on_frontend_id_and_en(): void
+    {
+        $payload = [
+            'Kategori' => 'Laba Rugi',
+            'NamaPos' => 'Pos Uji Baru ID',
+            'NamaPosEn' => 'New Test Metric EN',
+            'Satuan' => '',
+            'Urutan' => '',
+            'nilais' => [
+                2021 => '10',
+                2022 => '20',
+                2023 => '',
+                2024 => '-',
+                2025 => '50',
+            ],
+        ];
+
+        $res = $this->actingAs($this->admin)
+            ->post(route('admin.investor.ringkasan-kinerja.store'), $payload);
+        $res->assertSessionHas('success');
+
+        $feId = $this->get('/id/laporan-investor/');
+        $feId->assertStatus(200);
+        $feId->assertSee('Pos Uji Baru ID');
+
+        $feEn = $this->get('/en/investor-relations/');
+        $feEn->assertStatus(200);
+        $feEn->assertSee('New Test Metric EN');
+    }
 }

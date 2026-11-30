@@ -295,8 +295,11 @@
                                             </td>
                                         </tr>
                                         @foreach ($strukturNasional as $item)
-                                            <tr class="ownership-row group-nasional hover:bg-slate-50/60 transition-colors" data-group="nasional" data-name="{{ strtolower($item->KategoriPemegang) }}">
-                                                <td class="py-3 px-6 pl-10 text-slate-700">{{ $item->KategoriPemegang }}</td>
+                                            @php
+                                                $dispKategori = app()->getLocale() === 'en' ? ($item->KategoriPemegangEn ?: $item->KategoriPemegang) : $item->KategoriPemegang;
+                                            @endphp
+                                            <tr class="ownership-row group-nasional hover:bg-slate-50/60 transition-colors" data-group="nasional" data-name="{{ strtolower($dispKategori) }}">
+                                                <td class="py-3 px-6 pl-10 text-slate-700">{{ $dispKategori }}</td>
                                                 <td class="py-3 px-6 text-right font-medium text-slate-900">
                                                     {{ number_format($item->JumlahSaham, 0, ',', '.') }}</td>
                                                 <td class="py-3 px-6 text-right text-slate-600">
@@ -317,8 +320,11 @@
                                             </td>
                                         </tr>
                                         @foreach ($strukturAsing as $item)
-                                            <tr class="ownership-row group-asing hover:bg-slate-50/60 transition-colors" data-group="asing" data-name="{{ strtolower($item->KategoriPemegang) }}">
-                                                <td class="py-3 px-6 pl-10 text-slate-700">{{ $item->KategoriPemegang }}</td>
+                                            @php
+                                                $dispKategori = app()->getLocale() === 'en' ? ($item->KategoriPemegangEn ?: $item->KategoriPemegang) : $item->KategoriPemegang;
+                                            @endphp
+                                            <tr class="ownership-row group-asing hover:bg-slate-50/60 transition-colors" data-group="asing" data-name="{{ strtolower($dispKategori) }}">
+                                                <td class="py-3 px-6 pl-10 text-slate-700">{{ $dispKategori }}</td>
                                                 <td class="py-3 px-6 text-right font-medium text-slate-900">
                                                     {{ number_format($item->JumlahSaham, 0, ',', '.') }}</td>
                                                 <td class="py-3 px-6 text-right text-slate-600">
@@ -479,11 +485,14 @@
                                 </div>
                             @endif
 
-                            @if ($skema->Keterangan)
+                            @php
+                                $dispSkemaKeterangan = app()->getLocale() === 'en' ? ($skema->KeteranganEn ?: $skema->Keterangan) : $skema->Keterangan;
+                            @endphp
+                            @if ($dispSkemaKeterangan)
                                 <p
                                     class="text-xs text-slate-500 mt-4 italic leading-relaxed border-t border-slate-100 pt-3">
                                     <span class="font-semibold text-slate-700">{{ __('investor.note_label') }}:</span>
-                                    {{ $skema->Keterangan }}
+                                    {{ $dispSkemaKeterangan }}
                                 </p>
                             @endif
                         </div>
@@ -570,11 +579,14 @@
                                     </thead>
                                     <tbody id="entitas-tbody" class="divide-y divide-slate-100">
                                         @forelse ($entitasAnak as $index => $anak)
+                                            @php
+                                                $dispBidang = app()->getLocale() === 'en' ? ($anak->BidangUsahaEn ?: $anak->BidangUsaha) : $anak->BidangUsaha;
+                                            @endphp
                                             <tr class="entitas-table-row hover:bg-slate-50/70 transition-colors"
                                                 data-name="{{ strtolower($anak->NamaEntitas) }}"
                                                 data-type="{{ $anak->Tipe }}"
                                                 data-tahun="{{ $anak->TahunBergabung ? (int)$anak->TahunBergabung : 0 }}"
-                                                data-bidang="{{ strtolower($anak->BidangUsaha) }}"
+                                                data-bidang="{{ strtolower($dispBidang) }}"
                                                 data-persen="{{ (float)$anak->PersentaseKepemilikan }}">
                                                 <td class="py-3.5 px-4 text-center text-slate-400 font-medium row-num">{{ $loop->iteration }}</td>
                                                 <td class="py-3.5 px-4">
@@ -602,7 +614,7 @@
                                                     </span>
                                                 </td>
                                                 <td class="py-3.5 px-4 text-slate-600 leading-relaxed">
-                                                    {{ $anak->BidangUsaha }}
+                                                    {{ $dispBidang }}
                                                 </td>
                                                 <td class="py-3.5 px-4 text-right">
                                                     <div class="flex items-center justify-end gap-2.5">

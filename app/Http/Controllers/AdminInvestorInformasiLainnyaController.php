@@ -41,10 +41,12 @@ class AdminInvestorInformasiLainnyaController extends Controller
             'NamaInstitusi' => 'required|string|max:255',
             'Kategori' => 'required|in:Kantor Akuntan Publik (KAP),Biro Administrasi Efek (BAE),Notaris,Konsultan Hukum,Lainnya',
             'Afiliasi' => 'nullable|string|max:255',
+            'AfiliasiEn' => 'nullable|string|max:255',
             'Website' => 'nullable|string|max:255',
             'KantorPusat' => 'nullable|string',
+            'KantorPusatEn' => 'nullable|string',
             'Cabang' => 'nullable|string',
-            'Layanan' => 'nullable|string|max:255',
+            'CabangEn' => 'nullable|string',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
@@ -78,10 +80,12 @@ class AdminInvestorInformasiLainnyaController extends Controller
             'NamaInstitusi' => 'required|string|max:255',
             'Kategori' => 'required|in:Kantor Akuntan Publik (KAP),Biro Administrasi Efek (BAE),Notaris,Konsultan Hukum,Lainnya',
             'Afiliasi' => 'nullable|string|max:255',
+            'AfiliasiEn' => 'nullable|string|max:255',
             'Website' => 'nullable|string|max:255',
             'KantorPusat' => 'nullable|string',
+            'KantorPusatEn' => 'nullable|string',
             'Cabang' => 'nullable|string',
-            'Layanan' => 'nullable|string|max:255',
+            'CabangEn' => 'nullable|string',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
@@ -121,9 +125,11 @@ class AdminInvestorInformasiLainnyaController extends Controller
     {
         $validated = $request->validate([
             'Judul' => 'required|string|max:255',
+            'JudulEn' => 'nullable|string|max:255',
             'Kategori' => 'required|in:Fakta Material,Buyback Saham,Aksi Korporasi,Dividen,Buletin Investor,Lainnya',
             'TanggalPublikasi' => 'required|date',
             'Deskripsi' => 'nullable|string',
+            'DeskripsiEn' => 'nullable|string',
             'FileDokumen' => 'nullable|file|mimes:pdf|max:15360',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
@@ -155,9 +161,11 @@ class AdminInvestorInformasiLainnyaController extends Controller
 
         $validated = $request->validate([
             'Judul' => 'required|string|max:255',
+            'JudulEn' => 'nullable|string|max:255',
             'Kategori' => 'required|in:Fakta Material,Buyback Saham,Aksi Korporasi,Dividen,Buletin Investor,Lainnya',
             'TanggalPublikasi' => 'required|date',
             'Deskripsi' => 'nullable|string',
+            'DeskripsiEn' => 'nullable|string',
             'FileDokumen' => 'nullable|file|mimes:pdf|max:15360',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',

@@ -242,7 +242,12 @@
                                     @forelse($dokumenList as $idx => $doc)
                                         <tr data-kategori="{{ $doc->Kategori }}">
                                             <td class="text-center">{{ $idx + 1 }}</td>
-                                            <td class="font-weight-bold">{{ $doc->Judul }}</td>
+                                            <td class="font-weight-bold">
+                                                {{ $doc->Judul }}
+                                                @if($doc->JudulEn)
+                                                    <small class="d-block text-info font-weight-normal">{{ $doc->JudulEn }}</small>
+                                                @endif
+                                            </td>
                                             <td>
                                                 @php
                                                     $badgeClass = match($doc->Kategori) {
@@ -255,13 +260,25 @@
                                                 @endphp
                                                 <span class="badge {{ $badgeClass }}">{{ $doc->Kategori }}</span>
                                             </td>
-                                            <td class="small">{{ $doc->Deskripsi ?? '-' }}</td>
+                                            <td class="small">
+                                                {{ $doc->Deskripsi ?? '-' }}
+                                                @if($doc->DeskripsiEn)
+                                                    <small class="d-block text-info">{{ $doc->DeskripsiEn }}</small>
+                                                @endif
+                                            </td>
                                             <td class="text-center">
                                                 @if($doc->PathFile)
-                                                    <a href="{{ asset('storage/' . $doc->PathFile) }}" target="_blank" class="btn btn-xs btn-outline-danger">
-                                                        <i class="fas fa-file-pdf"></i> PDF ({{ $doc->FileSize }})
+                                                    <a href="{{ asset('storage/' . $doc->PathFile) }}" target="_blank" class="btn btn-xs btn-outline-danger mb-1">
+                                                        <i class="fas fa-file-pdf"></i> File 1 ({{ $doc->FileSize }})
                                                     </a>
-                                                @else
+                                                @endif
+                                                @if($doc->PathFile2)
+                                                    <br>
+                                                    <a href="{{ asset('storage/' . $doc->PathFile2) }}" target="_blank" class="btn btn-xs btn-outline-primary">
+                                                        <i class="fas fa-file-pdf"></i> File 2 ({{ $doc->FileSize2 }})
+                                                    </a>
+                                                @endif
+                                                @if(!$doc->PathFile && !$doc->PathFile2)
                                                     <span class="text-muted small">Tidak ada file</span>
                                                 @endif
                                             </td>
@@ -274,8 +291,15 @@
                                                 <button type="button" class="btn btn-xs btn-warning mr-1 btn-edit-dokumen"
                                                         data-id="{{ $doc->id }}"
                                                         data-judul="{{ $doc->Judul }}"
+                                                        data-judul-en="{{ $doc->JudulEn }}"
                                                         data-kategori="{{ $doc->Kategori }}"
                                                         data-deskripsi="{{ $doc->Deskripsi }}"
+                                                        data-deskripsi-en="{{ $doc->DeskripsiEn }}"
+                                                        data-label-file1="{{ $doc->LabelFile1 }}"
+                                                        data-label-file1-en="{{ $doc->LabelFile1En }}"
+                                                        data-label-file2="{{ $doc->LabelFile2 }}"
+                                                        data-label-file2-en="{{ $doc->LabelFile2En }}"
+                                                        data-has-file2="{{ $doc->PathFile2 ? '1' : '0' }}"
                                                         data-urutan="{{ $doc->Urutan }}"
                                                         data-status="{{ $doc->Status }}">
                                                     <i class="fas fa-edit"></i>
@@ -472,7 +496,7 @@
 
 <!-- MODAL TAMBAH DOKUMEN GCG -->
 <div class="modal fade" id="modalTambahDokumen" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <form action="{{ route('admin.investor.tata-kelola.store-dokumen') }}" method="POST" enctype="multipart/form-data">
                 @csrf
@@ -481,9 +505,19 @@
                     <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label>Judul Dokumen <span class="text-danger">*</span></label>
-                        <input type="text" name="Judul" class="form-control" required placeholder="Contoh: Pedoman Dewan Komisaris">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Dokumen (ID) <span class="text-danger">*</span></label>
+                                <input type="text" name="Judul" class="form-control" required placeholder="Contoh: Pedoman Dewan Komisaris">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Dokumen (EN)</label>
+                                <input type="text" name="JudulEn" class="form-control" placeholder="Example: Board of Commissioner Charter">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -496,15 +530,49 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label>Deskripsi Singkat</label>
-                        <textarea name="Deskripsi" rows="2" class="form-control" placeholder="Keterangan singkat dokumen..."></textarea>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Deskripsi Singkat (ID)</label>
+                                <textarea name="Deskripsi" rows="2" class="form-control" placeholder="Keterangan singkat dokumen..."></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Deskripsi Singkat (EN)</label>
+                                <textarea name="DeskripsiEn" rows="2" class="form-control" placeholder="Short description in English..."></textarea>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>File Dokumen (PDF, DOCX, XLSX) (Opsional)</label>
-                        <input type="file" name="FileDokumen[]" class="form-control-file" multiple>
-                        <small class="text-muted">Bisa memilih lebih dari 1 file sekaligus (multiple files). Boleh dikosongkan jika dokumen belum tersedia.</small>
+                    <div class="border rounded p-3 mb-3 bg-light">
+                        <div class="form-group mb-2">
+                            <label class="font-weight-bold">File Dokumen 1 (PDF, DOCX, XLSX) (Opsional)</label>
+                            <input type="file" name="FileDokumen" class="form-control-file">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile1" class="form-control form-control-sm" placeholder="Label File 1 ID (opsional, misal: Piagam Komite Audit)">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile1En" class="form-control form-control-sm" placeholder="Label File 1 EN (optional, e.g. Audit Committee Charter)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded p-3 mb-3 bg-light">
+                        <div class="form-group mb-2">
+                            <label class="font-weight-bold">File Dokumen 2 (Opsional — misal untuk Komite Audit)</label>
+                            <input type="file" name="FileDokumen2" class="form-control-file">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile2" class="form-control form-control-sm" placeholder="Label File 2 ID (opsional, misal: Pengangkatan Anggota Komite Audit)">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile2En" class="form-control form-control-sm" placeholder="Label File 2 EN (optional, e.g. Audit Committee's Member Appointment)">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
@@ -685,35 +753,79 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Dokumen (ID) <span class="text-danger">*</span></label>
+                                <input type="text" name="Judul" id="editJudulDokumen" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Dokumen (EN)</label>
+                                <input type="text" name="JudulEn" id="editJudulDokumenEn" class="form-control" placeholder="English title...">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="form-group">
-                        <label>Judul Dokumen <span class="text-danger">*</span></label>
-                        <input type="text" name="Judul" id="editJudulDokumen" class="form-control" required>
+                        <label>Kategori Dokumen <span class="text-danger">*</span></label>
+                        <select name="Kategori" id="editKategoriDokumen" class="form-control" required>
+                            <option value="Dokumen Tata Kelola">Dokumen Tata Kelola</option>
+                            <option value="Kebijakan Operasional">Kebijakan Operasional</option>
+                            <option value="Komite Audit">Komite Audit</option>
+                            <option value="Satuan Audit Internal">Satuan Audit Internal</option>
+                        </select>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Kategori Dokumen <span class="text-danger">*</span></label>
-                                <select name="Kategori" id="editKategoriDokumen" class="form-control" required>
-                                    <option value="Dokumen Tata Kelola">Dokumen Tata Kelola</option>
-                                    <option value="Kebijakan Operasional">Kebijakan Operasional</option>
-                                    <option value="Komite Audit">Komite Audit</option>
-                                    <option value="Satuan Audit Internal">Satuan Audit Internal</option>
-                                </select>
+                                <label>Deskripsi Singkat (ID)</label>
+                                <textarea name="Deskripsi" id="editDeskripsiDokumen" rows="2" class="form-control"></textarea>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Ganti File Dokumen (Opsional)</label>
-                                <input type="file" name="FileDokumen" class="form-control-file">
-                                <small class="text-muted">Biarkan kosong jika tidak ingin memperbarui file saat ini.</small>
+                                <label>Deskripsi Singkat (EN)</label>
+                                <textarea name="DeskripsiEn" id="editDeskripsiDokumenEn" rows="2" class="form-control" placeholder="Short description in English..."></textarea>
                             </div>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Deskripsi Singkat</label>
-                        <textarea name="Deskripsi" id="editDeskripsiDokumen" rows="2" class="form-control"></textarea>
+                    <div class="border rounded p-3 mb-3 bg-light">
+                        <div class="form-group mb-2">
+                            <label class="font-weight-bold">Ganti File Dokumen 1 (Opsional)</label>
+                            <input type="file" name="FileDokumen" class="form-control-file">
+                            <small class="text-muted">Biarkan kosong jika tidak ingin memperbarui file 1 saat ini.</small>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile1" id="editLabelFile1" class="form-control form-control-sm" placeholder="Label File 1 ID (opsional)">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile1En" id="editLabelFile1En" class="form-control form-control-sm" placeholder="Label File 1 EN (optional)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded p-3 mb-3 bg-light">
+                        <div class="form-group mb-2">
+                            <label class="font-weight-bold">Upload / Ganti File Dokumen 2 (Opsional)</label>
+                            <input type="file" name="FileDokumen2" class="form-control-file">
+                            <div class="custom-control custom-checkbox mt-1" id="wrapHapusFile2" style="display:none;">
+                                <input type="checkbox" class="custom-control-input" id="editHapusFile2" name="HapusFile2" value="1">
+                                <label class="custom-control-label text-danger small" for="editHapusFile2">Hapus File 2 yang tersimpan</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile2" id="editLabelFile2" class="form-control form-control-sm" placeholder="Label File 2 ID (opsional)">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="LabelFile2En" id="editLabelFile2En" class="form-control form-control-sm" placeholder="Label File 2 EN (optional)">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
@@ -837,8 +949,16 @@
             const url = '{{ route('admin.investor.tata-kelola.update-dokumen', ':id') }}'.replace(':id', id);
             $('#formEditDokumen').attr('action', url);
             $('#editJudulDokumen').val($(this).data('judul'));
+            $('#editJudulDokumenEn').val($(this).data('judul-en') || '');
             $('#editKategoriDokumen').val($(this).data('kategori'));
             $('#editDeskripsiDokumen').val($(this).data('deskripsi'));
+            $('#editDeskripsiDokumenEn').val($(this).data('deskripsi-en') || '');
+            $('#editLabelFile1').val($(this).data('label-file1') || '');
+            $('#editLabelFile1En').val($(this).data('label-file1-en') || '');
+            $('#editLabelFile2').val($(this).data('label-file2') || '');
+            $('#editLabelFile2En').val($(this).data('label-file2-en') || '');
+            $('#editHapusFile2').prop('checked', false);
+            $('#wrapHapusFile2').toggle($(this).data('has-file2') == 1);
             $('#editUrutanDokumen').val($(this).data('urutan'));
             $('#editStatusDokumen').val($(this).data('status'));
             $('#modalEditDokumen').modal('show');

@@ -95,7 +95,12 @@
                                             <td>
                                                 <span class="badge badge-info">{{ $lem->Kategori }}</span>
                                             </td>
-                                            <td class="small">{{ $lem->Afiliasi ?? '-' }}</td>
+                                            <td class="small">
+                                                {{ $lem->Afiliasi ?? '-' }}
+                                                @if($lem->AfiliasiEn)
+                                                    <small class="d-block text-info">{{ $lem->AfiliasiEn }}</small>
+                                                @endif
+                                            </td>
                                             <td>
                                                 @if($lem->Website)
                                                     <a href="{{ $lem->Website }}" target="_blank" class="small text-primary">
@@ -116,10 +121,12 @@
                                                         data-nama="{{ $lem->NamaInstitusi }}"
                                                         data-kategori="{{ $lem->Kategori }}"
                                                         data-afiliasi="{{ $lem->Afiliasi }}"
+                                                        data-afiliasi-en="{{ $lem->AfiliasiEn }}"
                                                         data-website="{{ $lem->Website }}"
                                                         data-pusat="{{ $lem->KantorPusat }}"
+                                                        data-pusat-en="{{ $lem->KantorPusatEn }}"
                                                         data-cabang="{{ $lem->Cabang }}"
-                                                        data-layanan="{{ $lem->Layanan }}"
+                                                        data-cabang-en="{{ $lem->CabangEn }}"
                                                         data-urutan="{{ $lem->Urutan }}"
                                                         data-status="{{ $lem->Status }}">
                                                     <i class="fas fa-edit"></i>
@@ -180,7 +187,12 @@
                                         <tr>
                                             <td class="text-center">{{ $idx + 1 }}</td>
                                             <td class="font-weight-bold">{{ $ket->TanggalPublikasi ? $ket->TanggalPublikasi->format('d/m/Y') : '-' }}</td>
-                                            <td class="font-weight-bold">{{ $ket->Judul }}</td>
+                                            <td class="font-weight-bold">
+                                                {{ $ket->Judul }}
+                                                @if($ket->JudulEn)
+                                                    <small class="d-block text-info font-weight-normal">{{ $ket->JudulEn }}</small>
+                                                @endif
+                                            </td>
                                             <td>
                                                 <span class="badge badge-primary">{{ $ket->Kategori }}</span>
                                             </td>
@@ -202,9 +214,11 @@
                                                 <button type="button" class="btn btn-xs btn-warning mr-1 btn-edit-keterbukaan"
                                                         data-id="{{ $ket->id }}"
                                                         data-judul="{{ $ket->Judul }}"
+                                                        data-judul-en="{{ $ket->JudulEn }}"
                                                         data-kategori="{{ $ket->Kategori }}"
                                                         data-tanggal="{{ $ket->TanggalPublikasi ? $ket->TanggalPublikasi->format('Y-m-d') : '' }}"
                                                         data-deskripsi="{{ $ket->Deskripsi }}"
+                                                        data-deskripsi-en="{{ $ket->DeskripsiEn }}"
                                                         data-urutan="{{ $ket->Urutan }}"
                                                         data-status="{{ $ket->Status }}">
                                                     <i class="fas fa-edit"></i>
@@ -268,43 +282,62 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Afiliasi / Jaringan Internasional</label>
+                                <label>Afiliasi Internasional (ID - Opsional)</label>
                                 <input type="text" name="Afiliasi" class="form-control" value="{{ old('Afiliasi') }}" placeholder="Contoh: Anggota Firma PKF International Limited">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Website Resmi</label>
-                                <input type="text" name="Website" class="form-control" value="{{ old('Website') }}" placeholder="Contoh: https://pkf.co.id atau pkf.co.id">
-                                <small class="text-muted">Bisa dengan atau tanpa https://</small>
+                                <label>Afiliasi Internasional (EN - Opsional)</label>
+                                <input type="text" name="AfiliasiEn" class="form-control" value="{{ old('AfiliasiEn') }}" placeholder="Example: Member Firm of PKF International Limited">
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Alamat &amp; Kontak Kantor Pusat</label>
-                        <textarea name="KantorPusat" rows="2" class="form-control" placeholder="Alamat lengkap, nomor telepon, dan nomor faksimili...">{{ old('KantorPusat') }}</textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Alamat &amp; Kontak Kantor Cabang (Opsional)</label>
-                        <textarea name="Cabang" rows="2" class="form-control" placeholder="Cabang Surabaya atau kota lainnya jika ada...">{{ old('Cabang') }}</textarea>
+                        <label>Website Resmi</label>
+                        <input type="text" name="Website" class="form-control" value="{{ old('Website') }}" placeholder="Contoh: https://pkf.co.id atau pkf.co.id">
+                        <small class="text-muted">Bisa dengan atau tanpa https://</small>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Ruang Lingkup Layanan</label>
-                                <input type="text" name="Layanan" class="form-control" value="{{ old('Layanan') }}" placeholder="Contoh: Pemutakhiran DPS Saham">
+                                <label>Alamat &amp; Kontak Kantor Pusat (ID)</label>
+                                <textarea name="KantorPusat" rows="2" class="form-control" placeholder="Alamat lengkap kantor pusat (ID)...">{{ old('KantorPusat') }}</textarea>
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat &amp; Kontak Kantor Pusat (EN)</label>
+                                <textarea name="KantorPusatEn" rows="2" class="form-control" placeholder="Head office address (EN)...">{{ old('KantorPusatEn') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat Kantor Cabang (ID - Opsional)</label>
+                                <textarea name="Cabang" rows="2" class="form-control" placeholder="Cabang Surabaya atau kota lainnya (ID)...">{{ old('Cabang') }}</textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat Kantor Cabang (EN - Opsional)</label>
+                                <textarea name="CabangEn" rows="2" class="form-control" placeholder="Branch office address (EN)...">{{ old('CabangEn') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label>Urutan</label>
                                 <input type="number" name="Urutan" class="form-control" value="{{ old('Urutan', 0) }}">
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label>Status</label>
                                 <select name="Status" class="form-control">
@@ -335,9 +368,19 @@
                     <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label>Judul Keterbukaan Informasi <span class="text-danger">*</span></label>
-                        <input type="text" name="Judul" class="form-control" required placeholder="Contoh: 28 April 2024 - Keterbukaan Informasi atau Fakta Material">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Keterbukaan Informasi (ID) <span class="text-danger">*</span></label>
+                                <input type="text" name="Judul" class="form-control" required placeholder="Contoh: Dividen Tunai Interim Tahun Buku 2026">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Keterbukaan Informasi (EN)</label>
+                                <input type="text" name="JudulEn" class="form-control" placeholder="Example: Interim Cash Dividends for Financial Year 2026">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
@@ -362,9 +405,19 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Ringkasan Isi / Keterangan</label>
-                        <textarea name="Deskripsi" rows="3" class="form-control" placeholder="Ringkasan poin keterbukaan informasi..."></textarea>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Ringkasan Isi / Keterangan (ID)</label>
+                                <textarea name="Deskripsi" rows="3" class="form-control" placeholder="Ringkasan poin keterbukaan informasi (ID)..."></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Ringkasan Isi / Keterangan (EN)</label>
+                                <textarea name="DeskripsiEn" rows="3" class="form-control" placeholder="Summary in English..."></textarea>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -434,31 +487,51 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Afiliasi Internasional (Opsional)</label>
+                                <label>Afiliasi Internasional (ID - Opsional)</label>
                                 <input type="text" name="Afiliasi" id="editAfiliasi" class="form-control">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Website Resmi</label>
-                                <input type="url" name="Website" id="editWebsite" class="form-control">
+                                <label>Afiliasi Internasional (EN - Opsional)</label>
+                                <input type="text" name="AfiliasiEn" id="editAfiliasiEn" class="form-control" placeholder="English affiliation...">
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Alamat Kantor Pusat</label>
-                        <textarea name="KantorPusat" id="editKantorPusat" rows="2" class="form-control"></textarea>
+                        <label>Website Resmi</label>
+                        <input type="text" name="Website" id="editWebsite" class="form-control">
                     </div>
 
-                    <div class="form-group">
-                        <label>Alamat Cabang / Operasional (Opsional)</label>
-                        <textarea name="Cabang" id="editCabang" rows="2" class="form-control"></textarea>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat Kantor Pusat (ID)</label>
+                                <textarea name="KantorPusat" id="editKantorPusat" rows="2" class="form-control"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat Kantor Pusat (EN)</label>
+                                <textarea name="KantorPusatEn" id="editKantorPusatEn" rows="2" class="form-control" placeholder="Head office address (EN)..."></textarea>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Jasa / Layanan yang Diberikan</label>
-                        <input type="text" name="Layanan" id="editLayanan" class="form-control">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat Cabang / Operasional (ID - Opsional)</label>
+                                <textarea name="Cabang" id="editCabang" rows="2" class="form-control"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Alamat Cabang / Operasional (EN - Opsional)</label>
+                                <textarea name="CabangEn" id="editCabangEn" rows="2" class="form-control" placeholder="Branch office address (EN)..."></textarea>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
@@ -500,22 +573,28 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-md-6">
                             <div class="form-group">
-                                <label>Judul Pengumuman / Dokumen <span class="text-danger">*</span></label>
+                                <label>Judul Pengumuman / Dokumen (ID) <span class="text-danger">*</span></label>
                                 <input type="text" name="Judul" id="editJudulKeterbukaan" class="form-control" required>
                             </div>
                         </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Judul Pengumuman / Dokumen (EN)</label>
+                                <input type="text" name="JudulEn" id="editJudulKeterbukaanEn" class="form-control" placeholder="English title...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Tanggal Publikasi <span class="text-danger">*</span></label>
                                 <input type="date" name="TanggalPublikasi" id="editTanggalPublikasi" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label>Kategori Informasi <span class="text-danger">*</span></label>
                                 <select name="Kategori" id="editKategoriKeterbukaan" class="form-control" required>
@@ -528,7 +607,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label>Ganti File Dokumen PDF (Opsional)</label>
                                 <input type="file" name="FileDokumen" class="form-control-file">
@@ -537,9 +616,19 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Ringkasan / Keterangan Tambahan</label>
-                        <textarea name="Deskripsi" id="editDeskripsiKeterbukaan" rows="2" class="form-control"></textarea>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Ringkasan / Keterangan Tambahan (ID)</label>
+                                <textarea name="Deskripsi" id="editDeskripsiKeterbukaan" rows="2" class="form-control"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Ringkasan / Keterangan Tambahan (EN)</label>
+                                <textarea name="DeskripsiEn" id="editDeskripsiKeterbukaanEn" rows="2" class="form-control" placeholder="Summary in English..."></textarea>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="row">
@@ -581,11 +670,13 @@
             $('#formEditLembaga').attr('action', url);
             $('#editNamaInstitusi').val($(this).data('nama'));
             $('#editKategoriLembaga').val($(this).data('kategori'));
-            $('#editAfiliasi').val($(this).data('afiliasi'));
-            $('#editWebsite').val($(this).data('website'));
-            $('#editKantorPusat').val($(this).data('pusat'));
-            $('#editCabang').val($(this).data('cabang'));
-            $('#editLayanan').val($(this).data('layanan'));
+            $('#editAfiliasi').val($(this).data('afiliasi') || '');
+            $('#editAfiliasiEn').val($(this).data('afiliasi-en') || '');
+            $('#editWebsite').val($(this).data('website') || '');
+            $('#editKantorPusat').val($(this).data('pusat') || '');
+            $('#editKantorPusatEn').val($(this).data('pusat-en') || '');
+            $('#editCabang').val($(this).data('cabang') || '');
+            $('#editCabangEn').val($(this).data('cabang-en') || '');
             $('#editUrutanLembaga').val($(this).data('urutan'));
             $('#editStatusLembaga').val($(this).data('status'));
             $('#modalEditLembaga').modal('show');
@@ -597,9 +688,11 @@
             const url = '{{ route('admin.investor.informasi-lainnya.update-keterbukaan', ':id') }}'.replace(':id', id);
             $('#formEditKeterbukaan').attr('action', url);
             $('#editJudulKeterbukaan').val($(this).data('judul'));
+            $('#editJudulKeterbukaanEn').val($(this).data('judul-en') || '');
             $('#editTanggalPublikasi').val($(this).data('tanggal'));
             $('#editKategoriKeterbukaan').val($(this).data('kategori'));
-            $('#editDeskripsiKeterbukaan').val($(this).data('deskripsi'));
+            $('#editDeskripsiKeterbukaan').val($(this).data('deskripsi') || '');
+            $('#editDeskripsiKeterbukaanEn').val($(this).data('deskripsi-en') || '');
             $('#editUrutanKeterbukaan').val($(this).data('urutan'));
             $('#editStatusKeterbukaan').val($(this).data('status'));
             $('#modalEditKeterbukaan').modal('show');

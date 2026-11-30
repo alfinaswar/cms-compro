@@ -21,6 +21,7 @@ use App\Models\RingkasanKinerjaPos;
 use App\Models\RingkasanKinerjaNilai;
 use App\Models\PengaturanKinerjaKeuangan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class InvestorFrontendController extends Controller
@@ -381,6 +382,26 @@ class InvestorFrontendController extends Controller
             'activeTab',
             'kantor'
         ));
+    }
+
+    /**
+     * Download Keterbukaan Informasi PDF with localized title filename (ID vs EN)
+     */
+    public function downloadKeterbukaan($locale, $id)
+    {
+        $item = KeterbukaanInformasi::where('Status', 'Aktif')->findOrFail($id);
+
+        if (!$item->PathFile || !Storage::disk('public')->exists($item->PathFile)) {
+            abort(404, 'File dokumen tidak ditemukan.');
+        }
+
+        $isEn = strtolower((string) ($locale ?: app()->getLocale())) === 'en';
+        $title = $isEn ? ($item->JudulEn ?: $item->Judul) : $item->Judul;
+        $ext = pathinfo($item->PathFile, PATHINFO_EXTENSION) ?: 'pdf';
+        $safeTitle = trim(preg_replace('/\s+/', ' ', preg_replace('/[\\\\\/:*?"<>|]+/', ' ', (string) $title)));
+        $filename = ($safeTitle !== '' ? $safeTitle : 'keterbukaan-' . $item->id) . '.' . $ext;
+
+        return Storage::disk('public')->download($item->PathFile, $filename);
     }
 
     /**

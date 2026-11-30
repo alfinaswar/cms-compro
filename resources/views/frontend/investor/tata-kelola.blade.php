@@ -210,8 +210,17 @@
                         <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 mb-8">
                             @if ($bagan->PathGambar)
                                 <div class="w-full rounded-xl overflow-hidden border border-slate-100">
-                                    <img src="{{ asset('storage/' . $bagan->PathGambar) }}" alt="{{ __('gcg.s1_title') }}"
-                                        class="w-full h-auto object-contain max-h-[500px] mx-auto">
+                                    <a href="{{ asset('storage/' . $bagan->PathGambar) }}"
+                                        class="glightbox block relative group cursor-zoom-in"
+                                        data-gallery="bagan-organisasi"
+                                        data-title="{{ __('gcg.s1_title') }}">
+                                        <img src="{{ asset('storage/' . $bagan->PathGambar) }}" alt="{{ __('gcg.s1_title') }}"
+                                            class="w-full h-auto object-contain max-h-[500px] mx-auto group-hover:opacity-95 transition-all">
+                                        <div class="absolute bottom-3 right-3 bg-slate-900/75 hover:bg-slate-900 text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                            {{ app()->getLocale() === 'en' ? 'Click to Zoom' : 'Klik untuk Perbesar' }}
+                                        </div>
+                                    </a>
                                 </div>
                             @else
                                 <div class="p-6 bg-slate-50/60 rounded-xl border border-slate-100 text-center">
@@ -373,87 +382,28 @@
                         </div>
 
                         @php
-                            $docsToDisplay = isset($semuaDokumenGcg) && $semuaDokumenGcg->isNotEmpty() 
-                                ? $semuaDokumenGcg 
-                                : $dokumenGcg->concat($kebijakan)->concat($komiteAudit);
+                            $isEnGcg = app()->getLocale() === 'en';
                         @endphp
 
-                        {{-- Filter Kategori Dokumen --}}
-                        <div class="flex flex-wrap items-center gap-2 mb-6" id="filter-kategori-gcg">
-                            <button type="button" data-filter="all"
-                                class="btn-gcg-cat active px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-[#0051d5] text-white shadow-sm">
-                                {{ __('gcg.all_categories') }} ({{ $docsToDisplay->count() }})
-                            </button>
-                            <button type="button" data-filter="Dokumen Tata Kelola"
-                                class="btn-gcg-cat px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
-                                Dokumen Tata Kelola
-                            </button>
-                            <button type="button" data-filter="Kebijakan Operasional"
-                                class="btn-gcg-cat px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
-                                Kebijakan Operasional
-                            </button>
-                            <button type="button" data-filter="Komite Audit"
-                                class="btn-gcg-cat px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
-                                Komite Audit
-                            </button>
-                            <button type="button" data-filter="Satuan Audit Internal"
-                                class="btn-gcg-cat px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
-                                Satuan Audit Internal
-                            </button>
-                        </div>
-
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8" id="grid-dokumen-gcg">
-                            @foreach ($docsToDisplay as $doc)
+                            @foreach ($dokumenGcg as $doc)
                                 @php
-                                    $catStyle = match($doc->Kategori) {
-                                        'Dokumen Tata Kelola' => [
-                                            'badge' => 'bg-blue-100 text-blue-800 border-blue-200',
-                                            'border' => 'border-blue-100 hover:border-blue-400',
-                                            'iconBg' => 'bg-blue-50 text-[#0051d5]',
-                                            'icon' => 'fa-shield-halved',
-                                            'btn' => 'text-[#0051d5] hover:text-blue-800',
-                                        ],
-                                        'Kebijakan Operasional' => [
-                                            'badge' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                                            'border' => 'border-emerald-100 hover:border-emerald-400',
-                                            'iconBg' => 'bg-emerald-50 text-emerald-600',
-                                            'icon' => 'fa-file-shield',
-                                            'btn' => 'text-emerald-700 hover:text-emerald-900',
-                                        ],
-                                        'Komite Audit' => [
-                                            'badge' => 'bg-amber-100 text-amber-900 border-amber-200',
-                                            'border' => 'border-amber-100 hover:border-amber-400',
-                                            'iconBg' => 'bg-amber-50 text-amber-600',
-                                            'icon' => 'fa-user-check',
-                                            'btn' => 'text-amber-700 hover:text-amber-900',
-                                        ],
-                                        'Satuan Audit Internal' => [
-                                            'badge' => 'bg-purple-100 text-purple-900 border-purple-200',
-                                            'border' => 'border-purple-100 hover:border-purple-400',
-                                            'iconBg' => 'bg-purple-50 text-purple-600',
-                                            'icon' => 'fa-clipboard-check',
-                                            'btn' => 'text-purple-700 hover:text-purple-900',
-                                        ],
-                                        default => [
-                                            'badge' => 'bg-slate-100 text-slate-800 border-slate-200',
-                                            'border' => 'border-slate-200 hover:border-slate-400',
-                                            'iconBg' => 'bg-slate-50 text-slate-600',
-                                            'icon' => 'fa-file-alt',
-                                            'btn' => 'text-slate-700 hover:text-slate-900',
-                                        ],
-                                    };
+                                    $dispJudul = $isEnGcg ? ($doc->JudulEn ?: $doc->Judul) : $doc->Judul;
+                                    $dispDeskripsi = $isEnGcg ? ($doc->DeskripsiEn ?: $doc->Deskripsi) : $doc->Deskripsi;
+                                    $dispLabel1 = $isEnGcg ? ($doc->LabelFile1En ?: ($doc->LabelFile1 ?: __('gcg.download'))) : ($doc->LabelFile1 ?: __('gcg.download'));
+                                    $dispLabel2 = $isEnGcg ? ($doc->LabelFile2En ?: ($doc->LabelFile2 ?: 'Download File 2')) : ($doc->LabelFile2 ?: 'Unduh File 2');
                                 @endphp
                                 <div data-kategori="{{ $doc->Kategori }}"
-                                    class="gcg-doc-card bg-white rounded-xl p-5 shadow-sm border {{ $catStyle['border'] }} flex flex-col justify-between hover:shadow-md transition-all">
+                                    class="gcg-doc-card bg-white rounded-xl p-5 shadow-sm border border-blue-100 hover:border-blue-400 flex flex-col justify-between hover:shadow-md transition-all">
                                     <div>
                                         <div class="flex items-start justify-between gap-2 mb-3">
                                             <div class="flex items-center gap-2">
                                                 <div
-                                                    class="w-9 h-9 rounded-lg {{ $catStyle['iconBg'] }} flex items-center justify-center text-sm flex-shrink-0">
-                                                    <i class="fa-solid {{ $catStyle['icon'] }}"></i>
+                                                    class="w-9 h-9 rounded-lg bg-blue-50 text-[#0051d5] flex items-center justify-center text-sm flex-shrink-0">
+                                                    <i class="fa-solid fa-shield-halved"></i>
                                                 </div>
-                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded border {{ $catStyle['badge'] }}">
-                                                    {{ $doc->Kategori }}
+                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded border bg-blue-100 text-blue-800 border-blue-200">
+                                                    {{ $isEnGcg ? 'Governance Document' : $doc->Kategori }}
                                                 </span>
                                             </div>
                                             @if ($doc->FileSize)
@@ -463,18 +413,25 @@
                                                 </span>
                                             @endif
                                         </div>
-                                        <h4 class="font-bold text-slate-900 text-sm leading-snug mb-1">{{ $doc->Judul }}</h4>
-                                        @if ($doc->Deskripsi)
-                                            <p class="text-xs text-slate-500 mb-4 leading-relaxed">{{ $doc->Deskripsi }}</p>
+                                        <h4 class="font-bold text-slate-900 text-sm leading-snug mb-1">{{ $dispJudul }}</h4>
+                                        @if ($dispDeskripsi)
+                                            <p class="text-xs text-slate-500 mb-4 leading-relaxed">{{ $dispDeskripsi }}</p>
                                         @endif
                                     </div>
-                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-end">
+                                    <div class="pt-3 border-t border-slate-100 flex flex-col items-end gap-1.5">
                                         @if ($doc->PathFile)
                                             <a href="{{ asset('storage/' . $doc->PathFile) }}" target="_blank"
-                                                class="inline-flex items-center gap-1.5 text-xs font-bold {{ $catStyle['btn'] }} transition-colors">
-                                                <i class="fa-solid fa-download text-xs"></i> {{ __('gcg.download') }}
+                                                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0051d5] hover:text-blue-800 transition-colors">
+                                                <i class="fa-solid fa-download text-xs"></i> {{ $dispLabel1 }}
                                             </a>
-                                        @else
+                                        @endif
+                                        @if ($doc->PathFile2)
+                                            <a href="{{ asset('storage/' . $doc->PathFile2) }}" target="_blank"
+                                                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0051d5] hover:text-blue-800 transition-colors">
+                                                <i class="fa-solid fa-download text-xs"></i> {{ $dispLabel2 }}
+                                            </a>
+                                        @endif
+                                        @if (!$doc->PathFile && !$doc->PathFile2)
                                             <span class="text-[11px] text-slate-400 italic">{{ __('gcg.coming_soon') }}</span>
                                         @endif
                                     </div>
@@ -489,24 +446,39 @@
 
                             <div class="space-y-3">
                                 @foreach ($kebijakan as $idx => $keb)
+                                    @php
+                                        $kebJudul = $isEnGcg ? ($keb->JudulEn ?: $keb->Judul) : $keb->Judul;
+                                        $kebDeskripsi = $isEnGcg ? ($keb->DeskripsiEn ?: $keb->Deskripsi) : $keb->Deskripsi;
+                                        $kebLabel1 = $isEnGcg ? ($keb->LabelFile1En ?: ($keb->LabelFile1 ?: __('gcg.view_full_guideline'))) : ($keb->LabelFile1 ?: __('gcg.view_full_guideline'));
+                                        $kebLabel2 = $isEnGcg ? ($keb->LabelFile2En ?: ($keb->LabelFile2 ?: 'Download File 2')) : ($keb->LabelFile2 ?: 'Unduh File 2');
+                                    @endphp
                                     <!-- REVISI 2: Dibuat terbuka semua (static), bukan toggle/accordion -->
                                     <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/50">
                                         <div
                                             class="p-4 font-bold text-xs md:text-sm text-slate-800 flex items-center gap-3 border-b border-slate-200 bg-white">
                                             <i class="fa-solid fa-shield-halved text-[#0051d5]"></i>
-                                            <span>{{ $keb->Judul }}</span>
+                                            <span>{{ $kebJudul }}</span>
                                         </div>
                                         <div class="px-4 py-4 text-xs text-slate-600">
                                             <p class="leading-relaxed mb-3">
-                                                {{ $keb->Deskripsi ?? __('gcg.s2_ops_desc_default') }}
+                                                {{ $kebDeskripsi ?? __('gcg.s2_ops_desc_default') }}
                                             </p>
-                                            @if ($keb->PathFile)
-                                                <a href="{{ asset('storage/' . $keb->PathFile) }}" target="_blank"
-                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-[#0051d5] font-semibold text-xs hover:bg-blue-100 transition-colors">
-                                                    <i class="fa-solid fa-file-pdf"></i>
-                                                    {{ __('gcg.view_full_guideline') }}
-                                                </a>
-                                            @endif
+                                            <div class="flex flex-wrap gap-2">
+                                                @if ($keb->PathFile)
+                                                    <a href="{{ asset('storage/' . $keb->PathFile) }}" target="_blank"
+                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-[#0051d5] font-semibold text-xs hover:bg-blue-100 transition-colors">
+                                                        <i class="fa-solid fa-file-pdf"></i>
+                                                        {{ $kebLabel1 }}
+                                                    </a>
+                                                @endif
+                                                @if ($keb->PathFile2)
+                                                    <a href="{{ asset('storage/' . $keb->PathFile2) }}" target="_blank"
+                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-[#0051d5] font-semibold text-xs hover:bg-blue-100 transition-colors">
+                                                        <i class="fa-solid fa-file-pdf"></i>
+                                                        {{ $kebLabel2 }}
+                                                    </a>
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
                                 @endforeach
@@ -615,15 +587,40 @@
                                     class="w-10 h-10 rounded-lg bg-blue-50 text-[#0051d5] flex items-center justify-center text-base mb-3">
                                     <i class="fa-solid fa-clipboard-check"></i>
                                 </div>
+                                @php
+                                    $piagamInternal = $komiteAudit->firstWhere('Kategori', 'Satuan Audit Internal');
+                                    $internalDesc = $piagamInternal
+                                        ? ($isEnGcg ? ($piagamInternal->DeskripsiEn ?: $piagamInternal->Deskripsi) : $piagamInternal->Deskripsi)
+                                        : null;
+                                @endphp
                                 <h3 class="font-bold text-slate-900 text-sm mb-1">{{ __('gcg.s4_internal_audit') }}</h3>
                                 <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                    {{ __('gcg.s4_internal_audit_desc') }}</p>
-                                @php $piagamInternal = $komiteAudit->firstWhere('Kategori', 'Satuan Audit Internal'); @endphp
-                                @if ($piagamInternal && $piagamInternal->PathFile)
-                                    <a href="{{ asset('storage/' . $piagamInternal->PathFile) }}" target="_blank"
-                                        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0051d5] hover:underline">
-                                        <i class="fa-solid fa-file-pdf"></i> {{ __('gcg.s4_internal_audit_charter') }}
-                                    </a>
+                                    {{ $internalDesc ?: __('gcg.s4_internal_audit_desc') }}</p>
+                                @if ($piagamInternal && ($piagamInternal->PathFile || $piagamInternal->PathFile2))
+                                    <div class="flex flex-col gap-2">
+                                        @if ($piagamInternal->PathFile)
+                                            @php
+                                                $intLbl1 = $isEnGcg
+                                                    ? ($piagamInternal->LabelFile1En ?: ($piagamInternal->LabelFile1 ?: __('gcg.s4_internal_audit_charter')))
+                                                    : ($piagamInternal->LabelFile1 ?: __('gcg.s4_internal_audit_charter'));
+                                            @endphp
+                                            <a href="{{ asset('storage/' . $piagamInternal->PathFile) }}" target="_blank"
+                                                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0051d5] hover:underline">
+                                                <i class="fa-solid fa-file-pdf"></i> {{ $intLbl1 }}
+                                            </a>
+                                        @endif
+                                        @if ($piagamInternal->PathFile2)
+                                            @php
+                                                $intLbl2 = $isEnGcg
+                                                    ? ($piagamInternal->LabelFile2En ?: ($piagamInternal->LabelFile2 ?: 'Document 2'))
+                                                    : ($piagamInternal->LabelFile2 ?: 'Dokumen 2');
+                                            @endphp
+                                            <a href="{{ asset('storage/' . $piagamInternal->PathFile2) }}" target="_blank"
+                                                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0051d5] hover:underline">
+                                                <i class="fa-solid fa-file-pdf"></i> {{ $intLbl2 }}
+                                            </a>
+                                        @endif
+                                    </div>
                                 @endif
                             </div>
 
@@ -632,15 +629,40 @@
                                     class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center text-base mb-3">
                                     <i class="fa-solid fa-user-check"></i>
                                 </div>
+                                @php
+                                    $piagamKomite = $komiteAudit->firstWhere('Kategori', 'Komite Audit');
+                                    $komiteDesc = $piagamKomite
+                                        ? ($isEnGcg ? ($piagamKomite->DeskripsiEn ?: $piagamKomite->Deskripsi) : $piagamKomite->Deskripsi)
+                                        : null;
+                                @endphp
                                 <h3 class="font-bold text-slate-900 text-sm mb-1">{{ __('gcg.s4_audit_committee') }}</h3>
                                 <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                    {{ __('gcg.s4_audit_committee_desc') }}</p>
-                                @php $piagamKomite = $komiteAudit->firstWhere('Kategori', 'Komite Audit'); @endphp
-                                @if ($piagamKomite && $piagamKomite->PathFile)
-                                    <a href="{{ asset('storage/' . $piagamKomite->PathFile) }}" target="_blank"
-                                        class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline">
-                                        <i class="fa-solid fa-file-pdf"></i> {{ __('gcg.s4_audit_committee_charter') }}
-                                    </a>
+                                    {{ $komiteDesc ?: __('gcg.s4_audit_committee_desc') }}</p>
+                                @if ($piagamKomite && ($piagamKomite->PathFile || $piagamKomite->PathFile2))
+                                    <div class="flex flex-col gap-2">
+                                        @if ($piagamKomite->PathFile)
+                                            @php
+                                                $komLbl1 = $isEnGcg
+                                                    ? ($piagamKomite->LabelFile1En ?: ($piagamKomite->LabelFile1 ?: __('gcg.s4_audit_committee_charter')))
+                                                    : ($piagamKomite->LabelFile1 ?: __('gcg.s4_audit_committee_charter'));
+                                            @endphp
+                                            <a href="{{ asset('storage/' . $piagamKomite->PathFile) }}" target="_blank"
+                                                class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline">
+                                                <i class="fa-solid fa-file-pdf"></i> {{ $komLbl1 }}
+                                            </a>
+                                        @endif
+                                        @if ($piagamKomite->PathFile2)
+                                            @php
+                                                $komLbl2 = $isEnGcg
+                                                    ? ($piagamKomite->LabelFile2En ?: ($piagamKomite->LabelFile2 ?: "Audit Committee's Member Appointment"))
+                                                    : ($piagamKomite->LabelFile2 ?: 'Pengangkatan Anggota Komite Audit');
+                                            @endphp
+                                            <a href="{{ asset('storage/' . $piagamKomite->PathFile2) }}" target="_blank"
+                                                class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline">
+                                                <i class="fa-solid fa-file-pdf"></i> {{ $komLbl2 }}
+                                            </a>
+                                        @endif
+                                    </div>
                                 @endif
                             </div>
                         </div>

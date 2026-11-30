@@ -160,8 +160,16 @@
                             </p>
                         </div>
 
+                        @php
+                            $isEnOther = app()->getLocale() === 'en';
+                        @endphp
                         <div class="space-y-4">
                             @foreach ($lembagaList as $lembaga)
+                                @php
+                                    $dispAfiliasi = $isEnOther ? ($lembaga->AfiliasiEn ?: $lembaga->Afiliasi) : $lembaga->Afiliasi;
+                                    $dispKantorPusat = $isEnOther ? ($lembaga->KantorPusatEn ?: $lembaga->KantorPusat) : $lembaga->KantorPusat;
+                                    $dispCabang = $isEnOther ? ($lembaga->CabangEn ?: $lembaga->Cabang) : $lembaga->Cabang;
+                                @endphp
                                 <div
                                     class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-[#0099ff] transition-all">
                                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
@@ -178,8 +186,8 @@
                                                 </span>
                                                 <h3 class="font-bold text-slate-900 text-base leading-snug">
                                                     {{ $lembaga->NamaInstitusi }}</h3>
-                                                @if ($lembaga->Afiliasi)
-                                                    <p class="text-xs text-slate-500 mt-0.5">{{ $lembaga->Afiliasi }}</p>
+                                                @if ($dispAfiliasi)
+                                                    <p class="text-xs text-slate-500 mt-0.5">{{ $dispAfiliasi }}</p>
                                                 @endif
                                             </div>
                                         </div>
@@ -194,30 +202,23 @@
                                     </div>
 
                                     <div
-                                        class="grid grid-cols-1 {{ $lembaga->Cabang || $lembaga->Layanan ? 'md:grid-cols-2' : '' }} gap-4 text-base text-slate-600">
-                                        @if ($lembaga->KantorPusat)
+                                        class="grid grid-cols-1 {{ $dispCabang ? 'md:grid-cols-2' : '' }} gap-4 text-base text-slate-600">
+                                        @if ($dispKantorPusat)
                                             <div class="bg-slate-50/70 p-4 sm:p-5 rounded-xl border border-slate-100">
                                                 <span class="font-bold text-slate-900 block mb-2 text-base">
                                                     {{ $lembaga->Kategori === 'Biro Administrasi Efek (BAE)' ? __('investor.other_address_operational') : __('investor.other_address_hq') }}:
                                                 </span>
                                                 <p class="whitespace-pre-line leading-relaxed text-slate-600 text-base">
-                                                    {{ $lembaga->KantorPusat }}</p>
+                                                    {{ $dispKantorPusat }}</p>
                                             </div>
                                         @endif
 
-                                        @if ($lembaga->Cabang)
+                                        @if ($dispCabang)
                                             <div class="bg-slate-50/70 p-4 sm:p-5 rounded-xl border border-slate-100">
                                                 <span
                                                     class="font-bold text-slate-900 block mb-2 text-base">{{ __('investor.other_address_branch') }}:</span>
                                                 <p class="whitespace-pre-line leading-relaxed text-slate-600 text-base">
-                                                    {{ $lembaga->Cabang }}</p>
-                                            </div>
-                                        @elseif($lembaga->Layanan)
-                                            <div class="bg-slate-50/70 p-4 sm:p-5 rounded-xl border border-slate-100">
-                                                <span
-                                                    class="font-bold text-slate-900 block mb-2 text-base">{{ __('investor.other_scope_label') }}:</span>
-                                                <p class="text-base text-slate-600 leading-relaxed">
-                                                    {{ $lembaga->Layanan }}</p>
+                                                    {{ $dispCabang }}</p>
                                             </div>
                                         @endif
                                     </div>
@@ -307,6 +308,11 @@
                             @forelse($itemsToDisplay as $item)
                                 @php
                                     $itemTahun = $item->TanggalPublikasi ? $item->TanggalPublikasi->format('Y') : '';
+                                    $dispJudul = $isEnOther ? ($item->JudulEn ?: $item->Judul) : $item->Judul;
+                                    $dispDeskripsi = $isEnOther ? ($item->DeskripsiEn ?: $item->Deskripsi) : $item->Deskripsi;
+                                    $downloadUrl = $isEnOther
+                                        ? route('frontend.investor.keterbukaan.download.en', ['locale' => 'en', 'id' => $item->id])
+                                        : route('frontend.investor.keterbukaan.download', ['locale' => 'id', 'id' => $item->id]);
                                     $badgeColor = 'bg-blue-50 text-[#0051d5] border-blue-200';
                                     if ($item->Kategori === 'Buyback Saham') {
                                         $badgeColor = 'bg-indigo-50 text-indigo-700 border-indigo-200';
@@ -321,10 +327,10 @@
 
                                 <div
                                     class="keterbukaan-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-[#0099ff] hover:shadow-md transition-all"
-                                    data-judul="{{ strtolower($item->Judul) }}"
+                                    data-judul="{{ strtolower($dispJudul) }}"
                                     data-kategori="{{ $item->Kategori }}"
                                     data-tahun="{{ $itemTahun }}"
-                                    data-deskripsi="{{ strtolower($item->Deskripsi ?? '') }}">
+                                    data-deskripsi="{{ strtolower($dispDeskripsi ?? '') }}">
                                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                                         <div class="flex items-start gap-3.5">
                                             <div
@@ -347,16 +353,16 @@
                                                     @endif
                                                 </div>
                                                 <h3 class="font-bold text-slate-900 text-sm md:text-base leading-snug">
-                                                    {{ $item->Judul }}</h3>
-                                                @if ($item->Deskripsi)
+                                                    {{ $dispJudul }}</h3>
+                                                @if ($dispDeskripsi)
                                                     <p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">
-                                                        {{ $item->Deskripsi }}</p>
+                                                        {{ $dispDeskripsi }}</p>
                                                 @endif
                                             </div>
                                         </div>
 
                                         @if ($item->PathFile)
-                                            <a href="{{ asset('storage/' . $item->PathFile) }}" target="_blank"
+                                            <a href="{{ $downloadUrl }}"
                                                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-[#0099ff] text-slate-700 hover:text-white font-semibold text-xs border border-slate-200 transition-colors self-end sm:self-center whitespace-nowrap shadow-sm">
                                                 <i class="fa-solid fa-download text-xs"></i>
                                                 {{ __('investor.other_s2_download') }}
@@ -375,6 +381,11 @@
                                 class="p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-500 text-xs">
                                 {{ __('investor.other_s2_empty') }}
                             </div>
+                        </div>
+
+                        <div id="keterbukaan-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2" style="display: none;">
+                            <p id="keterbukaan-page-info" class="text-xs text-slate-500"></p>
+                            <div id="keterbukaan-page-buttons" class="flex items-center gap-1.5 flex-wrap"></div>
                         </div>
                     </section>
 
@@ -600,22 +611,81 @@
                     });
                 }
 
-                // LIVE SEARCH KETERBUKAAN INFORMASI (TANPA LOAD / RELOAD)
+                // LIVE SEARCH + PAGINATION KETERBUKAAN INFORMASI (TANPA LOAD / RELOAD)
                 const searchKeterbukaan = document.getElementById('search-keterbukaan');
                 const tahunKeterbukaan = document.getElementById('filter-tahun-keterbukaan');
                 const kategoriKeterbukaan = document.getElementById('filter-kategori-keterbukaan');
                 const resetBtnKeterbukaan = document.getElementById('btn-reset-keterbukaan');
-                const keterbukaanCards = document.querySelectorAll('.keterbukaan-card');
+                const keterbukaanCards = Array.from(document.querySelectorAll('.keterbukaan-card'));
                 const countNum = document.getElementById('keterbukaan-count-num');
                 const emptyState = document.getElementById('keterbukaan-empty-state');
+                const paginationWrap = document.getElementById('keterbukaan-pagination');
+                const pageInfo = document.getElementById('keterbukaan-page-info');
+                const pageButtons = document.getElementById('keterbukaan-page-buttons');
+                const isEnLocale = @json(app()->getLocale() === 'en');
+                const perPage = 6;
+                let currentPage = 1;
+                let matchedCards = keterbukaanCards;
+
+                function renderKeterbukaanPage() {
+                    const total = matchedCards.length;
+                    const totalPages = Math.max(1, Math.ceil(total / perPage));
+                    if (currentPage > totalPages) currentPage = totalPages;
+
+                    const start = (currentPage - 1) * perPage;
+                    const end = start + perPage;
+
+                    keterbukaanCards.forEach(card => { card.style.display = 'none'; });
+                    matchedCards.slice(start, end).forEach(card => { card.style.display = ''; });
+
+                    if (countNum) countNum.textContent = total;
+                    if (emptyState) emptyState.style.display = total === 0 ? 'block' : 'none';
+
+                    if (!paginationWrap || !pageButtons || !pageInfo) return;
+                    if (total <= perPage) {
+                        paginationWrap.style.display = 'none';
+                        return;
+                    }
+
+                    paginationWrap.style.display = 'flex';
+                    const from = start + 1;
+                    const to = Math.min(end, total);
+                    pageInfo.textContent = isEnLocale
+                        ? `Showing ${from}-${to} of ${total} documents`
+                        : `Menampilkan ${from}-${to} dari ${total} dokumen`;
+
+                    pageButtons.innerHTML = '';
+                    const makeBtn = (label, page, disabled, active) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.innerHTML = label;
+                        btn.disabled = disabled;
+                        btn.className = active
+                            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0051d5] text-white shadow-sm'
+                            : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors';
+                        if (!disabled && !active) {
+                            btn.addEventListener('click', () => {
+                                currentPage = page;
+                                renderKeterbukaanPage();
+                                document.getElementById('keterbukaan-informasi')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            });
+                        }
+                        return btn;
+                    };
+
+                    pageButtons.appendChild(makeBtn('<i class="fa-solid fa-chevron-left text-[10px]"></i>', currentPage - 1, currentPage === 1, false));
+                    for (let p = 1; p <= totalPages; p++) {
+                        pageButtons.appendChild(makeBtn(String(p), p, false, p === currentPage));
+                    }
+                    pageButtons.appendChild(makeBtn('<i class="fa-solid fa-chevron-right text-[10px]"></i>', currentPage + 1, currentPage === totalPages, false));
+                }
 
                 function filterKeterbukaanList() {
                     const query = searchKeterbukaan ? searchKeterbukaan.value.toLowerCase().trim() : '';
                     const selectedTahun = tahunKeterbukaan ? tahunKeterbukaan.value : 'all';
                     const selectedKategori = kategoriKeterbukaan ? kategoriKeterbukaan.value : 'all';
 
-                    let visibleCount = 0;
-                    keterbukaanCards.forEach(card => {
+                    matchedCards = keterbukaanCards.filter(card => {
                         const judul = card.getAttribute('data-judul') || '';
                         const deskripsi = card.getAttribute('data-deskripsi') || '';
                         const kategori = card.getAttribute('data-kategori') || '';
@@ -624,22 +694,11 @@
                         const matchesQuery = !query || judul.includes(query) || deskripsi.includes(query);
                         const matchesTahun = selectedTahun === 'all' || tahun === selectedTahun;
                         const matchesKategori = selectedKategori === 'all' || kategori === selectedKategori;
-
-                        if (matchesQuery && matchesTahun && matchesKategori) {
-                            card.style.display = '';
-                            visibleCount++;
-                        } else {
-                            card.style.display = 'none';
-                        }
+                        return matchesQuery && matchesTahun && matchesKategori;
                     });
 
-                    if (countNum) {
-                        countNum.textContent = visibleCount;
-                    }
-
-                    if (emptyState) {
-                        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-                    }
+                    currentPage = 1;
+                    renderKeterbukaanPage();
                 }
 
                 if (searchKeterbukaan) {
@@ -660,12 +719,8 @@
                     });
                 }
 
-                // Initial filter on load jika ada query param
-                if ((searchKeterbukaan && searchKeterbukaan.value) || 
-                    (tahunKeterbukaan && tahunKeterbukaan.value !== 'all') || 
-                    (kategoriKeterbukaan && kategoriKeterbukaan.value !== 'all')) {
-                    filterKeterbukaanList();
-                }
+                // Initial filter & pagination render on load
+                filterKeterbukaanList();
 
                 // SCROLLSPY & ACTIVE LINK
                 const sidebarLinks = document.querySelectorAll('#sidebar-nav .sidebar-link');

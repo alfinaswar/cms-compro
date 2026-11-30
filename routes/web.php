@@ -80,6 +80,7 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'id|en']], functio
     Route::get('/laporan-investor/informasi-finansial/', [InvestorFrontendController::class, 'informasiFinansial'])->name('frontend.investor.informasi-finansial');
     Route::get('/laporan-investor/tata-kelola-perusahaan/', [InvestorFrontendController::class, 'tataKelola'])->name('frontend.investor.tata-kelola');
     Route::get('/laporan-investor/informasi-lainnya/', [InvestorFrontendController::class, 'informasiLainnya'])->name('frontend.investor.informasi-lainnya');
+    Route::get('/laporan-investor/keterbukaan/{id}/unduh/', [InvestorFrontendController::class, 'downloadKeterbukaan'])->name('frontend.investor.keterbukaan.download');
     Route::post('/laporan-investor/kirim-wbs/', [InvestorFrontendController::class, 'submitWbs'])
         ->middleware('throttle:5,1')
         ->name('frontend.investor.wbs.store');
@@ -90,6 +91,7 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'id|en']], functio
     Route::get('/investor-relations/financial-information/', [InvestorFrontendController::class, 'informasiFinansial'])->name('frontend.investor.informasi-finansial.en');
     Route::get('/investor-relations/corporate-governance/', [InvestorFrontendController::class, 'tataKelola'])->name('frontend.investor.tata-kelola.en');
     Route::get('/investor-relations/other-information/', [InvestorFrontendController::class, 'informasiLainnya'])->name('frontend.investor.informasi-lainnya.en');
+    Route::get('/investor-relations/disclosure/{id}/download/', [InvestorFrontendController::class, 'downloadKeterbukaan'])->name('frontend.investor.keterbukaan.download.en');
     Route::post('/investor-relations/submit-wbs/', [InvestorFrontendController::class, 'submitWbs'])
         ->middleware('throttle:5,1')
         ->name('frontend.investor.wbs.store.en');
