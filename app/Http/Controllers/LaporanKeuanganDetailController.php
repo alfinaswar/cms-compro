@@ -102,7 +102,11 @@ class LaporanKeuanganDetailController extends Controller
 
     public function download($id)
     {
-        $detail = LaporanKeuanganDetail::whereHas('jenis')->findOrFail($id);
+        $query = LaporanKeuanganDetail::whereHas('jenis');
+        if (!auth()->check()) {
+            $query->where('Status', 'Aktif');
+        }
+        $detail = $query->findOrFail($id);
         if (!$detail->PathFile || !Storage::disk('public')->exists($detail->PathFile)) {
             abort(404, 'File laporan tidak ditemukan.');
         }

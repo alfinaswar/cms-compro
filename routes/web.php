@@ -59,6 +59,10 @@ Route::get('/', function () {
 Auth::routes();
 Route::get('/admin/home/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+// Download dokumen laporan keuangan (public, tanpa auth/locale agar counter FE & admin sama)
+Route::get('laporan-download/{id}/', [LaporanKeuanganDetailController::class, 'download'])
+    ->name('laporan.download');
+
 Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'id|en']], function () {
     Route::get('/', [LandingPageController::class, 'index'])->name('frontend.main');
 
@@ -389,9 +393,6 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
         });
     });
 
-    // Download dokumen (public)
-    Route::get('laporan-download/{id}/', [LaporanKeuanganDetailController::class, 'download'])
-        ->name('laporan.download');
     Route::prefix('struktur-organisasi')->group(function () {
         Route::get('/', [StrukturOrganisasiController::class, 'index'])->name('struktur-organisasi.index');
         Route::get('/create/', [StrukturOrganisasiController::class, 'create'])->name('struktur-organisasi.create');

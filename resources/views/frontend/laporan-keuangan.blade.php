@@ -308,7 +308,7 @@
                                         </span> --}}
 
                                         <!-- Download Button -->
-                                        <a href="{{ asset('storage/' . $kat->PathFile) }}" target="_blank"
+                                        <a href="{{ route('laporan.download', $kat->id) }}"
                                             class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-[#0052CC] bg-white hover:bg-[#0052CC] hover:text-white rounded-xl transition-all shadow-sm border border-blue-200 hover:border-[#0052CC] hover:shadow-md">
                                             <i class="fa-solid fa-download text-sm"></i>
                                             {{ __('Download File') }}
@@ -521,8 +521,7 @@
                                         </div>
 
                                         <div class="pt-2 flex flex-wrap items-center gap-3">
-                                            <a href="{{ asset('storage/' . $report->PathFile) }}" target="_blank"
-                                                download
+                                            <a href="{{ route('laporan.download', $report->id) }}"
                                                 class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0099ff] hover:bg-[#0080d6] text-white text-xs md:text-sm font-semibold rounded-xl shadow-sm shadow-[#0099ff]/30 transition-all">
                                                 <i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
                                                 {{ __('Download Report (PDF)') }}
@@ -700,8 +699,7 @@
                                                         <span
                                                             class="text-emerald-600 font-semibold">{{ __('Available') }}</span>
                                                     </div>
-                                                    <a href="{{ asset('storage/' . $report->PathFile) }}" target="_blank"
-                                                        download
+                                                    <a href="{{ route('laporan.download', $report->id) }}"
                                                         class="w-full flex items-center justify-center gap-1.5 py-2 bg-white hover:bg-[#0080d6] text-[#0051D5] hover:text-white text-xs font-semibold rounded-xl shadow-xs transition-all">
                                                         <i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
                                                         {{ __('gcg.download_pdf') }}

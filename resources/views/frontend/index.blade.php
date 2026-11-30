@@ -1190,14 +1190,11 @@
                                 : \App\Services\LocalizedUrlService::route('static-pages.show', [
                                     'slug' => 'kebijakan-privasi',
                                 ], $currentLocale);
-                            $faqUrl = \App\Services\LocalizedUrlService::route('static-pages.show', ['slug' => 'faq'], $currentLocale);
                         @endphp
                         <a href="{{ $termsUrl }}"
                             class="text-slate-500 hover:text-white transition-colors">{{ __('Terms & Conditions') }}</a>
                         <a href="{{ $privacyUrl }}"
                             class="text-slate-500 hover:text-white transition-colors">{{ __('Privacy Policy') }}</a>
-                        <a href="{{ $faqUrl }}"
-                            class="text-slate-500 hover:text-white transition-colors">{{ __('Cookies') }}</a>
                         <a href="{{ \App\Services\LocalizedUrlService::route('frontend.sitemap', [], $currentLocale) }}"
                             class="text-slate-500 hover:text-white transition-colors">
                             {{ __('Sitemap') }}

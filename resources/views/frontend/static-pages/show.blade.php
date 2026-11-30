@@ -117,7 +117,7 @@
                             <button onclick="navigator.clipboard.writeText('{{ $shareUrl }}');" type="button"
                                 class="inline-flex items-center px-3 py-2 bg-slate-400 hover:bg-slate-600 text-white text-sm font-semibold rounded-full shadow transition-colors"
                                 title="{{ __('Copy Link') }}">
-                                <i class="fa-regular fa-link mr-2"></i> {{ __('Copy Link') }}
+                                <i class="fa-solid fa-link mr-2"></i> {{ __('Copy Link') }}
                             </button>
                         </div>
                     </div>
