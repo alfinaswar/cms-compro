@@ -27,7 +27,7 @@ class ContactUsController extends Controller
      */
     public function index()
     {
-        $subject = MasterSubject::get();
+        $subject = MasterSubject::orderBy('Urutan', 'asc')->orderBy('id', 'asc')->get();
         $kantor = MasterKantor::where('Status', 'Aktif')
             ->orderBy('Urutan', 'asc')
             ->get();

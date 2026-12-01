@@ -170,7 +170,6 @@ class LocalizedUrlService
         $map = [
             'privacy-policy' => 'kebijakan-privasi',
             'terms-conditions' => 'syarat-ketentuan',
-            'about-us' => 'tentang-kami',
         ];
 
         return $map[$slug] ?? $slug;

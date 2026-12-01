@@ -37,8 +37,9 @@
                             <thead class="bg-light">
                                 <tr>
                                     <th style="width: 5%" class="text-center">No</th>
-                                    <th style="width: 45%">Nama Subjek</th>
-                                    <th style="width: 35%">Nama Terjemahan</th>
+                                    <th style="width: 8%" class="text-center">Urutan</th>
+                                    <th style="width: 40%">Nama Subjek</th>
+                                    <th style="width: 32%">Nama Terjemahan</th>
                                     <th style="width: 15%" class="text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -72,13 +73,18 @@
                                 placeholder="Contoh: Penawaran, Umum" required autofocus>
                             <span id="create_error_nama" class="invalid-feedback d-block" style="display:none;"></span>
                         </div>
-                        <div class="form-group mb-0">
+                        <div class="form-group mb-2">
                             <label for="create_subject_nama_translate">Nama Terjemahan <small
                                     class="text-muted">(opsional)</small></label>
                             <input type="text" id="create_subject_nama_translate" name="NamaTranslate"
                                 class="form-control" placeholder="Subject (English)">
                             <span id="create_error_nama_translate" class="invalid-feedback d-block"
                                 style="display:none;"></span>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="create_subject_urutan">Nomor Urutan</label>
+                            <input type="number" id="create_subject_urutan" name="Urutan"
+                                class="form-control" value="0" min="0">
                         </div>
                     </div>
                     <div class="modal-footer justify-content-between">
@@ -115,13 +121,18 @@
                             <input type="text" id="edit_subject_nama" name="Nama" class="form-control" required>
                             <span id="edit_error_nama" class="invalid-feedback d-block" style="display:none;"></span>
                         </div>
-                        <div class="form-group mb-0">
+                        <div class="form-group mb-2">
                             <label for="edit_subject_nama_translate">Nama Terjemahan <small
                                     class="text-muted">(opsional)</small></label>
                             <input type="text" id="edit_subject_nama_translate" name="NamaTranslate"
                                 class="form-control">
                             <span id="edit_error_nama_translate" class="invalid-feedback d-block"
                                 style="display:none;"></span>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="edit_subject_urutan">Nomor Urutan</label>
+                            <input type="number" id="edit_subject_urutan" name="Urutan"
+                                class="form-control" value="0" min="0">
                         </div>
                     </div>
                     <div class="modal-footer justify-content-between">
@@ -167,6 +178,11 @@
                         className: 'text-center'
                     },
                     {
+                        data: 'Urutan',
+                        name: 'Urutan',
+                        className: 'text-center'
+                    },
+                    {
                         data: 'Nama',
                         name: 'Nama',
                         render: function(data) {
@@ -209,6 +225,10 @@
                 $.ajax({
                     url: '{{ route('subjek.store') }}',
                     type: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
                     data: $(this).serialize(),
                     dataType: 'json',
                     success: function(res) {
@@ -287,11 +307,13 @@
                 var id = $(this).data('id');
                 var nama = $(this).data('nama');
                 var namaTranslate = $(this).data('namatranslate') || '';
+                var urutan = $(this).data('urutan') ?? 0;
 
                 // Isi form edit
                 $('#edit_subject_id').val(id);
                 $('#edit_subject_nama').val(nama);
                 $('#edit_subject_nama_translate').val(namaTranslate);
+                $('#edit_subject_urutan').val(urutan);
 
                 // Reset state error
                 $('#edit_error_nama, #edit_error_nama_translate').hide().text('');

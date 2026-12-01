@@ -78,6 +78,30 @@ class MasterProdukController extends Controller
         return view('pages.admin.master-produk.index', compact('allParents'));
     }
 
+    private function parentOptions(): array
+    {
+        $all = MasterProduk::whereNull('parent_id')
+            ->with(['children' => function ($q) {
+                $q->with('children');
+            }])
+            ->orderBy('Urutan', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
+        $options = [];
+        foreach ($all as $top) {
+            $options[] = ['id' => $top->id, 'label' => $top->Nama];
+            foreach ($top->children as $sub) {
+                $options[] = ['id' => $sub->id, 'label' => "\u{00A0}\u{00A0}\u{00A0}↳ " . $sub->Nama];
+                foreach ($sub->children as $subSub) {
+                    $options[] = ['id' => $subSub->id, 'label' => "\u{00A0}\u{00A0}\u{00A0}\u{00A0}\u{00A0}\u{00A0}↳ " . $subSub->Nama];
+                }
+            }
+        }
+
+        return $options;
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -98,6 +122,7 @@ class MasterProdukController extends Controller
             return response()->json([
                 'status' => 200,
                 'message' => 'Produk/Layanan berhasil ditambahkan.',
+                'parents' => $this->parentOptions(),
             ]);
         }
 
@@ -147,6 +172,7 @@ class MasterProdukController extends Controller
             return response()->json([
                 'status' => 200,
                 'message' => 'Produk/Layanan berhasil diperbarui.',
+                'parents' => $this->parentOptions(),
             ]);
         }
 
@@ -163,6 +189,10 @@ class MasterProdukController extends Controller
         $produk->update(['UserDelete' => auth()->user() ? auth()->user()->name : 'system']);
         $produk->delete();
 
-        return response()->json(['status' => 200, 'message' => 'Produk/Layanan berhasil dihapus']);
+        return response()->json([
+            'status' => 200,
+            'message' => 'Produk/Layanan berhasil dihapus',
+            'parents' => $this->parentOptions(),
+        ]);
     }
 }

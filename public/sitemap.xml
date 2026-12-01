@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://localhost/id/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://localhost/en/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://localhost/id/tentang-kami/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/tentang-kami/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://localhost/en/about-us/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/tentang-kami/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://localhost/id/hubungi-kami/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/hubungi-kami/"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://localhost/en/contact-us/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/hubungi-kami/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://localhost/id/karir/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/karir/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://localhost/en/career/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/karir/"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://localhost/id/laporan-investor/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/"/>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://localhost/en/investor-relations/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://localhost/id/laporan-investor/informasi-finansial/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/informasi-finansial/"/>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://localhost/en/investor-relations/financial-information/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/informasi-finansial/"/>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://localhost/id/laporan-investor/tata-kelola-perusahaan/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/tata-kelola-perusahaan/"/>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://localhost/en/investor-relations/corporate-governance/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/tata-kelola-perusahaan/"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://localhost/id/laporan-investor/informasi-lainnya/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/informasi-lainnya/"/>
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://localhost/en/investor-relations/other-information/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/laporan-investor/informasi-lainnya/"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://localhost/id/peta-situs/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/peta-situs/"/>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://localhost/en/sitemap/</loc>
-    <lastmod>2026-11-28T03:08:25+00:00</lastmod>
+    <lastmod>2026-12-01T01:25:17+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/peta-situs/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://localhost/id/solusi/identitas/</loc>
-    <lastmod>2026-10-09T14:25:16+00:00</lastmod>
+    <lastmod>2026-11-15T08:58:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/"/>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/identitas/</loc>
-    <lastmod>2026-10-09T14:25:16+00:00</lastmod>
+    <lastmod>2026-11-15T08:58:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/"/>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://localhost/id/solusi/pembayaran/</loc>
-    <lastmod>2026-10-31T02:54:02+00:00</lastmod>
+    <lastmod>2026-11-15T09:00:39+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/"/>
@@ -186,7 +186,7 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/pembayaran/</loc>
-    <lastmod>2026-10-31T02:54:02+00:00</lastmod>
+    <lastmod>2026-11-15T09:00:39+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/"/>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://localhost/id/solusi/perlindungan-merek/</loc>
-    <lastmod>2026-10-15T04:27:48+00:00</lastmod>
+    <lastmod>2026-11-15T08:56:31+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/"/>
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/perlindungan-merek/</loc>
-    <lastmod>2026-10-15T04:27:48+00:00</lastmod>
+    <lastmod>2026-11-15T08:56:31+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/"/>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://localhost/id/solusi/percetakan-komersil/</loc>
-    <lastmod>2026-10-15T04:09:24+00:00</lastmod>
+    <lastmod>2026-11-15T08:56:55+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/"/>
@@ -218,79 +218,31 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/percetakan-komersil/</loc>
-    <lastmod>2026-10-15T04:09:24+00:00</lastmod>
+    <lastmod>2026-11-15T08:56:55+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/percetakan-komersil/"/>
   </url>
   <url>
-    <loc>https://localhost/id/solusi/Culpa iure architec/</loc>
-    <lastmod>2026-10-31T02:49:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/Culpa iure architec/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/Culpa iure architec/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/Culpa iure architec/</loc>
-    <lastmod>2026-10-31T02:49:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/Culpa iure architec/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/Culpa iure architec/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/Culpa iure architec2/</loc>
-    <lastmod>2026-10-31T02:50:47+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/Culpa iure architec2/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/Culpa iure architec2/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/Culpa iure architec2/</loc>
-    <lastmod>2026-10-31T02:50:47+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/Culpa iure architec2/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/Culpa iure architec2/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/culpa-iure-architec2/</loc>
-    <lastmod>2026-10-31T02:52:36+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/culpa-iure-architec2/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/culpa-iure-architec2/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/culpa-iure-architec2/</loc>
-    <lastmod>2026-10-31T02:52:36+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/culpa-iure-architec2/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/culpa-iure-architec2/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/percetakan-komersil/pasport/</loc>
-    <lastmod>2026-10-21T09:02:17+00:00</lastmod>
+    <loc>https://localhost/id/solusi/percetakan-komersil/promo-plus/</loc>
+    <lastmod>2026-11-16T07:38:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/pasport/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/percetakan-komersil/pasport/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/promo-plus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/percetakan-komersil/promo-plus/"/>
   </url>
   <url>
-    <loc>https://localhost/en/solutions/percetakan-komersil/pasport/</loc>
-    <lastmod>2026-10-21T09:02:17+00:00</lastmod>
+    <loc>https://localhost/en/solutions/percetakan-komersil/promo-plus/</loc>
+    <lastmod>2026-11-16T07:38:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/pasport/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/percetakan-komersil/pasport/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/promo-plus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/percetakan-komersil/promo-plus/"/>
   </url>
   <url>
     <loc>https://localhost/id/solusi/identitas/paspor/</loc>
-    <lastmod>2026-10-21T14:04:24+00:00</lastmod>
+    <lastmod>2026-11-15T10:13:31+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/paspor/"/>
@@ -298,175 +250,47 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/identitas/paspor/</loc>
-    <lastmod>2026-10-21T14:04:24+00:00</lastmod>
+    <lastmod>2026-11-15T10:13:31+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/paspor/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/paspor/"/>
   </url>
   <url>
-    <loc>https://localhost/id/solusi/pembayaran/cheque/</loc>
-    <lastmod>2026-11-18T01:29:00+00:00</lastmod>
+    <loc>https://localhost/id/solusi/pembayaran/kartu-bank-smart-card-finansial/</loc>
+    <lastmod>2026-11-15T11:49:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/cheque/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/cheque/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/kartu-bank-smart-card-finansial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/kartu-bank-smart-card-finansial/"/>
   </url>
   <url>
-    <loc>https://localhost/en/solutions/pembayaran/cheque/</loc>
-    <lastmod>2026-11-18T01:29:00+00:00</lastmod>
+    <loc>https://localhost/en/solutions/pembayaran/kartu-bank-smart-card-finansial/</loc>
+    <lastmod>2026-11-15T11:49:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/cheque/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/cheque/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/kartu-bank-smart-card-finansial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/kartu-bank-smart-card-finansial/"/>
   </url>
   <url>
-    <loc>https://localhost/id/solusi/pembayaran/banking-cards/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
+    <loc>https://localhost/id/solusi/pembayaran/cek-bilyet-giro-passbook/</loc>
+    <lastmod>2026-11-15T11:06:26+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/banking-cards/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/banking-cards/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/cek-bilyet-giro-passbook/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/cek-bilyet-giro-passbook/"/>
   </url>
   <url>
-    <loc>https://localhost/en/solutions/pembayaran/banking-cards/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
+    <loc>https://localhost/en/solutions/pembayaran/cek-bilyet-giro-passbook/</loc>
+    <lastmod>2026-11-15T11:06:26+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/banking-cards/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/banking-cards/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/pembayaran/other-payment/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/other-payment/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/other-payment/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/pembayaran/other-payment/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/other-payment/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/other-payment/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/identitas/id-cards/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/id-cards/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/id-cards/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/identitas/id-cards/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/id-cards/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/id-cards/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/identitas/certificates-diplomas/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/certificates-diplomas/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/certificates-diplomas/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/identitas/certificates-diplomas/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/certificates-diplomas/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/certificates-diplomas/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/perlindungan-merek/vouchers-and-coupons-with-security-features/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/vouchers-and-coupons-with-security-features/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/vouchers-and-coupons-with-security-features/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/perlindungan-merek/vouchers-and-coupons-with-security-features/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/vouchers-and-coupons-with-security-features/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/vouchers-and-coupons-with-security-features/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/perlindungan-merek/security-holograms-optical-protection/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/security-holograms-optical-protection/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/security-holograms-optical-protection/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/perlindungan-merek/security-holograms-optical-protection/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/security-holograms-optical-protection/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/security-holograms-optical-protection/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/perlindungan-merek/specialized-packaging/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/specialized-packaging/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/specialized-packaging/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/perlindungan-merek/specialized-packaging/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/specialized-packaging/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/specialized-packaging/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/perlindungan-merek/protective-labels-smart-tracking-systems/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/protective-labels-smart-tracking-systems/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/protective-labels-smart-tracking-systems/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/perlindungan-merek/protective-labels-smart-tracking-systems/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/protective-labels-smart-tracking-systems/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/protective-labels-smart-tracking-systems/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/solusi/perlindungan-merek/tax-stamps/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/tax-stamps/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/tax-stamps/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/solutions/perlindungan-merek/tax-stamps/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/tax-stamps/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/tax-stamps/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/cek-bilyet-giro-passbook/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/cek-bilyet-giro-passbook/"/>
   </url>
   <url>
     <loc>https://localhost/id/solusi/percetakan-komersil/game-plus-trading-cards-board-games/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
+    <lastmod>2026-11-16T07:41:36+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/game-plus-trading-cards-board-games/"/>
@@ -474,15 +298,159 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/percetakan-komersil/game-plus-trading-cards-board-games/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
+    <lastmod>2026-11-16T07:41:36+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/game-plus-trading-cards-board-games/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/percetakan-komersil/game-plus-trading-cards-board-games/"/>
   </url>
   <url>
+    <loc>https://localhost/id/solusi/identitas/kartu-identitas-pintar-smart-card/</loc>
+    <lastmod>2026-11-15T10:48:11+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/kartu-identitas-pintar-smart-card/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/kartu-identitas-pintar-smart-card/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/identitas/kartu-identitas-pintar-smart-card/</loc>
+    <lastmod>2026-11-15T10:48:11+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/kartu-identitas-pintar-smart-card/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/kartu-identitas-pintar-smart-card/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/identitas/sertifikat-ijazah-breeder/</loc>
+    <lastmod>2026-11-15T10:42:48+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/sertifikat-ijazah-breeder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/sertifikat-ijazah-breeder/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/identitas/sertifikat-ijazah-breeder/</loc>
+    <lastmod>2026-11-15T10:42:48+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/identitas/sertifikat-ijazah-breeder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/identitas/sertifikat-ijazah-breeder/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/pembayaran/pembayaran-lain/</loc>
+    <lastmod>2026-11-15T11:08:23+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/pembayaran-lain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/pembayaran-lain/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/pembayaran/pembayaran-lain/</loc>
+    <lastmod>2026-11-15T11:08:23+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/pembayaran/pembayaran-lain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/pembayaran/pembayaran-lain/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/perlindungan-merek/kemasan-dengan-fitur-keamanan/</loc>
+    <lastmod>2026-11-15T13:10:11+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/kemasan-dengan-fitur-keamanan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/kemasan-dengan-fitur-keamanan/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/perlindungan-merek/kemasan-dengan-fitur-keamanan/</loc>
+    <lastmod>2026-11-15T13:10:11+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/kemasan-dengan-fitur-keamanan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/kemasan-dengan-fitur-keamanan/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/perlindungan-merek/voucher-dan-kupon-dengan-fitur-keamanan/</loc>
+    <lastmod>2026-11-15T13:11:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/voucher-dan-kupon-dengan-fitur-keamanan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/voucher-dan-kupon-dengan-fitur-keamanan/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/perlindungan-merek/voucher-dan-kupon-dengan-fitur-keamanan/</loc>
+    <lastmod>2026-11-15T13:11:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/voucher-dan-kupon-dengan-fitur-keamanan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/voucher-dan-kupon-dengan-fitur-keamanan/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/perlindungan-merek/hologram-sekuriti-proteksi-optik/</loc>
+    <lastmod>2026-11-15T13:12:24+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/hologram-sekuriti-proteksi-optik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/hologram-sekuriti-proteksi-optik/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/perlindungan-merek/hologram-sekuriti-proteksi-optik/</loc>
+    <lastmod>2026-11-15T13:12:24+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/hologram-sekuriti-proteksi-optik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/hologram-sekuriti-proteksi-optik/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/perlindungan-merek/kemasan-khusus/</loc>
+    <lastmod>2026-11-15T13:12:59+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/kemasan-khusus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/kemasan-khusus/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/perlindungan-merek/kemasan-khusus/</loc>
+    <lastmod>2026-11-15T13:12:59+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/kemasan-khusus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/kemasan-khusus/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/perlindungan-merek/label-proteksi-sistem-tracking-cerdas/</loc>
+    <lastmod>2026-11-15T13:13:35+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/label-proteksi-sistem-tracking-cerdas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/label-proteksi-sistem-tracking-cerdas/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/perlindungan-merek/label-proteksi-sistem-tracking-cerdas/</loc>
+    <lastmod>2026-11-15T13:13:35+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/label-proteksi-sistem-tracking-cerdas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/label-proteksi-sistem-tracking-cerdas/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/solusi/perlindungan-merek/materai-pajak/</loc>
+    <lastmod>2026-11-15T13:14:08+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/materai-pajak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/materai-pajak/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/solutions/perlindungan-merek/materai-pajak/</loc>
+    <lastmod>2026-11-15T13:14:08+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/perlindungan-merek/materai-pajak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/solutions/perlindungan-merek/materai-pajak/"/>
+  </url>
+  <url>
     <loc>https://localhost/id/solusi/percetakan-komersil/lainnya-gelang-tangan-specialty-packaging/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
+    <lastmod>2026-11-16T07:42:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/lainnya-gelang-tangan-specialty-packaging/"/>
@@ -490,7 +458,7 @@
   </url>
   <url>
     <loc>https://localhost/en/solutions/percetakan-komersil/lainnya-gelang-tangan-specialty-packaging/</loc>
-    <lastmod>2026-10-31T02:47:59+00:00</lastmod>
+    <lastmod>2026-11-16T07:42:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/solusi/percetakan-komersil/lainnya-gelang-tangan-specialty-packaging/"/>
@@ -642,7 +610,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/percetakan-keamanan-global-1791798234/</loc>
-    <lastmod>2026-10-16T08:54:30+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:51+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/percetakan-keamanan-global-1791798234/"/>
@@ -650,7 +618,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/percetakan-keamanan-global-1791798234/</loc>
-    <lastmod>2026-10-16T08:54:30+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:51+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/percetakan-keamanan-global-1791798234/"/>
@@ -690,7 +658,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-smart-card-1791798305/</loc>
-    <lastmod>2026-10-16T08:56:47+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:51+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-smart-card-1791798305/"/>
@@ -698,7 +666,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-smart-card-1791798305/</loc>
-    <lastmod>2026-10-16T08:56:47+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:51+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-smart-card-1791798305/"/>
@@ -706,7 +674,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-brand-protection-1791798324/</loc>
-    <lastmod>2026-10-16T08:57:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-brand-protection-1791798324/"/>
@@ -714,7 +682,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-brand-protection-1791798324/</loc>
-    <lastmod>2026-10-16T08:57:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-brand-protection-1791798324/"/>
@@ -722,7 +690,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-security-label-1791798344/</loc>
-    <lastmod>2026-10-16T08:57:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-security-label-1791798344/"/>
@@ -730,7 +698,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-security-label-1791798344/</loc>
-    <lastmod>2026-10-16T08:57:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-security-label-1791798344/"/>
@@ -738,7 +706,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-stiker-hologram-1791798363/</loc>
-    <lastmod>2026-10-16T09:21:59+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:49+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-stiker-hologram-1791798363/"/>
@@ -746,7 +714,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-stiker-hologram-1791798363/</loc>
-    <lastmod>2026-10-16T09:21:59+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:49+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-stiker-hologram-1791798363/"/>
@@ -754,7 +722,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-rfid-label-1791798397/</loc>
-    <lastmod>2026-10-16T08:57:29+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:49+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-rfid-label-1791798397/"/>
@@ -762,7 +730,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-rfid-label-1791798397/</loc>
-    <lastmod>2026-10-16T08:57:29+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:49+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-rfid-label-1791798397/"/>
@@ -770,7 +738,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/jenis-jenis-kartu-bank-1791798418/</loc>
-    <lastmod>2026-10-16T08:57:35+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-jenis-kartu-bank-1791798418/"/>
@@ -778,7 +746,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/jenis-jenis-kartu-bank-1791798418/</loc>
-    <lastmod>2026-10-16T08:57:35+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-jenis-kartu-bank-1791798418/"/>
@@ -786,7 +754,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/cara-agar-produk-tidak-mudah-ditiru-1791798442/</loc>
-    <lastmod>2026-10-16T08:57:42+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cara-agar-produk-tidak-mudah-ditiru-1791798442/"/>
@@ -794,7 +762,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/cara-agar-produk-tidak-mudah-ditiru-1791798442/</loc>
-    <lastmod>2026-10-16T08:57:42+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cara-agar-produk-tidak-mudah-ditiru-1791798442/"/>
@@ -802,7 +770,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/pentingnya-label-untuk-kemasan-produk-anda-1791798462/</loc>
-    <lastmod>2026-10-16T08:57:48+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:47+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/pentingnya-label-untuk-kemasan-produk-anda-1791798462/"/>
@@ -810,7 +778,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/pentingnya-label-untuk-kemasan-produk-anda-1791798462/</loc>
-    <lastmod>2026-10-16T08:57:48+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:47+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/pentingnya-label-untuk-kemasan-produk-anda-1791798462/"/>
@@ -818,7 +786,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-security-packaging-1791798482/</loc>
-    <lastmod>2026-10-16T08:57:54+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:47+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-security-packaging-1791798482/"/>
@@ -826,7 +794,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-security-packaging-1791798482/</loc>
-    <lastmod>2026-10-16T08:57:54+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:47+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-security-packaging-1791798482/"/>
@@ -834,7 +802,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-kemasan-produk-fungsi-manfaat-dan-jenis-jenisnya-1791798502/</loc>
-    <lastmod>2026-10-16T08:58:00+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-kemasan-produk-fungsi-manfaat-dan-jenis-jenisnya-1791798502/"/>
@@ -842,7 +810,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-kemasan-produk-fungsi-manfaat-dan-jenis-jenisnya-1791798502/</loc>
-    <lastmod>2026-10-16T08:58:00+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-kemasan-produk-fungsi-manfaat-dan-jenis-jenisnya-1791798502/"/>
@@ -850,7 +818,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-biometrik-1791798523/</loc>
-    <lastmod>2026-10-16T08:54:24+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-biometrik-1791798523/"/>
@@ -858,7 +826,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-biometrik-1791798523/</loc>
-    <lastmod>2026-10-16T08:54:24+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-biometrik-1791798523/"/>
@@ -866,7 +834,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-perbedaan-kartu-atm-chip-dan-magnetic-1791798545/</loc>
-    <lastmod>2026-10-16T08:54:23+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:45+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-perbedaan-kartu-atm-chip-dan-magnetic-1791798545/"/>
@@ -874,7 +842,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-perbedaan-kartu-atm-chip-dan-magnetic-1791798545/</loc>
-    <lastmod>2026-10-16T08:54:23+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:45+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-perbedaan-kartu-atm-chip-dan-magnetic-1791798545/"/>
@@ -882,7 +850,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-kode-otp-1791798564/</loc>
-    <lastmod>2026-10-16T08:54:23+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:45+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-kode-otp-1791798564/"/>
@@ -890,7 +858,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-kode-otp-1791798564/</loc>
-    <lastmod>2026-10-16T08:54:23+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:45+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-kode-otp-1791798564/"/>
@@ -898,7 +866,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-cek-bank-1791798591/</loc>
-    <lastmod>2026-10-16T08:54:19+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:44+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-cek-bank-1791798591/"/>
@@ -906,7 +874,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-cek-bank-1791798591/</loc>
-    <lastmod>2026-10-16T08:54:19+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:44+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-cek-bank-1791798591/"/>
@@ -946,7 +914,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/security-printing-untuk-kemasan-kosmetik-1791798654/</loc>
-    <lastmod>2026-10-16T08:54:17+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:44+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/security-printing-untuk-kemasan-kosmetik-1791798654/"/>
@@ -954,7 +922,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/security-printing-untuk-kemasan-kosmetik-1791798654/</loc>
-    <lastmod>2026-10-16T08:54:17+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:44+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/security-printing-untuk-kemasan-kosmetik-1791798654/"/>
@@ -962,7 +930,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/kartu-metal-jasuindo-1791798687/</loc>
-    <lastmod>2026-10-16T08:54:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:43+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kartu-metal-jasuindo-1791798687/"/>
@@ -970,7 +938,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/kartu-metal-jasuindo-1791798687/</loc>
-    <lastmod>2026-10-16T08:54:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:43+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kartu-metal-jasuindo-1791798687/"/>
@@ -978,7 +946,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/stamp-hologram-vs-label-hologram-1791798706/</loc>
-    <lastmod>2026-10-16T08:54:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:43+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/stamp-hologram-vs-label-hologram-1791798706/"/>
@@ -986,7 +954,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/stamp-hologram-vs-label-hologram-1791798706/</loc>
-    <lastmod>2026-10-16T08:54:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:43+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/stamp-hologram-vs-label-hologram-1791798706/"/>
@@ -1010,7 +978,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/paspor-adalah-1791798745/</loc>
-    <lastmod>2026-10-16T08:54:14+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:42+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/paspor-adalah-1791798745/"/>
@@ -1018,7 +986,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/paspor-adalah-1791798745/</loc>
-    <lastmod>2026-10-16T08:54:14+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:42+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/paspor-adalah-1791798745/"/>
@@ -1042,7 +1010,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/fungsi-fitur-keamanan-tips-sertifikat-dan-ijasah-1791798784/</loc>
-    <lastmod>2026-10-16T08:54:13+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:42+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/fungsi-fitur-keamanan-tips-sertifikat-dan-ijasah-1791798784/"/>
@@ -1050,7 +1018,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/fungsi-fitur-keamanan-tips-sertifikat-dan-ijasah-1791798784/</loc>
-    <lastmod>2026-10-16T08:54:13+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:42+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/fungsi-fitur-keamanan-tips-sertifikat-dan-ijasah-1791798784/"/>
@@ -1058,7 +1026,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/tiket-permainan-fungsi-jenis-dan-bahan-1791798804/</loc>
-    <lastmod>2026-10-16T08:54:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:41+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tiket-permainan-fungsi-jenis-dan-bahan-1791798804/"/>
@@ -1066,7 +1034,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/tiket-permainan-fungsi-jenis-dan-bahan-1791798804/</loc>
-    <lastmod>2026-10-16T08:54:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:41+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tiket-permainan-fungsi-jenis-dan-bahan-1791798804/"/>
@@ -1074,7 +1042,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/cetak-security-voucher-1791798824/</loc>
-    <lastmod>2026-10-16T08:54:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:41+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-security-voucher-1791798824/"/>
@@ -1082,7 +1050,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/cetak-security-voucher-1791798824/</loc>
-    <lastmod>2026-10-16T08:54:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:41+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-security-voucher-1791798824/"/>
@@ -1090,7 +1058,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/keunggulan-stiker-hologram-1791798843/</loc>
-    <lastmod>2026-10-16T08:54:11+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:40+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/keunggulan-stiker-hologram-1791798843/"/>
@@ -1098,7 +1066,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/keunggulan-stiker-hologram-1791798843/</loc>
-    <lastmod>2026-10-16T08:54:11+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:40+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/keunggulan-stiker-hologram-1791798843/"/>
@@ -1106,7 +1074,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/percetakan-security-printing-terpercaya-di-indonesia-1791798863/</loc>
-    <lastmod>2026-10-16T08:54:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:40+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/percetakan-security-printing-terpercaya-di-indonesia-1791798863/"/>
@@ -1114,7 +1082,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/percetakan-security-printing-terpercaya-di-indonesia-1791798863/</loc>
-    <lastmod>2026-10-16T08:54:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:40+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/percetakan-security-printing-terpercaya-di-indonesia-1791798863/"/>
@@ -1122,7 +1090,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/voucher-gosok-1791798883/</loc>
-    <lastmod>2026-10-16T08:54:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:34+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/voucher-gosok-1791798883/"/>
@@ -1130,7 +1098,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/voucher-gosok-1791798883/</loc>
-    <lastmod>2026-10-16T08:54:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:34+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/voucher-gosok-1791798883/"/>
@@ -1138,7 +1106,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/gelang-tiket-wristband-jenis-penggunaan-dan-manfaat-1791798903/</loc>
-    <lastmod>2026-10-16T08:54:09+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:33+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/gelang-tiket-wristband-jenis-penggunaan-dan-manfaat-1791798903/"/>
@@ -1146,7 +1114,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/gelang-tiket-wristband-jenis-penggunaan-dan-manfaat-1791798903/</loc>
-    <lastmod>2026-10-16T08:54:09+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:33+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/gelang-tiket-wristband-jenis-penggunaan-dan-manfaat-1791798903/"/>
@@ -1154,7 +1122,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/sertifikat-pendidikan-ijazah-1791798925/</loc>
-    <lastmod>2026-10-16T08:54:08+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:33+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/sertifikat-pendidikan-ijazah-1791798925/"/>
@@ -1162,7 +1130,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/sertifikat-pendidikan-ijazah-1791798925/</loc>
-    <lastmod>2026-10-16T08:54:08+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:33+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/sertifikat-pendidikan-ijazah-1791798925/"/>
@@ -1170,7 +1138,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/sticky-note-atau-notes-tempel-1791798946/</loc>
-    <lastmod>2026-10-16T08:54:08+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:33+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/sticky-note-atau-notes-tempel-1791798946/"/>
@@ -1178,7 +1146,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/sticky-note-atau-notes-tempel-1791798946/</loc>
-    <lastmod>2026-10-16T08:54:08+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:33+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/sticky-note-atau-notes-tempel-1791798946/"/>
@@ -1202,7 +1170,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/gift-voucher-untuk-bisnis-dengan-fitur-keamanan-dari-jasuindo-1791798985/</loc>
-    <lastmod>2026-10-16T08:54:06+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:32+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/gift-voucher-untuk-bisnis-dengan-fitur-keamanan-dari-jasuindo-1791798985/"/>
@@ -1210,7 +1178,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/gift-voucher-untuk-bisnis-dengan-fitur-keamanan-dari-jasuindo-1791798985/</loc>
-    <lastmod>2026-10-16T08:54:06+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:32+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/gift-voucher-untuk-bisnis-dengan-fitur-keamanan-dari-jasuindo-1791798985/"/>
@@ -1218,7 +1186,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/kupon-undian-jasuindo-1791799007/</loc>
-    <lastmod>2026-10-16T08:54:06+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:32+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kupon-undian-jasuindo-1791799007/"/>
@@ -1226,7 +1194,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/kupon-undian-jasuindo-1791799007/</loc>
-    <lastmod>2026-10-16T08:54:06+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:32+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kupon-undian-jasuindo-1791799007/"/>
@@ -1234,7 +1202,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-perbedaan-paspor-biasa-dan-paspor-elektronik-1791799026/</loc>
-    <lastmod>2026-10-16T08:54:05+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:31+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-perbedaan-paspor-biasa-dan-paspor-elektronik-1791799026/"/>
@@ -1242,7 +1210,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-perbedaan-paspor-biasa-dan-paspor-elektronik-1791799026/</loc>
-    <lastmod>2026-10-16T08:54:05+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:31+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-perbedaan-paspor-biasa-dan-paspor-elektronik-1791799026/"/>
@@ -1250,7 +1218,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-qr-code-fungsi-bagian-jenis-dan-penerapannya-1791799046/</loc>
-    <lastmod>2026-10-16T08:54:04+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:30+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-qr-code-fungsi-bagian-jenis-dan-penerapannya-1791799046/"/>
@@ -1258,7 +1226,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-qr-code-fungsi-bagian-jenis-dan-penerapannya-1791799046/</loc>
-    <lastmod>2026-10-16T08:54:04+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:30+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-qr-code-fungsi-bagian-jenis-dan-penerapannya-1791799046/"/>
@@ -1266,7 +1234,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-fungsi-id-card-jenis-dan-ukuran-yang-sesuai-standar-1791799067/</loc>
-    <lastmod>2026-10-16T08:54:04+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:30+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-fungsi-id-card-jenis-dan-ukuran-yang-sesuai-standar-1791799067/"/>
@@ -1274,7 +1242,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-fungsi-id-card-jenis-dan-ukuran-yang-sesuai-standar-1791799067/</loc>
-    <lastmod>2026-10-16T08:54:04+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:30+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-fungsi-id-card-jenis-dan-ukuran-yang-sesuai-standar-1791799067/"/>
@@ -1282,7 +1250,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/jenis-kertas-yang-sering-digunakan-dalam-percetakan-1791799086/</loc>
-    <lastmod>2026-10-16T08:54:03+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:29+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-kertas-yang-sering-digunakan-dalam-percetakan-1791799086/"/>
@@ -1290,7 +1258,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/jenis-kertas-yang-sering-digunakan-dalam-percetakan-1791799086/</loc>
-    <lastmod>2026-10-16T08:54:03+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:29+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-kertas-yang-sering-digunakan-dalam-percetakan-1791799086/"/>
@@ -1298,7 +1266,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-apa-itu-pin-fungsi-cara-kerja-dan-keunggulannya-1791799106/</loc>
-    <lastmod>2026-10-16T08:54:02+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:29+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-apa-itu-pin-fungsi-cara-kerja-dan-keunggulannya-1791799106/"/>
@@ -1306,7 +1274,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-apa-itu-pin-fungsi-cara-kerja-dan-keunggulannya-1791799106/</loc>
-    <lastmod>2026-10-16T08:54:02+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:29+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-apa-itu-pin-fungsi-cara-kerja-dan-keunggulannya-1791799106/"/>
@@ -1314,7 +1282,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/jenis-jenis-alat-pembayaran-non-tunai-dan-manfaatnya-1791799126/</loc>
-    <lastmod>2026-10-16T08:53:57+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:28+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-jenis-alat-pembayaran-non-tunai-dan-manfaatnya-1791799126/"/>
@@ -1322,7 +1290,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/jenis-jenis-alat-pembayaran-non-tunai-dan-manfaatnya-1791799126/</loc>
-    <lastmod>2026-10-16T08:53:57+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:28+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-jenis-alat-pembayaran-non-tunai-dan-manfaatnya-1791799126/"/>
@@ -1330,7 +1298,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-jenis-jenis-voucher-dan-manfaatnya-1791799147/</loc>
-    <lastmod>2026-10-16T08:53:56+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:28+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-jenis-jenis-voucher-dan-manfaatnya-1791799147/"/>
@@ -1338,7 +1306,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-jenis-jenis-voucher-dan-manfaatnya-1791799147/</loc>
-    <lastmod>2026-10-16T08:53:56+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:28+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-jenis-jenis-voucher-dan-manfaatnya-1791799147/"/>
@@ -1346,7 +1314,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/manfaat-sticky-note-1791799167/</loc>
-    <lastmod>2026-10-16T08:53:55+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/manfaat-sticky-note-1791799167/"/>
@@ -1354,7 +1322,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/manfaat-sticky-note-1791799167/</loc>
-    <lastmod>2026-10-16T08:53:55+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/manfaat-sticky-note-1791799167/"/>
@@ -1362,7 +1330,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/cetak-gift-voucher-berkualitas-1791799186/</loc>
-    <lastmod>2026-10-16T08:53:55+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-gift-voucher-berkualitas-1791799186/"/>
@@ -1370,7 +1338,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/cetak-gift-voucher-berkualitas-1791799186/</loc>
-    <lastmod>2026-10-16T08:53:55+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-gift-voucher-berkualitas-1791799186/"/>
@@ -1378,7 +1346,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/kupon-undian-eksklusif-1791799211/</loc>
-    <lastmod>2026-10-16T08:53:54+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:26+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kupon-undian-eksklusif-1791799211/"/>
@@ -1386,7 +1354,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/kupon-undian-eksklusif-1791799211/</loc>
-    <lastmod>2026-10-16T08:53:54+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:26+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kupon-undian-eksklusif-1791799211/"/>
@@ -1394,7 +1362,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-apa-itu-watermark-1791799232/</loc>
-    <lastmod>2026-10-16T08:53:53+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:26+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-apa-itu-watermark-1791799232/"/>
@@ -1402,7 +1370,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-apa-itu-watermark-1791799232/</loc>
-    <lastmod>2026-10-16T08:53:53+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:26+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-apa-itu-watermark-1791799232/"/>
@@ -1410,7 +1378,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-jenis-jenis-tinta-keamanan-1791799252/</loc>
-    <lastmod>2026-10-16T08:53:53+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-jenis-jenis-tinta-keamanan-1791799252/"/>
@@ -1418,7 +1386,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-jenis-jenis-tinta-keamanan-1791799252/</loc>
-    <lastmod>2026-10-16T08:53:53+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-jenis-jenis-tinta-keamanan-1791799252/"/>
@@ -1426,7 +1394,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-barcode-1791799273/</loc>
-    <lastmod>2026-10-16T08:53:52+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-barcode-1791799273/"/>
@@ -1434,7 +1402,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-barcode-1791799273/</loc>
-    <lastmod>2026-10-16T08:53:52+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-barcode-1791799273/"/>
@@ -1442,7 +1410,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-jenis-autentikasi-1791799293/</loc>
-    <lastmod>2026-10-16T08:53:51+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:24+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-jenis-autentikasi-1791799293/"/>
@@ -1450,7 +1418,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-jenis-autentikasi-1791799293/</loc>
-    <lastmod>2026-10-16T08:53:51+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:24+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-jenis-autentikasi-1791799293/"/>
@@ -1458,7 +1426,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/kemasan-produk-yang-menarik-1791799314/</loc>
-    <lastmod>2026-10-16T08:53:51+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:24+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kemasan-produk-yang-menarik-1791799314/"/>
@@ -1466,7 +1434,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/kemasan-produk-yang-menarik-1791799314/</loc>
-    <lastmod>2026-10-16T08:53:51+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:24+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kemasan-produk-yang-menarik-1791799314/"/>
@@ -1474,7 +1442,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/6-manfaat-buku-agenda-1791799335/</loc>
-    <lastmod>2026-10-16T08:53:50+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/6-manfaat-buku-agenda-1791799335/"/>
@@ -1482,7 +1450,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/6-manfaat-buku-agenda-1791799335/</loc>
-    <lastmod>2026-10-16T08:53:50+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/6-manfaat-buku-agenda-1791799335/"/>
@@ -1490,7 +1458,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/7-manfaat-kalender-1791799356/</loc>
-    <lastmod>2026-10-16T08:53:49+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/7-manfaat-kalender-1791799356/"/>
@@ -1498,7 +1466,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/7-manfaat-kalender-1791799356/</loc>
-    <lastmod>2026-10-16T08:53:49+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/7-manfaat-kalender-1791799356/"/>
@@ -1506,7 +1474,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/e-money-1791799375/</loc>
-    <lastmod>2026-10-16T08:53:49+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:22+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/e-money-1791799375/"/>
@@ -1514,7 +1482,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/e-money-1791799375/</loc>
-    <lastmod>2026-10-16T08:53:49+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:22+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/e-money-1791799375/"/>
@@ -1522,7 +1490,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/perbedaan-emboss-dan-deboss-1791799395/</loc>
-    <lastmod>2026-10-16T08:53:48+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:22+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/perbedaan-emboss-dan-deboss-1791799395/"/>
@@ -1530,7 +1498,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/perbedaan-emboss-dan-deboss-1791799395/</loc>
-    <lastmod>2026-10-16T08:53:48+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:22+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/perbedaan-emboss-dan-deboss-1791799395/"/>
@@ -1538,7 +1506,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-microtext-1791799417/</loc>
-    <lastmod>2026-10-16T08:53:48+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:16+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-microtext-1791799417/"/>
@@ -1546,7 +1514,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-microtext-1791799417/</loc>
-    <lastmod>2026-10-16T08:53:48+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:16+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-microtext-1791799417/"/>
@@ -1554,7 +1522,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/jenis-bahan-stiker-1791799436/</loc>
-    <lastmod>2026-10-16T08:53:47+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:15+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-bahan-stiker-1791799436/"/>
@@ -1562,7 +1530,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/jenis-bahan-stiker-1791799436/</loc>
-    <lastmod>2026-10-16T08:53:47+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:15+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-bahan-stiker-1791799436/"/>
@@ -1570,7 +1538,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/membangun-brand-identity-1791799457/</loc>
-    <lastmod>2026-10-16T08:53:46+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:15+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/membangun-brand-identity-1791799457/"/>
@@ -1578,7 +1546,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/membangun-brand-identity-1791799457/</loc>
-    <lastmod>2026-10-16T08:53:46+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:15+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/membangun-brand-identity-1791799457/"/>
@@ -1586,7 +1554,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-qris-1791799478/</loc>
-    <lastmod>2026-10-16T08:53:46+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:14+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-qris-1791799478/"/>
@@ -1594,7 +1562,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-qris-1791799478/</loc>
-    <lastmod>2026-10-16T08:53:46+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:14+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-qris-1791799478/"/>
@@ -1602,7 +1570,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/pemalsuan-produk-1791799498/</loc>
-    <lastmod>2026-10-16T08:53:45+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:14+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/pemalsuan-produk-1791799498/"/>
@@ -1610,7 +1578,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/pemalsuan-produk-1791799498/</loc>
-    <lastmod>2026-10-16T08:53:45+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:14+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/pemalsuan-produk-1791799498/"/>
@@ -1618,7 +1586,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/beda-best-before-dan-expired-1791799519/</loc>
-    <lastmod>2026-10-16T08:53:44+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/beda-best-before-dan-expired-1791799519/"/>
@@ -1626,7 +1594,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/beda-best-before-dan-expired-1791799519/</loc>
-    <lastmod>2026-10-16T08:53:44+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/beda-best-before-dan-expired-1791799519/"/>
@@ -1634,7 +1602,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/jenis-finishing-cetak-1791799543/</loc>
-    <lastmod>2026-10-16T08:53:44+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-finishing-cetak-1791799543/"/>
@@ -1642,7 +1610,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/jenis-finishing-cetak-1791799543/</loc>
-    <lastmod>2026-10-16T08:53:44+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/jenis-finishing-cetak-1791799543/"/>
@@ -1650,7 +1618,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/beda-laminasi-glossy-dan-doff-1791799706/</loc>
-    <lastmod>2026-10-16T08:53:43+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:12+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/beda-laminasi-glossy-dan-doff-1791799706/"/>
@@ -1658,7 +1626,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/beda-laminasi-glossy-dan-doff-1791799706/</loc>
-    <lastmod>2026-10-16T08:53:43+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:12+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/beda-laminasi-glossy-dan-doff-1791799706/"/>
@@ -1666,7 +1634,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/tips-memilih-font-1791799727/</loc>
-    <lastmod>2026-10-16T08:53:42+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:12+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tips-memilih-font-1791799727/"/>
@@ -1674,7 +1642,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/tips-memilih-font-1791799727/</loc>
-    <lastmod>2026-10-16T08:53:42+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:12+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tips-memilih-font-1791799727/"/>
@@ -1682,7 +1650,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-perbedaan-e-money-dan-e-wallet-1791799749/</loc>
-    <lastmod>2026-10-16T08:53:42+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:11+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-perbedaan-e-money-dan-e-wallet-1791799749/"/>
@@ -1690,7 +1658,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-perbedaan-e-money-dan-e-wallet-1791799749/</loc>
-    <lastmod>2026-10-16T08:53:42+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:11+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-perbedaan-e-money-dan-e-wallet-1791799749/"/>
@@ -1698,7 +1666,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-teknologi-nfc-fungsi-dan-penerapannya-1791799766/</loc>
-    <lastmod>2026-10-16T08:53:41+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:11+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-teknologi-nfc-fungsi-dan-penerapannya-1791799766/"/>
@@ -1706,7 +1674,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-teknologi-nfc-fungsi-dan-penerapannya-1791799766/</loc>
-    <lastmod>2026-10-16T08:53:41+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:11+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-teknologi-nfc-fungsi-dan-penerapannya-1791799766/"/>
@@ -1714,7 +1682,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/kunci-kamar-hotel-berbentuk-kartu-1791799798/</loc>
-    <lastmod>2026-10-16T08:53:41+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:10+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kunci-kamar-hotel-berbentuk-kartu-1791799798/"/>
@@ -1722,7 +1690,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/kunci-kamar-hotel-berbentuk-kartu-1791799798/</loc>
-    <lastmod>2026-10-16T08:53:41+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:10+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/kunci-kamar-hotel-berbentuk-kartu-1791799798/"/>
@@ -1730,7 +1698,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/beda-hot-stamping-dan-label-hologram/</loc>
-    <lastmod>2026-10-16T09:38:05+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:10+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/beda-hot-stamping-dan-label-hologram/"/>
@@ -1738,7 +1706,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/beda-hot-stamping-dan-label-hologram/</loc>
-    <lastmod>2026-10-16T09:38:05+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:10+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/beda-hot-stamping-dan-label-hologram/"/>
@@ -1746,7 +1714,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/cetak-stiker-hologram-custom-berkualitas/</loc>
-    <lastmod>2026-10-16T09:38:06+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:09+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-stiker-hologram-custom-berkualitas/"/>
@@ -1754,7 +1722,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/cetak-stiker-hologram-custom-berkualitas/</loc>
-    <lastmod>2026-10-16T09:38:06+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:09+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-stiker-hologram-custom-berkualitas/"/>
@@ -1762,7 +1730,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/mengenal-pita-cukai-fungsi-dan-spesifikasi/</loc>
-    <lastmod>2026-10-16T09:38:07+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:09+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-pita-cukai-fungsi-dan-spesifikasi/"/>
@@ -1770,7 +1738,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/mengenal-pita-cukai-fungsi-dan-spesifikasi/</loc>
-    <lastmod>2026-10-16T09:38:07+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:09+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/mengenal-pita-cukai-fungsi-dan-spesifikasi/"/>
@@ -1778,7 +1746,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/perbedaan-voucher-dan-kupon/</loc>
-    <lastmod>2026-10-16T09:38:08+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:08+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/perbedaan-voucher-dan-kupon/"/>
@@ -1786,7 +1754,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/perbedaan-voucher-dan-kupon/</loc>
-    <lastmod>2026-10-16T09:38:08+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:08+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/perbedaan-voucher-dan-kupon/"/>
@@ -1794,7 +1762,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-pin-mailer/</loc>
-    <lastmod>2026-10-16T09:38:09+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:07+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-pin-mailer/"/>
@@ -1802,7 +1770,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-pin-mailer/</loc>
-    <lastmod>2026-10-16T09:38:09+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:07+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-pin-mailer/"/>
@@ -1810,7 +1778,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/label-serial-number-mencegah-pemalsuan/</loc>
-    <lastmod>2026-10-16T09:38:09+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:08+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/label-serial-number-mencegah-pemalsuan/"/>
@@ -1818,7 +1786,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/label-serial-number-mencegah-pemalsuan/</loc>
-    <lastmod>2026-10-16T09:38:09+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:08+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/label-serial-number-mencegah-pemalsuan/"/>
@@ -1826,7 +1794,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/hologram-security-teknologi-keamanan-produk/</loc>
-    <lastmod>2026-10-16T09:38:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:07+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/hologram-security-teknologi-keamanan-produk/"/>
@@ -1834,7 +1802,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/hologram-security-teknologi-keamanan-produk/</loc>
-    <lastmod>2026-10-16T09:38:10+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:07+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/hologram-security-teknologi-keamanan-produk/"/>
@@ -1842,7 +1810,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/tinta-uv-dalam-security-printing/</loc>
-    <lastmod>2026-10-16T09:38:11+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:06+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tinta-uv-dalam-security-printing/"/>
@@ -1850,7 +1818,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/tinta-uv-dalam-security-printing/</loc>
-    <lastmod>2026-10-16T09:38:11+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:06+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tinta-uv-dalam-security-printing/"/>
@@ -1858,7 +1826,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/fungsi-gelang-tiket-dalam-berbagai-jenis-acara/</loc>
-    <lastmod>2026-10-16T09:38:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:05+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/fungsi-gelang-tiket-dalam-berbagai-jenis-acara/"/>
@@ -1866,7 +1834,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/fungsi-gelang-tiket-dalam-berbagai-jenis-acara/</loc>
-    <lastmod>2026-10-16T09:38:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:05+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/fungsi-gelang-tiket-dalam-berbagai-jenis-acara/"/>
@@ -1874,7 +1842,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/smart-packaging/</loc>
-    <lastmod>2026-10-16T09:38:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:06+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/smart-packaging/"/>
@@ -1882,7 +1850,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/smart-packaging/</loc>
-    <lastmod>2026-10-16T09:38:12+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:06+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/smart-packaging/"/>
@@ -1890,7 +1858,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/peran-chip-emv-dalam-transaksi-kartu-modern/</loc>
-    <lastmod>2026-10-16T09:38:13+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:05+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/peran-chip-emv-dalam-transaksi-kartu-modern/"/>
@@ -1898,7 +1866,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/peran-chip-emv-dalam-transaksi-kartu-modern/</loc>
-    <lastmod>2026-10-16T09:38:13+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:05+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/peran-chip-emv-dalam-transaksi-kartu-modern/"/>
@@ -1906,7 +1874,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/apa-itu-commercial-printing/</loc>
-    <lastmod>2026-10-16T09:38:14+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:04+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-commercial-printing/"/>
@@ -1914,7 +1882,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/apa-itu-commercial-printing/</loc>
-    <lastmod>2026-10-16T09:38:14+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:04+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/apa-itu-commercial-printing/"/>
@@ -1922,7 +1890,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/inovasi-security-printing-terdepan/</loc>
-    <lastmod>2026-10-16T09:38:15+00:00</lastmod>
+    <lastmod>2026-11-16T09:07:49+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/inovasi-security-printing-terdepan/"/>
@@ -1930,7 +1898,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/inovasi-security-printing-terdepan/</loc>
-    <lastmod>2026-10-16T09:38:15+00:00</lastmod>
+    <lastmod>2026-11-16T09:07:49+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/inovasi-security-printing-terdepan/"/>
@@ -1938,7 +1906,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/serialisasi-dan-track-and-trace/</loc>
-    <lastmod>2026-10-16T09:38:15+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:04+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/serialisasi-dan-track-and-trace/"/>
@@ -1946,7 +1914,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/serialisasi-dan-track-and-trace/</loc>
-    <lastmod>2026-10-16T09:38:15+00:00</lastmod>
+    <lastmod>2026-11-16T09:08:04+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/serialisasi-dan-track-and-trace/"/>
@@ -1954,7 +1922,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/teknologi-tag-rfid/</loc>
-    <lastmod>2026-10-16T09:38:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:07:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/teknologi-tag-rfid/"/>
@@ -1962,7 +1930,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/teknologi-tag-rfid/</loc>
-    <lastmod>2026-10-16T09:38:16+00:00</lastmod>
+    <lastmod>2026-11-16T09:07:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/teknologi-tag-rfid/"/>
@@ -1970,7 +1938,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/cetak-ijazah-dengan-fitur-pengaman/</loc>
-    <lastmod>2026-11-23T08:10:55+00:00</lastmod>
+    <lastmod>2026-11-16T09:07:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-ijazah-dengan-fitur-pengaman/"/>
@@ -1978,7 +1946,7 @@
   </url>
   <url>
     <loc>https://localhost/en/news/cetak-ijazah-dengan-fitur-pengaman/</loc>
-    <lastmod>2026-11-23T08:10:55+00:00</lastmod>
+    <lastmod>2026-11-16T09:07:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/cetak-ijazah-dengan-fitur-pengaman/"/>
@@ -1986,7 +1954,7 @@
   </url>
   <url>
     <loc>https://localhost/id/berita/raih-bisnis-indonesia-awards-2026/</loc>
-    <lastmod>2026-10-16T09:38:17+00:00</lastmod>
+    <lastmod>2026-10-30T11:45:03+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/raih-bisnis-indonesia-awards-2026/"/>
@@ -1994,15 +1962,47 @@
   </url>
   <url>
     <loc>https://localhost/en/news/raih-bisnis-indonesia-awards-2026/</loc>
-    <lastmod>2026-10-16T09:38:17+00:00</lastmod>
+    <lastmod>2026-10-30T11:45:03+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/raih-bisnis-indonesia-awards-2026/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/news/raih-bisnis-indonesia-awards-2026/"/>
   </url>
   <url>
+    <loc>https://localhost/id/berita/security-printing-adalah/</loc>
+    <lastmod>2026-11-16T09:07:21+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/security-printing-adalah/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/news/security-printing-adalah/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/news/security-printing-adalah/</loc>
+    <lastmod>2026-11-16T09:07:21+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/security-printing-adalah/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/news/security-printing-adalah/"/>
+  </url>
+  <url>
+    <loc>https://localhost/id/berita/tes-artikel-lagi/</loc>
+    <lastmod>2026-10-30T12:36:35+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tes-artikel-lagi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/news/tes-artikel-lagi/"/>
+  </url>
+  <url>
+    <loc>https://localhost/en/news/tes-artikel-lagi/</loc>
+    <lastmod>2026-10-30T12:36:35+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/berita/tes-artikel-lagi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/news/tes-artikel-lagi/"/>
+  </url>
+  <url>
     <loc>https://localhost/id/karir/4-guru-bahasa-indonesia/</loc>
-    <lastmod>2026-11-28T01:16:38+00:00</lastmod>
+    <lastmod>2026-11-27T20:09:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/karir/4-guru-bahasa-indonesia/"/>
@@ -2010,7 +2010,7 @@
   </url>
   <url>
     <loc>https://localhost/en/career/4-guru-bahasa-indonesia/</loc>
-    <lastmod>2026-11-28T01:16:38+00:00</lastmod>
+    <lastmod>2026-11-27T20:09:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/karir/4-guru-bahasa-indonesia/"/>
@@ -2049,35 +2049,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/terms-conditions/"/>
   </url>
   <url>
-    <loc>https://localhost/id/tentang-kami/</loc>
-    <lastmod>2026-10-06T07:01:46+00:00</lastmod>
+    <loc>https://localhost/id/halaman/tes-halaman-baru/</loc>
+    <lastmod>2026-11-27T20:21:24+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/tentang-kami/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/about-us/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/halaman/tes-halaman-baru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/page/tes-halaman-baru/"/>
   </url>
   <url>
-    <loc>https://localhost/en/about-us/</loc>
-    <lastmod>2026-10-06T07:01:46+00:00</lastmod>
+    <loc>https://localhost/en/page/tes-halaman-baru/</loc>
+    <lastmod>2026-11-27T20:21:24+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/tentang-kami/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/about-us/"/>
-  </url>
-  <url>
-    <loc>https://localhost/id/faq/</loc>
-    <lastmod>2026-10-06T07:01:46+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/faq/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/faq/"/>
-  </url>
-  <url>
-    <loc>https://localhost/en/faq/</loc>
-    <lastmod>2026-10-06T07:01:46+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/faq/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://localhost/id/halaman/tes-halaman-baru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://localhost/en/page/tes-halaman-baru/"/>
   </url>
 </urlset>

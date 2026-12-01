@@ -127,7 +127,7 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'id|en']], functio
     // === STATIC PAGES ===
     Route::get('/{slug}/', [StaticPageController::class, 'show'])
         ->name('static-pages.show')
-        ->where('slug', 'kebijakan-privasi|syarat-ketentuan|tentang-kami|faq|privacy-policy|terms-conditions|about-us');
+        ->where('slug', 'kebijakan-privasi|syarat-ketentuan|privacy-policy|terms-conditions');
 
     Route::get('/api/search-articles/', [BeritaController::class, 'searchArticles'])
         ->name('frontend.api.search-articles');

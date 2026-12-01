@@ -19,7 +19,7 @@ class MasterSubjectController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = MasterSubject::latest();
+            $data = MasterSubject::orderBy('Urutan', 'asc')->orderBy('id', 'asc');
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -33,6 +33,7 @@ class MasterSubjectController extends Controller
                             . 'data-id="' . $row->id . '" '
                             . 'data-nama="' . e($row->Nama) . '" '
                             . 'data-namatranslate="' . e($row->NamaTranslate ?? '') . '" '
+                            . 'data-urutan="' . ($row->Urutan ?? 0) . '" '
                             . 'title="Edit">'
                             . '<i class="fa fa-edit"></i>'
                             . '</button>';
@@ -68,10 +69,19 @@ class MasterSubjectController extends Controller
         $validated = $request->validate([
             'Nama' => 'required|string|max:255',
             'NamaTranslate' => 'nullable|string|max:255',
+            'Urutan' => 'nullable|integer|min:0',
         ]);
 
+        $validated['Urutan'] = (int) ($request->input('Urutan') ?? 0);
         $validated['UserCreate'] = auth()->user() ? auth()->user()->name : 'system';
         MasterSubject::create($validated);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Subjek berhasil ditambahkan.',
+            ]);
+        }
 
         return redirect()->route('subjek.index')->with('success', 'Subjek berhasil ditambahkan.');
     }
@@ -88,6 +98,7 @@ class MasterSubjectController extends Controller
                     'id' => $subject->id,
                     'Nama' => $subject->Nama,
                     'NamaTranslate' => $subject->NamaTranslate,
+                    'Urutan' => $subject->Urutan ?? 0,
                 ],
             ]);
         }
@@ -102,8 +113,10 @@ class MasterSubjectController extends Controller
         $validated = $request->validate([
             'Nama' => 'required|string|max:255',
             'NamaTranslate' => 'nullable|string|max:255',
+            'Urutan' => 'nullable|integer|min:0',
         ]);
 
+        $validated['Urutan'] = (int) ($request->input('Urutan') ?? 0);
         $validated['UserUpdate'] = auth()->user() ? auth()->user()->name : 'system';
         $subject->update($validated);
 

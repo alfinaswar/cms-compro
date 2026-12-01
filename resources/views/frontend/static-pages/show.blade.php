@@ -81,9 +81,9 @@
             <div class="w-full">
 
                 <article class="bg-white rounded-xl overflow-hidden shadow-md border border-slate-200 p-0">
-                    <div class="py-8 px-2 sm:px-8 md:px-16">
+                    <div class="py-8 px-5 sm:px-8 md:px-14">
                         <!-- Title -->
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-tight text-center">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6 leading-tight text-center">
                             {{ $displayJudul }}
                         </h2>
                         <div class="prose prose-slate max-w-none mb-8 mx-auto">

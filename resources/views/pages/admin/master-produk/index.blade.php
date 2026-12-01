@@ -227,6 +227,19 @@
                 order: [[1, 'asc']]
             });
 
+            function refreshParentSelects(parents) {
+                if (!Array.isArray(parents)) return;
+                ['#create_parent_id', '#edit_parent_id'].forEach(function(selector) {
+                    var $sel = $(selector);
+                    var currentVal = $sel.val();
+                    $sel.empty().append('<option value="">-- Kategori Utama (Tanpa Induk) --</option>');
+                    parents.forEach(function(item) {
+                        $sel.append($('<option>', { value: item.id, text: item.label }));
+                    });
+                    $sel.val(currentVal);
+                });
+            }
+
             // Submit Create
             $('#formCreateProduk').on('submit', function(e) {
                 e.preventDefault();
@@ -241,6 +254,7 @@
                     success: function(res) {
                         $('#modalCreateProduk').modal('hide');
                         $('#formCreateProduk')[0].reset();
+                        refreshParentSelects(res.parents);
                         table.ajax.reload();
                         Swal.fire({ icon: 'success', title: 'Berhasil', text: res.message, timer: 2000, showConfirmButton: false });
                     },
@@ -266,6 +280,8 @@
                 $('#edit_id').val(id);
                 $('#edit_nama').val(nama);
                 $('#edit_nama_translate').val(namaTranslate);
+                $('#edit_parent_id option').prop('disabled', false);
+                $('#edit_parent_id option[value="' + id + '"]').prop('disabled', true);
                 $('#edit_parent_id').val(parentId);
                 $('#edit_urutan').val(urutan);
                 $('#edit_status').val(status);
@@ -287,6 +303,7 @@
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     success: function(res) {
                         $('#modalEditProduk').modal('hide');
+                        refreshParentSelects(res.parents);
                         table.ajax.reload();
                         Swal.fire({ icon: 'success', title: 'Berhasil', text: res.message, timer: 2000, showConfirmButton: false });
                     },
@@ -321,6 +338,7 @@
                             type: "DELETE",
                             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                             success: function(res) {
+                                refreshParentSelects(res.parents);
                                 table.ajax.reload();
                                 Swal.fire({ icon: 'success', title: 'Dihapus', text: res.message, timer: 2000, showConfirmButton: false });
                             },

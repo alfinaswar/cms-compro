@@ -293,20 +293,9 @@
             body td,
             body th,
             body label,
-            body blockquote,
-            .prose p,
-            .prose li {
+            body blockquote {
                 line-height: 1.4em;
             }
-
-            .prose h1 { font-size: 2rem !important; font-weight: 800 !important; line-height: 1.25 !important; margin: 1.5rem 0 0.75rem !important; color: #0f172a; }
-            .prose h2 { font-size: 1.5rem !important; font-weight: 700 !important; line-height: 1.3 !important; margin: 1.35rem 0 0.65rem !important; color: #0f172a; }
-            .prose h3 { font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; margin: 1.15rem 0 0.5rem !important; color: #0f172a; }
-            .prose h4 { font-size: 1.125rem !important; font-weight: 600 !important; line-height: 1.4 !important; margin: 1rem 0 0.5rem !important; color: #0f172a; }
-            .prose h1 *, .prose h2 *, .prose h3 *, .prose h4 * { font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important; font-family: inherit !important; }
-            .prose p { margin-bottom: 1rem; }
-            .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
-            .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
 
             /* Desktop body minimum 16px & 1.4em line-height, excluding icons & situational subheadlines/eyebrows/badges */
             body :is(
@@ -328,6 +317,45 @@
                 line-height: 1.4em !important;
             }
         }
+
+        /* Rich-text editor (.prose) typography across all viewports (Tailwind CDN has no typography plugin) */
+        .prose {
+            color: #334155;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        .prose > :first-child { margin-top: 0 !important; }
+        .prose h1 { font-size: 1.875rem !important; font-weight: 800 !important; line-height: 1.3 !important; margin: 1.75rem 0 0.75rem !important; color: #0f172a; }
+        .prose h2 { font-size: 1.5rem !important; font-weight: 700 !important; line-height: 1.35 !important; margin: 1.5rem 0 0.65rem !important; color: #0f172a; }
+        .prose h3 { font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; margin: 1.35rem 0 0.5rem !important; color: #0f172a; }
+        .prose h4 { font-size: 1.125rem !important; font-weight: 600 !important; line-height: 1.4 !important; margin: 1.15rem 0 0.45rem !important; color: #0f172a; }
+        .prose h5, .prose h6 { font-size: 1rem !important; font-weight: 600 !important; line-height: 1.4 !important; margin: 1rem 0 0.4rem !important; color: #0f172a; }
+        .prose h1 *, .prose h2 *, .prose h3 *, .prose h4 *, .prose h5 *, .prose h6 * {
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+            font-family: inherit !important;
+        }
+        .prose p { margin-top: 0; margin-bottom: 1rem !important; line-height: 1.7 !important; }
+        .prose p:last-child { margin-bottom: 0 !important; }
+        .prose strong, .prose b { font-weight: 700 !important; color: #0f172a; }
+        .prose em, .prose i { font-style: italic; }
+        .prose u { text-decoration: underline; }
+        .prose a { color: #0284c7; text-decoration: underline; }
+        .prose a:hover { color: #0369a1; }
+        .prose ul { list-style-type: disc !important; padding-left: 1.5rem !important; margin: 0.75rem 0 1rem !important; }
+        .prose ol { list-style-type: decimal !important; padding-left: 1.5rem !important; margin: 0.75rem 0 1rem !important; }
+        .prose ul ul { list-style-type: circle !important; margin: 0.35rem 0 !important; }
+        .prose ol ol { list-style-type: lower-alpha !important; margin: 0.35rem 0 !important; }
+        .prose li { margin-bottom: 0.45rem !important; line-height: 1.65 !important; }
+        .prose li > p { margin-bottom: 0.35rem !important; }
+        .prose p[class*="MsoListParagraph"] { padding-left: 1.75rem !important; margin-bottom: 0.5rem !important; }
+        .prose blockquote { border-left: 4px solid #cbd5e1; padding: 0.5rem 1rem; margin: 1rem 0 !important; color: #475569; font-style: italic; background: #f8fafc; }
+        .prose hr { border: 0; border-top: 1px solid #e2e8f0; margin: 1.5rem 0 !important; }
+        .prose table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 !important; }
+        .prose th, .prose td { border: 1px solid #cbd5e1; padding: 0.5rem 0.75rem; text-align: left; }
+        .prose th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+        .prose img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1rem 0; }
 
         /* Headline & Sub-headline Line-Height: 1.4em */
         h1,

@@ -54,42 +54,6 @@ class StaticPageSeeder extends Seeder
                     ],
                 ],
             ],
-            [
-                'PageType' => 'about_us',
-                'Label' => 'Tentang Kami',
-                'Icon' => 'fa fa-building',
-                'Slug' => 'tentang-kami',
-                'IsPublished' => true,
-                'Urutan' => 3,
-                'translations' => [
-                    'id' => [
-                        'Judul' => 'Tentang Kami',
-                        'Konten' => '<p>Informasi tentang perusahaan Anda...</p>',
-                    ],
-                    'en' => [
-                        'Judul' => 'About Us',
-                        'Konten' => '<p>Information about your company...</p>',
-                    ],
-                ],
-            ],
-            [
-                'PageType' => 'faq',
-                'Label' => 'FAQ',
-                'Icon' => 'fa fa-question-circle',
-                'Slug' => 'faq',
-                'IsPublished' => true,
-                'Urutan' => 4,
-                'translations' => [
-                    'id' => [
-                        'Judul' => 'Pertanyaan yang Sering Diajukan',
-                        'Konten' => '<p>Daftar FAQ perusahaan Anda...</p>',
-                    ],
-                    'en' => [
-                        'Judul' => 'Frequently Asked Questions',
-                        'Konten' => '<p>Your company FAQ list...</p>',
-                    ],
-                ],
-            ],
         ];
 
         foreach ($pages as $pageData) {
