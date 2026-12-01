@@ -79,7 +79,7 @@ class CustomPagesController extends Controller
 
     public function create()
     {
-        $parentPages = CustomPage::whereNull('ParentId')->orderBy('Urutan')->get();
+        $parentPages = CustomPage::with('translations')->whereNull('ParentId')->orderBy('Urutan')->get();
         return view('pages.admin.custom-pages.create', compact('parentPages'));
     }
 
@@ -156,19 +156,13 @@ class CustomPagesController extends Controller
             ->where('IsPublished', true)
             ->firstOrFail();
 
-        // Opsional: Ambil berita terbaru untuk sidebar (cross-linking)
-        $recentNews = \App\Models\Berita::where('Status', 'Diterbitkan')
-            ->with(['translations' => fn($q) => $q->where('Locale', $locale)])
-            ->latest('TanggalPublikasi')
-            ->take(3)
-            ->get();
-
-        return view('frontend.custom-pages.show', compact('page', 'locale', 'recentNews'));
+        return view('frontend.custom-pages.show', compact('page', 'locale'));
     }
     public function edit($id)
     {
         $page = CustomPage::with('translations')->findOrFail($id);
-        $parentPages = CustomPage::whereNull('ParentId')
+        $parentPages = CustomPage::with('translations')
+            ->whereNull('ParentId')
             ->where('id', '!=', $id)
             ->orderBy('Urutan')
             ->get();
@@ -193,7 +187,7 @@ class CustomPagesController extends Controller
             'translations.en.SEODescription' => 'nullable|string|max:255',
             'translations.en.SEOKeywords' => 'nullable|string|max:255',
 
-            'ParentId' => 'nullable|exists:CustomPages,id',
+            'ParentId' => 'nullable|exists:custom_pages,id',
             'Slug' => 'nullable|string|max:255',
             'Urutan' => 'nullable|integer',
             'IsPublished' => 'required|in:0,1',

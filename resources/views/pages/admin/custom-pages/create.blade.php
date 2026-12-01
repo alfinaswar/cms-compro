@@ -96,7 +96,7 @@
                                                 </option>
                                             @endforeach
                                         </select>
-                                        <small class="text-muted">Pilih parent jika ini adalah sub-halaman</small>
+                                        <small class="text-muted">Hanya menampilkan halaman custom utama dari menu Kelola Halaman. Untuk menaruh halaman di bawah menu navigasi lain (Beranda, Tentang Kami, Solusi, dll.), atur melalui <strong>Menu &amp; Navigasi</strong>.</small>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
