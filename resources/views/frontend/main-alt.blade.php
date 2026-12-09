@@ -240,7 +240,7 @@
                                     </span>
                                 @endif
 
-                                <h1 class="text-[60px] md:text-6xl font-extrabold text-white leading-tight mb-6">
+                                <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6 break-words">
                                     @php
                                         $judulParts = explode(',', $hJudul, 2);
                                     @endphp
@@ -768,14 +768,14 @@
                             @foreach ($homeNews->slice(1, 2) as $n)
                                 @php $nTrans = $n->translate($locale); @endphp
                                 <div
-                                    class="bg-white rounded-xl border border-slate-200/90 p-5 flex gap-5 hover:shadow-md hover:border-slate-300 transition-all">
+                                    class="bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 hover:shadow-md hover:border-slate-300 transition-all">
                                     <a href="{{ \App\Services\LocalizedUrlService::route('frontend.detail', ['slug' => $n->Slug], $locale) }}" class="flex-shrink-0">
                                         <img src="{{ $n->PathThumbnail ? asset('storage/' . $n->PathThumbnail) : asset('img/no-image.png') }}"
                                             alt="{{ $nTrans->Judul ?: $n->Judul }}"
-                                            class="w-28 h-24 object-cover rounded-lg">
+                                            class="w-full h-44 sm:w-28 sm:h-24 object-cover rounded-lg">
                                     </a>
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center gap-3 text-[11px] mb-1.5">
+                                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] mb-1.5">
                                             <span
                                                 class="font-bold text-blue-700 uppercase tracking-wider">{{ $n->kategori->NamaKategori }}</span>
                                             <span class="text-slate-400"><i
@@ -805,13 +805,13 @@
     <!-- ========================================== -->
     <!-- 9. RFQ / CONTACT CARD -->
     <!-- ========================================== -->
-    <section id="kontak" class="py-20 p-[40px] bg-slate-50">
-        <div class="container mx-auto px-6">
-            <div class="bg-white border border-slate-200/90 rounded-3xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 relative overflow-hidden shadow-sm"
+    <section id="kontak" class="py-12 md:py-20 md:px-10 bg-slate-50">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 relative overflow-hidden shadow-sm"
                 style="min-height: 100px;">
 
                 {{-- Left: Info --}}
-                <div class="relative z-10 flex flex-col h-full p-4 md:p-0">
+                <div class="relative z-10 flex flex-col h-full">
                     <div>
                         <span
                             class="inline-block mb-4 text-[11px] font-bold text-[#0F2854] px-3 py-1 bg-blue-50 border border-blue-100 rounded-full">
@@ -885,8 +885,8 @@
                 <div class="relative z-10 flex flex-col h-full">
                     <div class="flex-1 flex flex-col">
                         <div
-                            class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-7 flex flex-col h-full shadow-inner">
-                            <div class="flex items-center justify-between mb-5">
+                            class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 sm:p-7 flex flex-col h-full shadow-inner">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                                 <h3 class="text-lg font-extrabold text-slate-900">{{ __('Quotation Form') }}</h3>
                                 <span
                                     class="text-[10px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200/60 px-2.5 py-1 rounded-full"><i

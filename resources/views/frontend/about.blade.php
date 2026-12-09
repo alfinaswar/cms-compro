@@ -350,8 +350,8 @@
     <!-- ========================================== -->
     <section class="bg-slate-50 border-b border-slate-200 sticky top-20 z-40">
         <div class="container mx-auto px-6">
-            <div class="flex justify-start md:justify-center py-4 overflow-x-auto scrollbar-hide">
-                <div class="flex items-center gap-1 md:gap-4 min-w-max mx-auto">
+            <div class="flex justify-start lg:justify-center py-4 overflow-x-auto scrollbar-hide">
+                <div class="flex items-center gap-1 md:gap-4 min-w-max lg:mx-auto">
                     @foreach ($tabs as $i => $tab)
                         <a href="{{ $tab['href'] }}" data-tab-link data-target="{{ ltrim($tab['href'], '#') }}"
                             class="px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ $i === 0 ? 'bg-[#21a5f2] text-white shadow-md shadow-[#21a5f2]/30' : 'text-slate-700 hover:text-[#21a5f2] hover:bg-[#21a5f2]/10' }}">
@@ -545,8 +545,8 @@
                             $postSummary = $postTrans?->Ringkasan ?: \Illuminate\Support\Str::limit(strip_tags($postTrans?->Konten ?: $post->Konten), 150);
                         @endphp
                         <div
-                            class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:border-blue-200 transition-all group">
-                            <div class="sm:w-44 h-40 sm:h-auto flex-shrink-0 overflow-hidden">
+                            class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col lg:flex-row shadow-sm hover:shadow-lg hover:border-blue-200 transition-all group">
+                            <div class="lg:w-44 h-44 lg:h-auto flex-shrink-0 overflow-hidden">
                                 @if (!empty($post->PathThumbnail) && \Illuminate\Support\Facades\Storage::disk('public')->exists($post->PathThumbnail))
                                     <img src="{{ asset('storage/' . $post->PathThumbnail) }}"
                                         alt="{{ $postTitle }}"
@@ -572,8 +572,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     @foreach ($csrDetails as $detail)
                         <div
-                            class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:border-blue-200 transition-all group">
-                            <div class="sm:w-44 h-40 sm:h-auto flex-shrink-0 overflow-hidden">
+                            class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col lg:flex-row shadow-sm hover:shadow-lg hover:border-blue-200 transition-all group">
+                            <div class="lg:w-44 h-44 lg:h-auto flex-shrink-0 overflow-hidden">
                                 @if (!empty($detail->Gambar) && !$isFaIcon($detail->Gambar) && \Illuminate\Support\Facades\Storage::disk('public')->exists($detail->Gambar))
                                     <img src="{{ asset('storage/' . $detail->Gambar) }}"
                                         alt="{{ $tr($detail, 'Judul') }}"
@@ -612,7 +612,7 @@
                     {{ $tr($Award, 'Judul') ?? ($en ? 'High-Security Standard Awards & Certifications' : 'Penghargaan & Sertifikasi Berstandar Keamanan Tinggi') }}
                 </h2>
                 @if ($tr($Award, 'Deskripsi'))
-                    <div class="text-slate-600 leading-relaxed">{!! $tr($Award, 'Deskripsi') !!}</div>
+                    <div class="text-slate-600 leading-relaxed [&_p]:!px-0 [&_p]:!mx-0">{!! $tr($Award, 'Deskripsi') !!}</div>
                 @endif
             </div>
 

@@ -89,7 +89,7 @@
                         <div class="prose prose-slate max-w-none mb-8 mx-auto">
                             {!! $displayKonten !!}
                         </div>
-                        <div class="flex justify-center gap-3 mt-8">
+                        <div class="flex flex-wrap justify-center gap-3 mt-8">
                             <a href="https://wa.me/?text={{ urlencode($displayJudul . ' ' . $shareUrl) }}" target="_blank"
                                 rel="noopener"
                                 class="inline-flex items-center px-3 py-2 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold rounded-full shadow transition-colors"

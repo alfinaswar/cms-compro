@@ -18,10 +18,6 @@
 
 @section('content-frontend')
     @push('styles')
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-            integrity="sha512-papKuU1u7bVY/vpZPGgoy7HvDxe4sdRQ+sbZoRbZrX7ALy0qF6kXrEvVuL6kXGqz2EmAb+uiFMw5bMjC9l5A0g=="
-            crossorigin="anonymous" referrerpolicy="no-referrer" />
-
         <style>
             .sticky-sidebar {
                 position: sticky;
@@ -1045,7 +1041,7 @@
 
             </div>
             <div
-                class="bg-gradient-to-r from-[#0a557a] via-[#094e70] to-[#073952] rounded-2xl p-6 md:p-8 text-white shadow-md flex flex-col sm:flex-row items-center justify-between ml-[365px] gap-6 mt-12">
+                class="bg-gradient-to-r from-[#0a557a] via-[#094e70] to-[#073952] rounded-2xl p-6 md:p-8 text-white shadow-md flex flex-col sm:flex-row items-center justify-between lg:ml-[365px] gap-6 mt-12">
                 <div class="space-y-1.5 text-center sm:text-left">
                     <h3 class="text-lg md:text-xl font-bold tracking-tight">
                         {{ $currentLocale === 'en' ? 'Need Physical Copy or Investor Assistance?' : 'Membutuhkan Salinan Fisik atau Pertanyaan?' }}

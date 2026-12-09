@@ -791,14 +791,15 @@
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="lg:hidden flex items-center space-x-2">
-                    <button onclick="openSearchModal()"
-                        class="mobile-btn hover:text-brand-500 transition-colors duration-200 p-2"
+                <div class="lg:hidden flex items-center gap-2 flex-shrink-0">
+                    <button id="mobile-search-btn" type="button" onclick="openSearchModal()"
+                        class="mobile-btn hover:text-brand-500 transition-colors duration-200 w-10 h-10 inline-flex items-center justify-center"
                         aria-label="Search">
-                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                        <i class="fa-solid fa-magnifying-glass text-lg pointer-events-none"></i>
                     </button>
-                    <button id="mobile-menu-btn" class="mobile-btn hover:text-brand-500 focus:outline-none p-2">
-                        <i class="fa-solid fa-bars text-2xl"></i>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+                        class="mobile-btn hover:text-brand-500 focus:outline-none w-10 h-10 inline-flex items-center justify-center">
+                        <i class="fa-solid fa-bars text-2xl pointer-events-none"></i>
                     </button>
                 </div>
             </div>
@@ -1376,6 +1377,16 @@
             });
         });
 
+        document.querySelectorAll('.mobile-dropdown-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const content = btn.nextElementSibling;
+                const chevron = btn.querySelector('.fa-chevron-down');
+                if (content) content.classList.toggle('hidden');
+                if (chevron) chevron.classList.toggle('rotate-180');
+            });
+        });
+
         document.addEventListener('click', (e) => {
             if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
                 mobileMenu.classList.add('hidden');
@@ -1404,43 +1415,6 @@
 
         window.addEventListener('scroll', handleScroll);
         handleScroll();
-    </script>
-    <script>
-        // ===== SEARCH MODAL =====
-        const searchModal = document.getElementById('searchModal');
-        const searchModalInput = document.getElementById('searchModalInput');
-
-        function openSearchModal() {
-            searchModal.classList.remove('hidden');
-            searchModal.classList.add('flex');
-            setTimeout(() => searchModalInput.focus(), 100);
-            document.body.style.overflow = 'hidden'; // prevent scroll
-        }
-
-        function closeSearchModal() {
-            searchModal.classList.add('hidden');
-            searchModal.classList.remove('flex');
-            document.body.style.overflow = ''; // restore scroll
-        }
-
-        function fillSearch(keyword) {
-            searchModalInput.value = keyword;
-            searchModalInput.focus();
-        }
-
-        // Close on backdrop click
-        searchModal.addEventListener('click', function(e) {
-            if (e.target === searchModal) closeSearchModal();
-        });
-
-        // Close on ESC, open on Ctrl+K or Cmd+K
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeSearchModal();
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                openSearchModal();
-            }
-        });
     </script>
     <script>
         // ===== SEARCH MODAL with Live Suggestions =====

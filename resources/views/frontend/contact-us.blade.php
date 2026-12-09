@@ -278,7 +278,7 @@
     @if ($kantorUtama)
         <section class="relative -mt-12 z-20">
             <div class="container mx-auto px-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {{-- Call --}}
                     <div
                         class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 hover:shadow-2xl transition-all group">
@@ -292,7 +292,7 @@
                                 <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">
                                     {{ __('Call Us') }}</p>
                                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $kantorUtama->NomorTelepon ?? '+62318910919') }}"
-                                    class="text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors block truncate">
+                                    class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors block break-words">
                                     {{ $kantorUtama->NomorTelepon ?? '+62 31 8910919' }}
                                 </a>
                             </div>
@@ -312,7 +312,7 @@
                                 <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">
                                     {{ __('Email Us') }}</p>
                                 <a href="mailto:{{ $kantorUtama->AlamatEmail ?? 'info@jasuindo.co.id' }}"
-                                    class="text-lg font-bold text-slate-900 hover:text-green-600 transition-colors block truncate">
+                                    class="text-base sm:text-lg font-bold text-slate-900 hover:text-green-600 transition-colors block break-all sm:break-words">
                                     {{ $kantorUtama->AlamatEmail ?? 'info@jasuindo.co.id' }}
                                 </a>
                             </div>
@@ -332,7 +332,7 @@
                                 <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">WhatsApp</p>
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $kantorUtama->NomorWhatsApp ?? '6281234567890') }}"
                                     target="_blank"
-                                    class="text-lg font-bold text-slate-900 hover:text-emerald-600 transition-colors block truncate">
+                                    class="text-base sm:text-lg font-bold text-slate-900 hover:text-emerald-600 transition-colors block break-words">
                                     {{ $kantorUtama->NomorWhatsApp ?? '+62 812-3456-7890' }}
                                 </a>
                             </div>
@@ -608,7 +608,7 @@
                         <form id="contactForm" action="{{ \App\Services\LocalizedUrlService::route('frontend.contact.store', [], $contactLocale) }}" method="POST">
                             @csrf
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 items-end">
                                 <div class="input-group-custom">
                                     <label class="block text-sm font-semibold text-slate-700 mb-2">{{ __('Full Name') }}
                                         <span class="text-red-500">*</span></label>
@@ -665,7 +665,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 items-end">
                                 <div class="input-group-custom">
                                     <label
                                         class="block text-sm font-semibold text-slate-700 mb-2">{{ __('Phone Number') }}
@@ -698,7 +698,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 items-end">
                                 <div class="input-group-custom">
                                     <label
                                         class="block text-sm font-semibold text-slate-700 mb-2">{{ __('Company Location') }}
