@@ -95,15 +95,15 @@
                     class="inline-block py-1.5 px-4 rounded-full bg-brand-500/20 text-brand-100 text-sm font-semibold tracking-wide mb-6 border border-brand-500/30 backdrop-blur-sm">
                     <i class="fa-solid fa-newspaper mr-2"></i> {{ __('FOR THIS NEWS') }}
                 </span>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">
                     {{ $displayJudul }}
                 </h1>
-                <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+                <p class="text-base md:text-lg text-slate-300 max-w-2xl mx-auto">
                     {{ __('Get the latest information, updates and company insights here.') }}
                 </p>
 
                 <!-- Breadcrumb -->
-                <nav class="mt-8 flex items-center justify-center space-x-2 text-sm text-slate-300">
+                <nav class="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-300">
                     <a href="{{ \App\Services\LocalizedUrlService::route('frontend.main', [], $locale) }}" class="hover:text-white transition-colors">
                         <i class="fa-solid fa-house mr-1"></i> {{ __('Home') }}
                     </a>
@@ -147,7 +147,7 @@
                             </div>
 
                             <!-- Title -->
-                            <h2 class="text-3xl font-bold text-slate-900 mb-6 leading-tight">
+                            <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6 leading-tight">
                                 {{ $displayJudul }}
                             </h2>
 

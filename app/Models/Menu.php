@@ -48,7 +48,13 @@ class Menu extends Model
         return $query->whereNull('ParentId')
             ->where('StatusAktif', true)
             ->where('TampilkanDiHeader', true)
-            ->with('translations', 'children.translations') // ✅ Eager load translations
+            ->with([
+                'translations',
+                'children' => fn($q) => $q->where('StatusAktif', true)
+                    ->where('TampilkanDiHeader', true)
+                    ->with('translations')
+                    ->orderBy('Urutan', 'asc'),
+            ])
             ->orderBy('Urutan', 'asc');
     }
 
@@ -82,6 +88,9 @@ class Menu extends Model
 
             $clean = trim($raw, '/');
             $segments = $clean === '' ? [] : explode('/', $clean);
+            if (!empty($segments[0]) && strtolower($segments[0]) === 'public') {
+                array_shift($segments);
+            }
             if (!empty($segments[0]) && in_array($segments[0], ['id', 'en'], true)) {
                 array_shift($segments);
             }

@@ -163,7 +163,7 @@
     <style>
         /* Navbar scroll effect */
         .navbar-scrolled {
-            background-color: rgba(255, 255, 255, 0.98);
+            background-color: #ffffff;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             backdrop-filter: blur(10px);
         }
@@ -476,21 +476,36 @@
     @php
         $currentLocale = app()->getLocale();
 
-        // Eager load translations untuk menu
-        $menus = \App\Models\Menu::menuHeader()
-            ->with(['translations', 'children.translations'])
-            ->get();
+        // Eager load translations & submenu aktif dari scopeMenuHeader()
+        $menus = \App\Models\Menu::menuHeader()->get();
 
         // Helper: normalisasi path URL (buang domain, query, fragment, trailing slash, dan prefix locale)
         $navNormalizePath = function ($url) {
-            if (empty($url) || $url === '#') {
+            $raw = trim((string) $url);
+            if (
+                $raw === '' ||
+                str_starts_with($raw, '#') ||
+                str_ends_with($raw, '#') ||
+                preg_match('#^(javascript|mailto|tel):#i', $raw)
+            ) {
                 return null;
             }
-            $u = strtolower(trim((string) parse_url((string) $url, PHP_URL_PATH), '/'));
+            if (preg_match('#^(https?:)?//#i', $raw)) {
+                $host = strtolower((string) parse_url($raw, PHP_URL_HOST));
+                $reqHost = strtolower((string) request()->getHost());
+                $appHost = strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST));
+                if ($host && $host !== $reqHost && $host !== $appHost) {
+                    return null;
+                }
+            }
+            $u = strtolower(trim((string) parse_url($raw, PHP_URL_PATH), '/'));
             if ($u === '') {
                 return '';
             }
             $segs = explode('/', $u);
+            if (($segs[0] ?? '') === 'public') {
+                array_shift($segs);
+            }
             if (in_array($segs[0] ?? '', ['id', 'en'], true)) {
                 array_shift($segs);
             }
@@ -501,6 +516,9 @@
         $navCurrentPathRaw = trim(request()->path(), '/');
         $navSegments = explode('/', $navCurrentPathRaw);
         $navLocalePrefix = app()->getLocale();
+        if (($navSegments[0] ?? '') === 'public') {
+            array_shift($navSegments);
+        }
         if (($navSegments[0] ?? '') === $navLocalePrefix || in_array($navSegments[0] ?? '', ['id', 'en'], true)) {
             array_shift($navSegments);
         }
@@ -551,7 +569,7 @@
     <!-- ========================================== -->
     <!-- NAVIGATION MENU -->
     <!-- ========================================== -->
-    <nav id="main-navbar" class="navbar-transparent fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav id="main-navbar" class="navbar-transparent fixed top-0 left-0 right-0 z-50 transition-all duration-150">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
 
@@ -617,13 +635,19 @@
                                 );
                             } else {
                                 // Exact match saja — parent dengan Url '#' tidak akan pernah aktif
-                                $isActive = $navIsActive($menuUrl);
+                                $isActive = $hasChildren && $navCurrentPath === '' ? false : $navIsActive($menuUrl);
+                            }
+
+                            // Parent dropdown tidak pernah aktif langsung di homepage
+                            if ($hasChildren && $navCurrentPath === '') {
+                                $isActive = false;
                             }
 
                             // Helper cek aktif untuk child (memperbaiki false positive & self-domain URL admin)
                             $childActiveCheck = function ($child) use (
                                 $navIsActive,
                                 $navStoredPath,
+                                $navCurrentPath,
                                 $navOnSolutionPage,
                                 $navSolutionSlug,
                                 $currentLocale,
@@ -632,7 +656,7 @@
                                     $resolvedChildRoute = \App\Services\LocalizedUrlService::routeName($child->RouteName, $currentLocale);
                                     return request()->routeIs($child->RouteName, $resolvedChildRoute);
                                 }
-                                if ($navIsActive($child->link)) {
+                                if ($navCurrentPath !== '' && $navIsActive($child->link)) {
                                     return true;
                                 }
                                 // Halaman Solusi (/solusi/{slug}/ atau /solutions/{slug}/): cocokkan child berdasarkan slug di Url
@@ -674,49 +698,53 @@
                                 </a>
 
                                 <!-- Dropdown Panel -->
+                                @php
+                                    $childCount = $menu->children->count();
+                                    $isMultiCol = $childCount > 6;
+                                    $childColumns = $isMultiCol ? $menu->children->chunk(4) : collect([$menu->children]);
+                                @endphp
                                 <div
                                     class="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                                     <div
-                                        class="bg-white rounded-xl shadow-2xl border border-slate-100 py-3 min-w-[240px] overflow-hidden relative">
+                                        class="bg-white rounded-xl shadow-2xl border border-slate-100 py-3 {{ $isMultiCol ? 'px-3' : 'min-w-[240px]' }} relative">
                                         <div
                                             class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-l border-t border-slate-100 transform rotate-45">
                                         </div>
 
-                                        @foreach ($menu->children as $child)
-                                            @php
-                                                $childTranslation = $child->translations->firstWhere(
-                                                    'Locale',
-                                                    $currentLocale,
-                                                );
-                                                $childName = $childTranslation
-                                                    ? $childTranslation->NamaMenu
-                                                    : $child->NamaMenu;
+                                        <div class="{{ $isMultiCol ? 'flex items-start gap-x-4' : '' }}">
+                                            @foreach ($childColumns as $colChildren)
+                                                <div class="{{ $isMultiCol ? 'min-w-[230px]' : '' }}">
+                                                    @foreach ($colChildren as $child)
+                                                        @php
+                                                            $childTranslation = $child->translations->firstWhere(
+                                                                'Locale',
+                                                                $currentLocale,
+                                                            );
+                                                            $childName = $childTranslation
+                                                                ? $childTranslation->NamaMenu
+                                                                : $child->NamaMenu;
 
-                                                // Generate the child URL properly
-                                                $childUrl = $child->link;
-                                                if ($child->JenisLink === 'route' && $childUrl === '#' && !empty($child->RouteName)) {
-                                                    $childUrl = \App\Services\LocalizedUrlService::route('frontend.main', [], $currentLocale);
-                                                }
+                                                            // Generate the child URL properly
+                                                            $childUrl = $child->link;
+                                                            if ($child->JenisLink === 'route' && $childUrl === '#' && !empty($child->RouteName)) {
+                                                                $childUrl = \App\Services\LocalizedUrlService::route('frontend.main', [], $currentLocale);
+                                                            }
 
-                                                if ($childActiveCheck($child)) {
-                                                    $isChildActive = true;
-                                                } else {
-                                                    $isChildActive = false;
-                                                }
-                                            @endphp
-                                            <a href="{{ $childUrl }}" target="{{ $child->Target ?? '_self' }}"
-                                                class="flex items-center px-5 py-3 text-sm transition-colors duration-200 {{ $isChildActive ? 'bg-brand-50 text-brand-600 font-semibold' : 'text-slate-700 hover:bg-brand-50 hover:text-brand-600' }}">
-                                                @if ($child->Icon)
-                                                    <i class="{{ $child->Icon }} w-5 mr-3 text-brand-500"></i>
-                                                @else
-                                                    <i class="fa-solid fa-angle-right w-5 mr-3 text-brand-500"></i>
-                                                @endif
-                                                <span>{{ $childName }}</span>
-                                            </a>
-                                        @endforeach
-
-
-
+                                                            $isChildActive = $childActiveCheck($child);
+                                                        @endphp
+                                                        <a href="{{ $childUrl }}" target="{{ $child->Target ?? '_self' }}"
+                                                            class="flex items-center px-5 py-3 text-sm whitespace-nowrap rounded-lg transition-colors duration-200 {{ $isChildActive ? 'bg-brand-50 text-brand-600 font-semibold' : 'text-slate-700 hover:bg-brand-50 hover:text-brand-600' }}">
+                                                            @if ($child->Icon)
+                                                                <i class="{{ $child->Icon }} w-5 mr-3 text-brand-500"></i>
+                                                            @else
+                                                                <i class="fa-solid fa-angle-right w-5 mr-3 text-brand-500"></i>
+                                                            @endif
+                                                            <span>{{ $childName }}</span>
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            @endforeach
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -829,7 +857,11 @@
                                 );
                             } else {
                                 // Exact match saja — parent dropdown (Url '#') tidak pernah aktif
-                                $isActive = $navIsActive($menuUrl);
+                                $isActive = $hasChildren && $navCurrentPath === '' ? false : $navIsActive($menuUrl);
+                            }
+
+                            if ($hasChildren && $navCurrentPath === '') {
+                                $isActive = false;
                             }
 
                             // Child aktif check yang sama dengan desktop menu
@@ -1398,13 +1430,10 @@
 
         // Navbar scroll effect
         const navbar = document.getElementById('main-navbar');
-        const heroSection = document.getElementById('home');
 
         function handleScroll() {
-            const scrollY = window.scrollY;
-            const threshold = heroSection ? heroSection.offsetHeight : 100;
-
-            if (scrollY > threshold) {
+            const scrollY = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            if (scrollY > 5) {
                 navbar.classList.remove('navbar-transparent');
                 navbar.classList.add('navbar-scrolled');
             } else {
@@ -1413,7 +1442,7 @@
             }
         }
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
     </script>
     <script>
