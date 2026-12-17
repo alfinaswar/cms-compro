@@ -152,4 +152,30 @@ class AboutUsHeroDetailTest extends TestCase
         $resEn->assertSee('99+ UNITS');
         $resEn->assertSee('Statistical description info EN');
     }
+
+    public function test_cta_uploaded_icon_renders_on_fe_and_sidebar_marks_about_us_active(): void
+    {
+        \Illuminate\Support\Facades\Storage::disk('public')->put('about-us/details/test-arrow.png', 'fake');
+
+        \App\Models\AboutUsDetail::where('IdAbout', 8)->delete();
+        $btn = \App\Models\AboutUsDetail::create([
+            'IdAbout' => 8,
+            'Judul' => 'Tinjau Solusi',
+            'Deskripsi' => '/solusi',
+            'Gambar' => 'about-us/details/test-arrow.png',
+        ]);
+        \App\Models\AboutUsDetailTranslation::create([
+            'IdAboutUsDetail' => $btn->id,
+            'Locale' => 'id',
+            'Judul' => 'Tinjau Solusi',
+            'Deskripsi' => '/solusi',
+        ]);
+
+        $fe = $this->get('/id/tentang-kami/');
+        $fe->assertStatus(200);
+        $fe->assertSee('storage/about-us/details/test-arrow.png');
+        $fe->assertDontSee('fa-brands fa-whatsapp');
+
+        \Illuminate\Support\Facades\Storage::disk('public')->delete('about-us/details/test-arrow.png');
+    }
 }

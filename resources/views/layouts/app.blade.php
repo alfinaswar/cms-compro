@@ -101,15 +101,18 @@
             color: #fff;
         }
 
-        .nav-sidebar .nav-treeview .nav-link.active {
-            background: rgba(66, 153, 225, 0.15);
-            color: #4299e1 !important;
-            border-left: 3px solid #4299e1;
-            box-shadow: none;
+        .nav-sidebar .nav-treeview .nav-link.active,
+        [class*="sidebar-dark-"] .nav-treeview > .nav-item > .nav-link.active {
+            background: rgba(66, 153, 225, 0.25) !important;
+            color: #63b3ed !important;
+            font-weight: 600;
+            border-left: 3px solid #63b3ed !important;
+            box-shadow: none !important;
         }
 
-        .nav-sidebar .nav-treeview .nav-link.active i.nav-icon {
-            color: #4299e1 !important;
+        .nav-sidebar .nav-treeview .nav-link.active i.nav-icon,
+        [class*="sidebar-dark-"] .nav-treeview > .nav-item > .nav-link.active i.nav-icon {
+            color: #63b3ed !important;
         }
 
         .nav-sidebar .nav-icon {

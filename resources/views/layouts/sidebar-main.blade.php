@@ -227,14 +227,14 @@
                                 @can('tentang-kami.view')
                                     <li class="nav-item">
                                         <a href="{{ route('about-us.index') }}"
-                                            class="nav-link {{ request()->is('admin/landing-page/about-us') || request()->is('admin/landing-page/about-us/*') && !request()->is('admin/landing-page/about-us/downloads*') ? 'active' : '' }}">
+                                            class="nav-link {{ request()->routeIs('about-us.index', 'about-us.create', 'about-us.edit') || (request()->is('admin/landing-page/about-us*') && !request()->is('admin/landing-page/about-us/downloads*')) ? 'active' : '' }}">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Tentang Kami</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
                                         <a href="{{ route('about-us.downloads.index') }}"
-                                            class="nav-link {{ request()->is('admin/landing-page/about-us/downloads*') ? 'active' : '' }}">
+                                            class="nav-link {{ request()->routeIs('about-us.downloads.*') || request()->is('admin/landing-page/about-us/downloads*') ? 'active' : '' }}">
                                             <i class="far fa-circle nav-icon text-info"></i>
                                             <p>Pengunduh Profil</p>
                                         </a>

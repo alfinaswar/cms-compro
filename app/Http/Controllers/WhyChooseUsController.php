@@ -22,9 +22,19 @@ class WhyChooseUsController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = WhyChooseUs::query();
+            $data = WhyChooseUs::with('translations')->orderBy('Tipe')->orderBy('Urutan');
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->editColumn('Judul', function ($row) {
+                    $title = $row->Judul ?: ($row->translate('id')->Judul ?: '');
+                    $badge = ($row->Tipe ?? 'keunggulan') === 'kapabilitas'
+                        ? '<span class="badge badge-info mr-1">Kapabilitas</span>'
+                        : '<span class="badge badge-warning mr-1">Keunggulan</span>';
+                    return $badge . e($title);
+                })
+                ->editColumn('Deskripsi', function ($row) {
+                    return $row->Deskripsi ?: ($row->translate('id')->Deskripsi ?: '');
+                })
                 ->addColumn('status', function ($row) {
                     return $row->Status
                         ? '<span class="badge badge-success px-2 py-1">Aktif</span>'
@@ -58,7 +68,7 @@ class WhyChooseUsController extends Controller
                     return '<i class="fa fa-award fa-2x text-primary" title="Default Icon"></i>';
                 })
 
-                ->rawColumns(['status', 'action', 'Icon'])
+                ->rawColumns(['Judul', 'status', 'action', 'Icon'])
                 ->make(true);
         }
 
@@ -73,15 +83,20 @@ class WhyChooseUsController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'Tipe' => 'nullable|in:keunggulan,kapabilitas',
             'Icon' => 'required|string|max:150',
+            'FootIcon' => 'nullable|string|max:150',
+            'FootColor' => 'nullable|in:text-brand-600,text-amber-500,text-emerald-600,text-slate-600',
             'Urutan' => 'required|integer|min:0',
             'Status' => 'required|boolean',
 
             // Translations
             'translations.id.Judul' => 'required|string|max:255',
             'translations.id.Deskripsi' => 'required|string',
+            'translations.id.FooterText' => 'nullable|string|max:255',
             'translations.en.Judul' => 'nullable|string|max:255',
             'translations.en.Deskripsi' => 'nullable|string',
+            'translations.en.FooterText' => 'nullable|string|max:255',
         ]);
 
         $iconValue = IconHelper::sanitizeClass($request->input('Icon'));
@@ -89,8 +104,22 @@ class WhyChooseUsController extends Controller
             return back()->withInput()->withErrors(['Icon' => 'Format class icon FontAwesome tidak valid.']);
         }
 
+        $footIconValue = null;
+        $rawFootIcon = trim((string) $request->input('FootIcon', ''));
+        if ($rawFootIcon !== '') {
+            $footIconValue = IconHelper::sanitizeClass($rawFootIcon);
+            if ($footIconValue === null) {
+                return back()->withInput()->withErrors(['FootIcon' => 'Format class icon footer FontAwesome tidak valid.']);
+            }
+        }
+
         $mainData = [
+            'Tipe' => $validated['Tipe'] ?? 'keunggulan',
             'Icon' => $iconValue,
+            'FootIcon' => $footIconValue,
+            'FootColor' => $validated['FootColor'] ?? 'text-brand-600',
+            'Judul' => $validated['translations']['id']['Judul'] ?? null,
+            'Deskripsi' => $validated['translations']['id']['Deskripsi'] ?? null,
             'Urutan' => $request->Urutan,
             'Status' => $request->Status,
         ];
@@ -105,6 +134,7 @@ class WhyChooseUsController extends Controller
                     'Locale' => $locale,
                     'Judul' => $validated['translations'][$locale]['Judul'] ?? null,
                     'Deskripsi' => $validated['translations'][$locale]['Deskripsi'] ?? null,
+                    'FooterText' => $validated['translations'][$locale]['FooterText'] ?? null,
                 ];
                 $item->translations()->create($translation);
                 $translationsData[$locale] = $translation;
@@ -133,15 +163,20 @@ class WhyChooseUsController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
+            'Tipe' => 'nullable|in:keunggulan,kapabilitas',
             'Icon' => 'nullable|string|max:150',
+            'FootIcon' => 'nullable|string|max:150',
+            'FootColor' => 'nullable|in:text-brand-600,text-amber-500,text-emerald-600,text-slate-600',
             'Urutan' => 'required|integer|min:0',
             'Status' => 'required|boolean',
 
             // Translations
             'translations.id.Judul' => 'required|string|max:255',
             'translations.id.Deskripsi' => 'required|string',
+            'translations.id.FooterText' => 'nullable|string|max:255',
             'translations.en.Judul' => 'nullable|string|max:255',
             'translations.en.Deskripsi' => 'nullable|string',
+            'translations.en.FooterText' => 'nullable|string|max:255',
         ]);
 
         $item = WhyChooseUs::findOrFail($id);
@@ -167,10 +202,28 @@ class WhyChooseUsController extends Controller
             Storage::disk('public')->delete($oldIcon);
         }
 
+        $footIconValue = $item->FootIcon;
+        if ($request->exists('FootIcon')) {
+            $rawFootIcon = trim((string) $request->input('FootIcon', ''));
+            if ($rawFootIcon === '') {
+                $footIconValue = null;
+            } else {
+                $footIconValue = IconHelper::sanitizeClass($rawFootIcon);
+                if ($footIconValue === null) {
+                    return back()->withInput()->withErrors(['FootIcon' => 'Format class icon footer FontAwesome tidak valid.']);
+                }
+            }
+        }
+
         $mainData = [
+            'Tipe' => $validated['Tipe'] ?? ($item->Tipe ?? 'keunggulan'),
             'Urutan' => $request->Urutan,
             'Status' => $request->Status,
             'Icon' => $iconValue,
+            'FootIcon' => $footIconValue,
+            'FootColor' => $validated['FootColor'] ?? ($item->FootColor ?? 'text-brand-600'),
+            'Judul' => $validated['translations']['id']['Judul'] ?? $item->Judul,
+            'Deskripsi' => $validated['translations']['id']['Deskripsi'] ?? $item->Deskripsi,
         ];
 
         $item->update($mainData);
@@ -181,6 +234,7 @@ class WhyChooseUsController extends Controller
             $trans = [
                 'Judul' => $validated['translations'][$locale]['Judul'] ?? null,
                 'Deskripsi' => $validated['translations'][$locale]['Deskripsi'] ?? null,
+                'FooterText' => $validated['translations'][$locale]['FooterText'] ?? null,
             ];
             $item->translations()->updateOrCreate(
                 ['Locale' => $locale],

@@ -28,7 +28,18 @@ class LandingPageController extends Controller
         $websiteSettings = PengaturanWebsite::first();
         $KeyFigures = KeyFigures::get();
         $Solution = HalamanSolusi::get();
-        $Why = WhyChooseUs::get();
+        $Why = WhyChooseUs::with('translations')
+            ->where('Status', 1)
+            ->where(function ($q) {
+                $q->where('Tipe', 'keunggulan')->orWhereNull('Tipe');
+            })
+            ->orderBy('Urutan', 'asc')
+            ->get();
+        $Capabilities = WhyChooseUs::with('translations')
+            ->where('Status', 1)
+            ->where('Tipe', 'kapabilitas')
+            ->orderBy('Urutan', 'asc')
+            ->get();
         $securityTiers = SecurityTier::where('Status', 1)
             ->orderBy('Urutan', 'asc')
             ->with('translations')
@@ -45,7 +56,7 @@ class LandingPageController extends Controller
             ->where('TipeKantor', 'Pusat')
             ->first() ?? MasterKantor::where('Status', 'Aktif')->first();
 
-        return view('frontend.main-alt', compact('logo', 'heroSliders', 'websiteSettings', 'KeyFigures', 'Solution', 'Why', 'securityTiers', 'masterProdukList', 'kantorUtama'));
+        return view('frontend.main-alt', compact('logo', 'heroSliders', 'websiteSettings', 'KeyFigures', 'Solution', 'Why', 'Capabilities', 'securityTiers', 'masterProdukList', 'kantorUtama'));
     }
 
     /**

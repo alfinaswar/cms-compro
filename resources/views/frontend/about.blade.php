@@ -732,7 +732,12 @@
                             <a href="{{ $tr($btn, 'Deskripsi') ?: \App\Services\LocalizedUrlService::route('frontend.contact.index') }}"
                                 class="inline-flex items-center justify-center px-6 py-3 {{ $i === 0 ? 'bg-[#1b2537] hover:bg-[#111827] text-white shadow-sm' : 'bg-white hover:bg-slate-50 border border-slate-300 text-slate-800' }} text-xs font-bold rounded-full transition-colors">
                                 {{ $tr($btn, 'Judul') }}
-                                @if ($i === 0)
+                                @if ($isFaIcon($btn->Gambar))
+                                    <i class="{{ $btn->Gambar }} ml-2 text-sm"></i>
+                                @elseif (!empty($btn->Gambar) && \Illuminate\Support\Facades\Storage::disk('public')->exists($btn->Gambar))
+                                    <img src="{{ asset('storage/' . $btn->Gambar) }}" alt=""
+                                        class="ml-2 w-4 h-4 object-contain {{ $i === 0 ? 'brightness-0 invert' : '' }}">
+                                @elseif ($i === 0)
                                     <i class="fa-brands fa-whatsapp ml-2 text-sm"></i>
                                 @else
                                     <i class="fa-regular fa-file-lines ml-2 text-slate-500"></i>

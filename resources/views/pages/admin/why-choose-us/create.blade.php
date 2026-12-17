@@ -34,6 +34,16 @@
                         </div>
                         <div class="card-body">
 
+                            {{-- TIPE KARTU --}}
+                            <div class="form-group">
+                                <label for="Tipe"><strong>Tipe Kartu</strong> <span class="text-danger">*</span></label>
+                                <select name="Tipe" id="Tipe" class="form-control @error('Tipe') is-invalid @enderror" required>
+                                    <option value="keunggulan" {{ old('Tipe', 'keunggulan') === 'keunggulan' ? 'selected' : '' }}>Keunggulan (4 Kartu Atas)</option>
+                                    <option value="kapabilitas" {{ old('Tipe') === 'kapabilitas' ? 'selected' : '' }}>Kapabilitas (Kartu Besar Bawah)</option>
+                                </select>
+                                @error('Tipe') <span class="invalid-feedback d-block">{{ $message }}</span> @enderror
+                            </div>
+
                             {{-- ICON FONTAWESOME --}}
                             <div class="form-group">
                                 <label for="Icon"><strong>Icon (FontAwesome)</strong> <span class="text-danger">*</span></label>
@@ -77,6 +87,11 @@
                                         <textarea name="translations[id][Deskripsi]" rows="4" class="form-control @error('translations.id.Deskripsi') is-invalid @enderror" required placeholder="Masukkan deskripsi keunggulan">{{ old('translations.id.Deskripsi') }}</textarea>
                                         @error('translations.id.Deskripsi') <span class="invalid-feedback d-block">{{ $message }}</span> @enderror
                                     </div>
+                                    <div class="form-group kapabilitas-only" style="{{ old('Tipe') === 'kapabilitas' ? '' : 'display:none;' }}">
+                                        <label><strong>Teks Footer (ID - Opsional)</strong></label>
+                                        <input type="text" name="translations[id][FooterText]" class="form-control @error('translations.id.FooterText') is-invalid @enderror" value="{{ old('translations.id.FooterText') }}" placeholder="Contoh: Agile & Customer-Centric Production Scheduling">
+                                        @error('translations.id.FooterText') <span class="invalid-feedback d-block">{{ $message }}</span> @enderror
+                                    </div>
                                 </div>
 
                                 <!-- TAB ENGLISH -->
@@ -93,6 +108,38 @@
                                         <label><strong>Description</strong></label>
                                         <textarea name="translations[en][Deskripsi]" rows="4" class="form-control @error('translations.en.Deskripsi') is-invalid @enderror" placeholder="Enter advantage description">{{ old('translations.en.Deskripsi') }}</textarea>
                                         @error('translations.en.Deskripsi') <span class="invalid-feedback d-block">{{ $message }}</span> @enderror
+                                    </div>
+                                    <div class="form-group kapabilitas-only" style="{{ old('Tipe') === 'kapabilitas' ? '' : 'display:none;' }}">
+                                        <label><strong>Footer Text (EN - Optional)</strong></label>
+                                        <input type="text" name="translations[en][FooterText]" class="form-control @error('translations.en.FooterText') is-invalid @enderror" value="{{ old('translations.en.FooterText') }}" placeholder="Example: Agile & Customer-Centric Production Scheduling">
+                                        @error('translations.en.FooterText') <span class="invalid-feedback d-block">{{ $message }}</span> @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row kapabilitas-only" style="{{ old('Tipe') === 'kapabilitas' ? '' : 'display:none;' }}">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="FootIcon"><strong>Icon Footer (Opsional)</strong></label>
+                                        @include('partials.icon-picker', [
+                                            'id' => 'FootIcon',
+                                            'name' => 'FootIcon',
+                                            'value' => old('FootIcon', 'fa-solid fa-bolt'),
+                                            'placeholder' => 'fa-solid fa-bolt',
+                                            'invalid' => $errors->has('FootIcon'),
+                                        ])
+                                        @error('FootIcon') <span class="invalid-feedback d-block">{{ $message }}</span> @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="FootColor"><strong>Warna Teks & Icon Footer</strong></label>
+                                        <select name="FootColor" id="FootColor" class="form-control">
+                                            <option value="text-brand-600" {{ old('FootColor', 'text-brand-600') === 'text-brand-600' ? 'selected' : '' }}>Biru (Brand)</option>
+                                            <option value="text-amber-500" {{ old('FootColor') === 'text-amber-500' ? 'selected' : '' }}>Kuning (Amber)</option>
+                                            <option value="text-emerald-600" {{ old('FootColor') === 'text-emerald-600' ? 'selected' : '' }}>Hijau (Emerald)</option>
+                                            <option value="text-slate-600" {{ old('FootColor') === 'text-slate-600' ? 'selected' : '' }}>Abu-abu (Slate)</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -129,3 +176,11 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+<script>
+    $('#Tipe').on('change', function () {
+        $('.kapabilitas-only').toggle($(this).val() === 'kapabilitas');
+    });
+</script>
+@endpush

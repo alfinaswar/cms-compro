@@ -37,72 +37,19 @@
             })
             ->toArray();
 
-        // Data statis: Kapabilitas
-        $capabilities = [
-            [
-                'icon' => 'fa-solid fa-shuffle',
-                'title' => $locale === 'en' ? 'Unique & Agile Approach' : 'Pendekatan Unik & Agil',
-                'desc' =>
-                    $locale === 'en'
-                        ? 'Unlike conventional competitors, our manufacturing structure is designed to respond to specific customization needs of corporate and government clients.'
-                        : 'Tidak seperti kompetitor konvensional, struktur manufaktur kami dirancang untuk responsif terhadap kebutuhan kustomisasi spesifik pelanggan korporat dan kementerian.',
-                'foot' =>
-                    $locale === 'en'
-                        ? 'Agile & Customer-Centric Production Scheduling'
-                        : 'Agile & Customer-Centric Production Scheduling',
-                'footIcon' => 'fa-solid fa-bolt',
-                'footColor' => 'text-brand-600',
-            ],
-            [
-                'icon' => 'fa-solid fa-gears',
-                'title' =>
-                    $locale === 'en'
-                        ? 'World-Class R&D with Global Partners'
-                        : 'R&D Berkelas Dunia Bersama Mitra Global',
-                'desc' =>
-                    $locale === 'en'
-                        ? 'Collaborating with Toppan (largest security printing company in the world), our consortium accesses the latest technology transfer for continuous innovation.'
-                        : 'Bekerja sama dengan Toppan (perusahaan percetakan sekuriti terbesar di dunia), konsorsium kami mendapatkan akses transfer teknologi terkini untuk inovasi berkelanjutan.',
-                'foot' =>
-                    $locale === 'en'
-                        ? 'Global Alliances: TOPPAN Printing & Innovia Biometrik'
-                        : 'Global Alliances: TOPPAN Printing & Innovia Biometrik',
-                'footIcon' => 'fa-solid fa-globe',
-                'footColor' => 'text-brand-600',
-            ],
-            [
-                'icon' => 'fa-solid fa-earth-asia',
-                'title' =>
-                    $locale === 'en' ? 'National-Level Export Track Record' : 'Rekam Jejak Ekspor Tingkat Nasional',
-                'desc' =>
-                    $locale === 'en'
-                        ? 'Jasuindo is a trusted security printing company and one of the few in Indonesia exporting passports and identity cards to more than 15 jurisdictions worldwide.'
-                        : 'Jasuindo adalah entitas security printing terpercaya dan satu-satunya di Indonesia yang dipercaya mengekspor paspor dan komponen kartu identitas ke lebih dari 15 yurisdiksi di seluruh dunia.',
-                'foot' =>
-                    $locale === 'en'
-                        ? '15+ Sovereign Governments Worldwide Client Base'
-                        : '15+ Sovereign Governments Worldwide Client Base',
-                'footIcon' => 'fa-solid fa-plane-departure',
-                'footColor' => 'text-brand-600',
-            ],
-            [
-                'icon' => 'fa-solid fa-award',
-                'title' =>
-                    $locale === 'en'
-                        ? 'Highest Accreditation & Clean Governance'
-                        : 'Akreditasi Tertinggi & Tata Kelola Bersih',
-                'desc' =>
-                    $locale === 'en'
-                        ? 'Accredited by Forbes Asia "Best Under a Billion", operational certification BOTAISUPAI, Bank Indonesia accreditation, and PCI-DSS Level 1 security standard.'
-                        : 'Sembilan kali penghargaan Forbes Asia "Best Under a Billion", akreditasi operasional BOTAISUPAI, akreditasi Bank Indonesia, serta standar keamanan PCI-DSS Level 1.',
-                'foot' =>
-                    $locale === 'en'
-                        ? '9x Forbes Asia & Indonesia Best Under a Billion Honoree'
-                        : '9x Forbes Asia & Indonesia Best Under a Billion Honoree',
-                'footIcon' => 'fa-solid fa-trophy',
-                'footColor' => 'text-amber-500',
-            ],
-        ];
+        // Data dinamis: Kapabilitas (dikelola di Admin -> Homepage -> Why Choose Us tipe Kapabilitas)
+        $capabilities = ($Capabilities ?? collect())->map(function ($cap) use ($locale) {
+            $trans = $cap->translate($locale);
+            $idTrans = $cap->translate('id');
+            return [
+                'icon' => $cap->Icon ?: 'fa-solid fa-star',
+                'title' => $trans->Judul ?: ($idTrans->Judul ?: ($cap->Judul ?? '')),
+                'desc' => $trans->Deskripsi ?: ($idTrans->Deskripsi ?: ($cap->Deskripsi ?? '')),
+                'foot' => $trans->FooterText ?: ($idTrans->FooterText ?? ''),
+                'footIcon' => $cap->FootIcon ?: 'fa-solid fa-bolt',
+                'footColor' => $cap->FootColor ?: 'text-brand-600',
+            ];
+        })->toArray();
     @endphp
 
     @push('styles')
@@ -610,10 +557,12 @@
                         </div>
                         <h3 class="font-bold text-[20px] text-slate-900 mb-2">{{ $c['title'] }}</h3>
                         <p class="text-sm text-slate-600 leading-relaxed mb-4">{{ $c['desc'] }}</p>
-                        <div class="pt-4 border-t border-slate-100 flex items-center gap-2">
-                            <i class="{{ $c['footIcon'] }} {{ $c['footColor'] }} text-sm"></i>
-                            <span class="text-xs font-semibold {{ $c['footColor'] }}">{{ $c['foot'] }}</span>
-                        </div>
+                        @if (!empty($c['foot']))
+                            <div class="pt-4 border-t border-slate-100 flex items-center gap-2">
+                                <i class="{{ $c['footIcon'] }} {{ $c['footColor'] }} text-sm"></i>
+                                <span class="text-xs font-semibold {{ $c['footColor'] }}">{{ $c['foot'] }}</span>
+                            </div>
+                        @endif
                     </div>
                 @endforeach
             </div>

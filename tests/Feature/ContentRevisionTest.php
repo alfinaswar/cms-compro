@@ -32,7 +32,7 @@ class ContentRevisionTest extends TestCase
         $resEn->assertStatus(200);
         $resEn->assertSee('Technology-Driven Company');
         $resEn->assertSee('Why Choose Us?');
-        $resEn->assertSee('Physical Security Products');
+        $resEn->assertSee('Physical Products & Digital Security Solution');
         $resEn->assertSee('Our Services');
         $resEn->assertSee('We Build Security Into Every Layer');
         $resEn->assertSee('Multi-Layer Security');
