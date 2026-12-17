@@ -527,7 +527,7 @@
                 </div>
                 @php
                     $csrNewsUrl = !empty($csrCategory)
-                        ? \App\Services\LocalizedUrlService::route('frontend.news') . '?kategori=' . urlencode($csrCategory->NamaKategori)
+                        ? \App\Services\LocalizedUrlService::route('frontend.news') . ($en ? '?category=' : '?kategori=') . urlencode($csrCategory->getDisplayName($locale))
                         : \App\Services\LocalizedUrlService::route('frontend.news');
                 @endphp
                 <a href="{{ $csrNewsUrl }}"

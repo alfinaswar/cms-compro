@@ -38,7 +38,7 @@ class InvestorFrontendController extends Controller
             ->with([
                 'details' => function ($query) use ($bahasa) {
                     $query->where('Status', 'Aktif')
-                        ->where('Bahasa', $bahasa)
+                        ->whereIn('Bahasa', [$bahasa, 'BOTH'])
                         ->orderBy('TahunPeriode', 'desc')
                         ->orderBy('Urutan', 'asc');
                 },
@@ -47,7 +47,7 @@ class InvestorFrontendController extends Controller
             ->get();
 
         $availableYears = LaporanKeuanganDetail::where('Status', 'Aktif')
-            ->where('Bahasa', $bahasa)
+            ->whereIn('Bahasa', [$bahasa, 'BOTH'])
             ->selectRaw('YEAR(TahunPeriode) as tahun')
             ->distinct()
             ->orderBy('tahun', 'desc')

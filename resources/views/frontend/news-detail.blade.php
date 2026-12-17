@@ -139,17 +139,12 @@
                                     {{ $news->TanggalPublikasi ? \Carbon\Carbon::parse($news->TanggalPublikasi)->isoFormat('D MMM, Y') : '-' }}
                                 </span>
                                 @if ($news->kategori)
-                                    <a href="{{ route($newsRoute, ['locale' => $locale, 'kategori' => $news->kategori->NamaKategori]) }}"
+                                    <a href="{{ route($newsRoute, ['locale' => $locale, $locale === 'en' ? 'category' : 'kategori' => $news->kategori->getDisplayName($locale)]) }}"
                                         class="px-2 py-1 bg-brand-50 text-brand-700 text-xs font-semibold rounded hover:bg-brand-100 transition-colors">
                                         {{ $news->kategori->getDisplayName($locale) }}
                                     </a>
                                 @endif
                             </div>
-
-                            <!-- Title -->
-                            <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6 leading-tight">
-                                {{ $displayJudul }}
-                            </h2>
 
                             <!-- Content -->
                             <div class="prose prose-slate max-w-none mb-8">
@@ -365,7 +360,7 @@
                             <ul class="space-y-2">
                                 @foreach ($categories as $category)
                                     <li>
-                                        <a href="{{ route($newsRoute, ['locale' => $locale, 'kategori' => $category->NamaKategori]) }}"
+                                        <a href="{{ route($newsRoute, ['locale' => $locale, $locale === 'en' ? 'category' : 'kategori' => $category->getDisplayName($locale)]) }}"
                                             class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-slate-50 transition-colors group">
                                             <span
                                                 class="text-slate-700 group-hover:text-brand-600">{{ $category->getDisplayName($locale) }}</span>

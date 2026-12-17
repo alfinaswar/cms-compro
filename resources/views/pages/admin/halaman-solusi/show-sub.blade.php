@@ -3,11 +3,12 @@
 @php
     $locale = app()->getLocale();
     $subJudul = $subpage->t('Judul') ?: 'Sub Solusi';
-    $subDesc = Str::limit(strip_tags($subpage->t('Deskripsi')), 160);
+    $subSeoTitle = $subpage->t('SEOTitle') ?: $subJudul;
+    $subDesc = $subpage->t('SEODescription') ?: Str::limit(strip_tags($subpage->t('Deskripsi')), 160);
     $siteName = $websiteSettings->NamaPerusahaan ?? 'PT Jasuindo Tiga Perkasa Tbk';
 @endphp
 
-@section('title', $subJudul . ' - ' . $siteName)
+@section('title', $subSeoTitle . ' - ' . $siteName)
 @section('meta_description', $subDesc)
 
 @section('content-frontend')

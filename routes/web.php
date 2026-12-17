@@ -28,6 +28,7 @@ use App\Http\Controllers\MasterProdukController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\NotificationEmailController;
 use App\Http\Controllers\NotificationEmailRecipientController;
+use App\Http\Controllers\PageSeoController;
 use App\Http\Controllers\PengaturanWebsiteController;
 use App\Http\Controllers\PenghargaanPerusahaanController;
 use App\Http\Controllers\PermissionController;
@@ -188,6 +189,9 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
         Route::put('/update/', [PengaturanWebsiteController::class, 'update'])->name('pengaturan-website.update');
         Route::get('/show/{id}/', [PengaturanWebsiteController::class, 'show'])->name('pengaturan-website.show');
         Route::delete('/delete/{id}/', [PengaturanWebsiteController::class, 'destroy'])->name('pengaturan-website.destroy');
+
+        Route::get('/seo-halaman/', [PageSeoController::class, 'index'])->name('page-seo.index');
+        Route::put('/seo-halaman/', [PageSeoController::class, 'update'])->name('page-seo.update');
 
         Route::get('/landing-page/key-figure/', [KeyFiguresController::class, 'index'])->name('pengaturan-key-figure.index');
         Route::get('/landing-page/key-figure/create/', [KeyFiguresController::class, 'create'])->name('pengaturan-key-figure.create');

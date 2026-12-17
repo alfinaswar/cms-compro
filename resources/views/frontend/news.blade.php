@@ -2,7 +2,40 @@
 
 @php
     $newsLocale = app()->getLocale();
-    $pageTitle = ($newsLocale === 'en' ? 'Latest News & Articles' : 'Berita & Artikel Terkini') . ' - ' . ($websiteSettings->NamaPerusahaan ?? 'PT Jasuindo Tiga Perkasa Tbk');
+    $siteName = $websiteSettings->NamaPerusahaan ?? 'PT Jasuindo Tiga Perkasa Tbk';
+    $searchKeyword = trim((string) request('search', ''));
+    $categoryParam = trim((string) request('category', request('kategori', '')));
+    $tagParam = trim((string) request('tag', ''));
+    $categoryLabel = isset($kategori) && $kategori ? $kategori->getDisplayName($newsLocale) : $categoryParam;
+
+    $activeFilterLabel = null;
+    if ($searchKeyword !== '') {
+        $activeFilterLabel = $searchKeyword;
+        $heroTitle = ($newsLocale === 'en' ? 'Search Results: ' : 'Hasil Pencarian: ') . $searchKeyword;
+        $heroSubtitle = $newsLocale === 'en'
+            ? 'Showing news and articles for "' . $searchKeyword . '"'
+            : 'Menampilkan berita dan artikel untuk kata kunci "' . $searchKeyword . '"';
+        $pageTitle = $heroTitle . ' - ' . $siteName;
+    } elseif ($categoryLabel !== '') {
+        $activeFilterLabel = $categoryLabel;
+        $heroTitle = ($newsLocale === 'en' ? 'Category: ' : 'Kategori: ') . $categoryLabel;
+        $heroSubtitle = $newsLocale === 'en'
+            ? 'Showing news and articles in category ' . $categoryLabel
+            : 'Menampilkan berita dan artikel dalam kategori ' . $categoryLabel;
+        $pageTitle = $heroTitle . ' - ' . $siteName;
+    } elseif ($tagParam !== '') {
+        $activeFilterLabel = '#' . $tagParam;
+        $heroTitle = 'Tag: ' . $tagParam;
+        $heroSubtitle = $newsLocale === 'en'
+            ? 'Showing news and articles tagged ' . $tagParam
+            : 'Menampilkan berita dan artikel dengan tag ' . $tagParam;
+        $pageTitle = $heroTitle . ' - ' . $siteName;
+    } else {
+        $heroTitle = __('Latest News');
+        $heroSubtitle = __('Get the latest information, updates and company insights here.');
+        $pageTitle = ($newsLocale === 'en' ? 'Latest News & Articles' : 'Berita & Artikel Terkini') . ' - ' . $siteName;
+    }
+
     $pageDesc = $newsLocale === 'en'
         ? 'Get the latest information, corporate updates, and industry insights from PT Jasuindo Tiga Perkasa Tbk.'
         : 'Dapatkan informasi terbaru, kabar perusahaan, dan wawasan industri keamanan digital dari PT Jasuindo Tiga Perkasa Tbk.';
@@ -56,24 +89,30 @@
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
                 <span
-                    class="inline-block py-1.5 px-4 rounded-full bg-brand-500/20 text-brand-100 text-sm font-semibold tracking-wide mb-6 border border-brand-500/30 backdrop-blur-sm">
+                    class="inline-block py-1.5 px-4 rounded-full bg-brand-500/20 text-brand-100 text-sm font-semibold tracking-wide mb-6 border border-brand-500/30 backdrop-blur-sm capitalize">
                     <i class="fa-solid fa-newspaper mr-2"></i> {{ __('FOR THIS NEWS') }}
                 </span>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
-                    {{ __('Latest News') }}
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight {{ $activeFilterLabel !== null ? 'capitalize' : '' }}">
+                    {{ $heroTitle }}
                 </h1>
-                <p class="text-xl text-slate-300 max-w-2xl mx-auto">
-                    {{ __('Get the latest information, updates and company insights here.') }}
+                <p class="text-xl text-slate-300 max-w-2xl mx-auto capitalize">
+                    {{ $heroSubtitle }}
                 </p>
 
                 <!-- Breadcrumb -->
-                <nav class="mt-8 flex items-center justify-center space-x-2 text-sm text-slate-300">
+                <nav class="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-300">
                     <!-- ✅ PERBAIKAN 1: Gunakan route() -->
                     <a href="{{ \App\Services\LocalizedUrlService::route('frontend.main', [], $newsLocale) }}" class="hover:text-white transition-colors">
                         <i class="fa-solid fa-house mr-1"></i> {{ __('Home') }}
                     </a>
                     <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
-                    <span class="text-white font-semibold">{{ __('News') }}</span>
+                    @if ($activeFilterLabel !== null)
+                        <a href="{{ \App\Services\LocalizedUrlService::route('frontend.news', [], $newsLocale) }}" class="hover:text-white transition-colors">{{ __('News') }}</a>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                        <span class="text-white font-semibold capitalize">{{ $activeFilterLabel }}</span>
+                    @else
+                        <span class="text-white font-semibold">{{ __('News') }}</span>
+                    @endif
                 </nav>
             </div>
         </div>
@@ -204,7 +243,7 @@
                                 @foreach ($categories as $category)
                                     <li>
                                         <!-- ✅ PERBAIKAN 6: Gunakan route() dengan parameter query -->
-                                        <a href="{{ \App\Services\LocalizedUrlService::route('frontend.news', ['kategori' => $category->NamaKategori], $newsLocale) }}"
+                                        <a href="{{ \App\Services\LocalizedUrlService::route('frontend.news', [$newsLocale === 'en' ? 'category' : 'kategori' => $category->getDisplayName($newsLocale)], $newsLocale) }}"
                                             class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-slate-50 transition-colors group">
                                             <span
                                                 class="text-slate-700 group-hover:text-brand-600">{{ $category->getDisplayName($newsLocale) }}</span>

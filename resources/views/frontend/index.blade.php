@@ -36,10 +36,20 @@
             : (!empty($websiteSettings?->PathLogo)
                 ? asset('storage/' . $websiteSettings->PathLogo)
                 : asset('favicon.ico'));
+
+        $seoOverride = \App\Models\PageSeo::resolveForRoute(\Illuminate\Support\Facades\Route::currentRouteName());
+        $finalTitle = $seoOverride?->getTitle($siteLocale)
+            ?? (trim(View::yieldContent('title')) ?: $defaultTitle);
+        $finalDescription = $seoOverride?->getDescription($siteLocale)
+            ?? (trim(View::yieldContent('meta_description')) ?: $defaultDescription);
+        $finalOgTitle = $seoOverride?->getTitle($siteLocale)
+            ?? (trim(View::yieldContent('og_title')) ?: $finalTitle);
+        $finalOgDescription = $seoOverride?->getDescription($siteLocale)
+            ?? (trim(View::yieldContent('og_description')) ?: $finalDescription);
     @endphp
 
-    <title>@yield('title', $defaultTitle)</title>
-    <meta name="description" content="@yield('meta_description', $defaultDescription)">
+    <title>{{ htmlspecialchars_decode($finalTitle, ENT_QUOTES) }}</title>
+    <meta name="description" content="{{ htmlspecialchars_decode($finalDescription, ENT_QUOTES) }}">
     <meta name="keywords" content="@yield('meta_keywords', $defaultKeywords)">
     <meta name="author" content="{{ $pageAuthor }}">
     <meta name="robots" content="@yield('meta_robots', 'index, follow')">
@@ -55,15 +65,15 @@
     <meta property="og:locale" content="{{ $siteLocale === 'en' ? 'en_US' : 'id_ID' }}">
     <meta property="og:locale:alternate" content="{{ $siteLocale === 'en' ? 'id_ID' : 'en_US' }}">
     <meta property="og:site_name" content="{{ $siteName }}">
-    <meta property="og:title" content="{!! htmlspecialchars_decode(trim(View::yieldContent('og_title', View::yieldContent('title') ?: $defaultTitle)), ENT_QUOTES) !!}">
-    <meta property="og:description" content="{!! htmlspecialchars_decode(trim(View::yieldContent('og_description', View::yieldContent('meta_description') ?: $defaultDescription)), ENT_QUOTES) !!}">
+    <meta property="og:title" content="{{ htmlspecialchars_decode($finalOgTitle, ENT_QUOTES) }}">
+    <meta property="og:description" content="{{ htmlspecialchars_decode($finalOgDescription, ENT_QUOTES) }}">
     <meta property="og:url" content="@yield('canonical_url', $currentCanonical)">
     <meta property="og:image" content="@yield('og_image', $ogImage)">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{!! htmlspecialchars_decode(trim(View::yieldContent('og_title', View::yieldContent('title') ?: $defaultTitle)), ENT_QUOTES) !!}">
-    <meta name="twitter:description" content="{!! htmlspecialchars_decode(trim(View::yieldContent('og_description', View::yieldContent('meta_description') ?: $defaultDescription)), ENT_QUOTES) !!}">
+    <meta name="twitter:title" content="{{ htmlspecialchars_decode($finalOgTitle, ENT_QUOTES) }}">
+    <meta name="twitter:description" content="{{ htmlspecialchars_decode($finalOgDescription, ENT_QUOTES) }}">
     <meta name="twitter:image" content="@yield('og_image', $ogImage)">
 
     <!-- Favicon -->

@@ -465,6 +465,7 @@
                         @php
                             $settingSistemActive =
                                 request()->routeIs('pengaturan-website.*') ||
+                                request()->routeIs('page-seo.*') ||
                                 request()->routeIs('master-kantor.*') ||
                                 request()->is('admin/pengaturan*') ||
                                 request()->is('admin/data-master/kantor*');
@@ -481,9 +482,16 @@
                                 @can('pengaturan-website.view')
                                     <li class="nav-item">
                                         <a href="{{ route('pengaturan-website.edit') }}"
-                                            class="nav-link {{ request()->routeIs('pengaturan-website.*') || request()->is('admin/pengaturan*') ? 'active' : '' }}">
+                                            class="nav-link {{ request()->routeIs('pengaturan-website.*') ? 'active' : '' }}">
                                             <i class="fas fa-globe nav-icon"></i>
                                             <p>Pengaturan Website</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{{ route('page-seo.index') }}"
+                                            class="nav-link {{ request()->routeIs('page-seo.*') ? 'active' : '' }}">
+                                            <i class="fas fa-search nav-icon"></i>
+                                            <p>SEO Halaman</p>
                                         </a>
                                     </li>
                                 @endcan

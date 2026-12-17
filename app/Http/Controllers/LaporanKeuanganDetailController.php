@@ -29,15 +29,20 @@ class LaporanKeuanganDetailController extends Controller
     {
         $validated = $request->validate([
             'Judul' => 'required|string|max:255',
+            'JudulEn' => 'nullable|string|max:255',
             'Deskripsi' => 'nullable|string',
+            'DeskripsiEn' => 'nullable|string',
             'PathFile' => 'required|file|mimes:pdf,xlsx,xls,doc,docx|max:10240',
             'PathCover' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
             'TahunPeriode' => 'required|date',
-            'Bahasa' => 'required|in:ID,EN',
+            'Bahasa' => 'nullable|in:ID,EN,BOTH',
             'LabelStatus' => 'nullable|string|max:50',
+            'LabelStatusEn' => 'nullable|string|max:50',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
+
+        $validated['Bahasa'] = $validated['Bahasa'] ?? 'BOTH';
 
         if ($request->hasFile('PathFile')) {
             $file = $request->file('PathFile');
@@ -65,15 +70,20 @@ class LaporanKeuanganDetailController extends Controller
 
         $validated = $request->validate([
             'Judul' => 'required|string|max:255',
+            'JudulEn' => 'nullable|string|max:255',
             'Deskripsi' => 'nullable|string',
+            'DeskripsiEn' => 'nullable|string',
             'PathFile' => 'nullable|file|mimes:pdf,xlsx,xls,doc,docx|max:10240',
             'PathCover' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
             'TahunPeriode' => 'required|date',
-            'Bahasa' => 'required|in:ID,EN',
+            'Bahasa' => 'nullable|in:ID,EN,BOTH',
             'LabelStatus' => 'nullable|string|max:50',
+            'LabelStatusEn' => 'nullable|string|max:50',
             'Urutan' => 'nullable|integer|min:0',
             'Status' => 'required|in:Aktif,Nonaktif',
         ]);
+
+        $validated['Bahasa'] = $validated['Bahasa'] ?? ($detail->Bahasa ?: 'BOTH');
 
         if ($request->hasFile('PathFile')) {
             if ($detail->PathFile && Storage::disk('public')->exists($detail->PathFile)) {
@@ -118,7 +128,7 @@ class LaporanKeuanganDetailController extends Controller
         return response()->json(['status' => 200, 'message' => 'Dokumen berhasil dihapus']);
     }
 
-    public function download($id)
+    public function download(Request $request, $id)
     {
         $query = LaporanKeuanganDetail::whereHas('jenis');
         if (!auth()->check()) {
@@ -130,8 +140,10 @@ class LaporanKeuanganDetailController extends Controller
         }
         $detail->increment('JumlahDownload');
 
+        $lang = strtolower((string) $request->query('lang', session('locale', 'id')));
+        $rawTitle = $detail->getDisplayJudul($lang === 'en' ? 'en' : 'id');
         $ext = pathinfo($detail->PathFile, PATHINFO_EXTENSION) ?: 'pdf';
-        $safeTitle = trim(preg_replace('/\s+/', ' ', preg_replace('/[\\\\\/:*?"<>|]+/', ' ', (string) $detail->Judul)));
+        $safeTitle = trim(preg_replace('/\s+/', ' ', preg_replace('/[\\\\\/:*?"<>|]+/', ' ', $rawTitle)));
         $filename = ($safeTitle !== '' ? $safeTitle : 'laporan-' . $detail->id) . '.' . $ext;
 
         return Storage::disk('public')->download($detail->PathFile, $filename);

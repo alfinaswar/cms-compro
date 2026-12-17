@@ -327,7 +327,7 @@ class BeritaController extends Controller
         }
 
         // Tags selalu string - jika array, konversi ke string
-        $tags = $validated['Tags'];
+        $tags = $validated['Tags'] ?? null;
         if (is_array($tags)) {
             $tags = implode(', ', $tags);
         }
@@ -369,14 +369,36 @@ class BeritaController extends Controller
             $seoKeywords = implode(', ', array_filter($words));
         }
 
-        // Data Utama (Non-translatable)
+        // Hormati tombol aksi (Publikasi / Draf) di server-side
+        $action = $request->input('action');
+        if ($action === 'publish') {
+            $validated['Status'] = 'Diterbitkan';
+        } elseif ($action === 'draft') {
+            $validated['Status'] = 'Draf';
+        }
+
+        // Jika dipublikasikan dan tanggal kosong, isi sekarang
+        $tanggalPublikasi = $validated['TanggalPublikasi'] ?? $berita->TanggalPublikasi;
+        if ($validated['Status'] === 'Diterbitkan' && empty($tanggalPublikasi)) {
+            $tanggalPublikasi = now();
+        }
+
+        $seoTitle = mb_substr((string) $seoTitle, 0, 70);
+        $kontenIdWithAlt = $this->injectDefaultImageAlt($validated['Konten'], $validated['Judul']);
+
+        // Data Utama (sinkronkan kolom ID agar fallback FE selalu fresh)
         $mainData = [
-            'Judul' => $validated['translations']['id']['Judul'] ?? $validated['Judul'] ?? $berita->Judul,
+            'Judul' => $validated['Judul'],
+            'Ringkasan' => $ringkasan,
+            'Konten' => $kontenIdWithAlt,
+            'SEOTitle' => $seoTitle,
+            'SEODescription' => $seoDescription,
+            'SEOKeywords' => $seoKeywords,
             'Kategori' => $validated['Kategori'],
             'Tags' => $tags,
             'Status' => $validated['Status'],
-            'TanggalPublikasi' => $validated['TanggalPublikasi'],
-            'Penulis' => $validated['Penulis'],
+            'TanggalPublikasi' => $tanggalPublikasi,
+            'Penulis' => $validated['Penulis'] ?? $berita->Penulis,
             'user_id' => $berita->user_id ?? auth()->id(),
             'UserUpdate' => auth()->user() ? auth()->user()->name : null,
             // Slug tidak diubah pada update
@@ -560,11 +582,14 @@ class BeritaController extends Controller
 
     public function news(Request $request)
     {
-        // dd($request->all());
-        $kategori = KategoriBerita::where('NamaKategori', $request->kategori)
-            ->orWhere('NamaKategoriEn', $request->kategori)
-            ->orWhere('Slug', $request->kategori)
-            ->first();
+        $kategoriParam = trim((string) ($request->input('category', $request->input('kategori', ''))));
+        $kategori = null;
+        if ($kategoriParam !== '') {
+            $kategori = KategoriBerita::where('NamaKategori', $kategoriParam)
+                ->orWhere('NamaKategoriEn', $kategoriParam)
+                ->orWhere('Slug', $kategoriParam)
+                ->first();
+        }
         $locale = app()->getLocale();
         $query = Berita::where('Status', 'Diterbitkan');
         $query->with([
@@ -584,13 +609,13 @@ class BeritaController extends Controller
                     });
             });
         }
-        if ($request->filled('kategori')) {
-            $query->where('Kategori', $kategori->id ?? $request->kategori);
+        if ($kategoriParam !== '') {
+            $query->where('Kategori', $kategori->id ?? $kategoriParam);
         }
         if ($request->filled('tag')) {
             $query->where('Tags', 'like', '%' . $request->tag . '%');
         }
-        $news = $query->latest('TanggalPublikasi')->paginate(10);
+        $news = $query->latest('TanggalPublikasi')->paginate(10)->withQueryString();
         $recentNews = Berita::where('Status', 'Diterbitkan')
             ->with([
                 'translations' => function ($q) use ($locale) {
@@ -603,7 +628,7 @@ class BeritaController extends Controller
         $categories = KategoriBerita::orderBy('NamaKategori')->get();
         $newsBanners = \App\Models\NewsBanner::where('IsActive', true)->orderBy('Urutan')->latest('id')->get();
 
-        return view('frontend.news', compact('news', 'recentNews', 'categories', 'newsBanners', 'locale'));
+        return view('frontend.news', compact('news', 'recentNews', 'categories', 'newsBanners', 'locale', 'kategori'));
     }
 
     public function newsDetail($locale, $slug)

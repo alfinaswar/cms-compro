@@ -267,14 +267,14 @@
 
                                                 <!-- Main Title -->
                                                 <h3 class="text-lg font-bold text-[#0F172A] leading-snug">
-                                                    {{ $kat->Judul }}
+                                                    {{ $kat->getDisplayJudul($currentLocale) }}
                                                 </h3>
                                             </div>
                                         </div>
 
                                         <!-- Description -->
                                         <p class="text-sm text-slate-600 leading-relaxed mb-6 pl-0 sm:pl-[64px]">
-                                            {{ $kat->Deskripsi }}
+                                            {{ $kat->getDisplayDeskripsi($currentLocale) }}
                                         </p>
                                     </div>
 
@@ -287,7 +287,7 @@
                                         </span> --}}
 
                                         <!-- Download Button -->
-                                        <a href="{{ route('laporan.download', $kat->id) }}"
+                                        <a href="{{ route('laporan.download', ['id' => $kat->id, 'lang' => $currentLocale]) }}"
                                             class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-[#0052CC] bg-white hover:bg-[#0052CC] hover:text-white rounded-xl transition-all shadow-sm border border-blue-200 hover:border-[#0052CC] hover:shadow-md">
                                             <i class="fa-solid fa-download text-sm"></i>
                                             {{ __('Download File') }}
@@ -409,7 +409,11 @@
                             @php
                                 $tahun = \Carbon\Carbon::parse($report->TahunPeriode)->format('Y');
                                 $palette = $coverPalettes[$loop->index % count($coverPalettes)];
-                                $bahasaLabel = $report->Bahasa === 'EN' ? 'English' : 'Bahasa Indonesia';
+                                $bahasaLabel = $report->Bahasa === 'BOTH'
+                                    ? ($currentLocale === 'en' ? 'Indonesian / English' : 'Indonesia / Inggris')
+                                    : ($report->Bahasa === 'EN' ? 'English' : 'Bahasa Indonesia');
+                                $reportJudul = $report->getDisplayJudul($currentLocale);
+                                $reportDeskripsi = $report->getDisplayDeskripsi($currentLocale);
 
                                 // Sembunyikan card HANYA jika tahunnya BUKAN tahun default ($maxYear)
                                 $isHidden = $tahun !== $maxYear ? 'hidden' : '';
@@ -426,7 +430,7 @@
                                         @if (!empty($report->PathCover))
                                             <div class="book-3d w-44 sm:w-48 h-64 rounded-xl relative overflow-hidden bg-slate-900 border border-slate-200">
                                                 <img src="{{ asset('storage/' . $report->PathCover) }}"
-                                                    alt="{{ $report->Judul }}"
+                                                    alt="{{ $reportJudul }}"
                                                     class="w-full h-full object-cover">
                                             </div>
                                         @else
@@ -445,7 +449,7 @@
                                                     </div>
                                                     <div
                                                         class="text-base font-sans font-extrabold tracking-tight text-white leading-tight px-1">
-                                                        {{ $report->Judul }}
+                                                        {{ $reportJudul }}
                                                     </div>
                                                     <div class="w-8 h-0.5 {{ $palette['divider'] }} mx-auto my-2 rounded">
                                                     </div>
@@ -479,10 +483,10 @@
 
                                         <div>
                                             <h3 class="text-lg md:text-xl font-bold text-slate-900">
-                                                {{ $report->Judul }}
+                                                {{ $reportJudul }}
                                             </h3>
                                             <p class="text-xs md:text-sm text-slate-600 mt-3 leading-relaxed">
-                                                {{ $report->Deskripsi }}
+                                                {{ $reportDeskripsi }}
                                             </p>
                                         </div>
 
@@ -510,7 +514,7 @@
                                         </div>
 
                                         <div class="pt-2 flex flex-wrap items-center gap-3">
-                                            <a href="{{ route('laporan.download', $report->id) }}"
+                                            <a href="{{ route('laporan.download', ['id' => $report->id, 'lang' => $currentLocale]) }}"
                                                 class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0099ff] hover:bg-[#0080d6] text-white text-xs md:text-sm font-semibold rounded-xl shadow-sm shadow-[#0099ff]/30 transition-all">
                                                 <i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
                                                 {{ __('Download Report (PDF)') }}
@@ -663,7 +667,8 @@
                                                             Q{{ $qNum }}
                                                         </div>
                                                         @php
-                                                            $badgeText = !empty($report->LabelStatus) ? $report->LabelStatus : $meta['badge'];
+                                                            $labelStatusText = $report->getDisplayLabelStatus($currentLocale);
+                                                            $badgeText = !empty($labelStatusText) ? $labelStatusText : $meta['badge'];
                                                             $badgeLower = strtolower($badgeText);
                                                             $badgeColor = str_contains($badgeLower, 'audit') && !str_contains($badgeLower, 'unaudit')
                                                                 ? 'bg-emerald-100 text-emerald-800'
@@ -682,10 +687,10 @@
                                                     <p class="text-xs text-slate-500 mb-3">
                                                         {{ __('As of') }} {{ $meta['endDate'] }} {{ $year }}
                                                     </p>
-                                                    @if ($report->Deskripsi)
+                                                    @if ($report->getDisplayDeskripsi($currentLocale))
                                                         <p
                                                             class="text-[11px] text-slate-600 leading-relaxed line-clamp-2 mb-3">
-                                                            {{ $report->Deskripsi }}
+                                                            {{ $report->getDisplayDeskripsi($currentLocale) }}
                                                         </p>
                                                     @endif
                                                 </div>
@@ -696,7 +701,7 @@
                                                         <span
                                                             class="text-emerald-600 font-semibold">{{ __('Available') }}</span>
                                                     </div>
-                                                    <a href="{{ route('laporan.download', $report->id) }}"
+                                                    <a href="{{ route('laporan.download', ['id' => $report->id, 'lang' => $currentLocale]) }}"
                                                         class="w-full flex items-center justify-center gap-1.5 py-2 bg-white hover:bg-[#0080d6] text-[#0051D5] hover:text-white text-xs font-semibold rounded-xl shadow-xs transition-all">
                                                         <i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
                                                         {{ __('gcg.download_pdf') }}

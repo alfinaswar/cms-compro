@@ -111,12 +111,21 @@
                                             @if($isQuarterly && $item->LabelStatus)
                                                 <span class="badge badge-info ml-1">{{ $item->LabelStatus }}</span>
                                             @endif
+                                            @if($item->JudulEn)
+                                                <br><small class="text-primary">EN: {{ $item->JudulEn }}</small>
+                                            @endif
                                             @if($item->Deskripsi)
                                                 <br><small class="text-muted">{{ Str::limit($item->Deskripsi, 60) }}</small>
                                             @endif
                                         </td>
                                         <td class="text-center">{{ $itemYear ?: '-' }}</td>
-                                        <td class="text-center"><span class="badge badge-secondary">{{ $item->Bahasa }}</span></td>
+                                        <td class="text-center">
+                                            @if($item->Bahasa === 'BOTH' || $item->JudulEn)
+                                                <span class="badge badge-primary">ID / EN</span>
+                                            @else
+                                                <span class="badge badge-secondary">{{ $item->Bahasa ?: 'ID' }}</span>
+                                            @endif
+                                        </td>
                                         <td class="text-center"><small>{{ $item->FileSize }} MB</small></td>
                                         <td class="text-center"><i class="fa fa-download text-muted"></i> {{ $item->JumlahDownload }}</td>
                                         <td class="text-center">
@@ -132,10 +141,13 @@
                                                     <button class="btn btn-warning btn-edit-detail"
                                                             data-id="{{ $item->id }}"
                                                             data-judul="{{ $item->Judul }}"
+                                                            data-judul-en="{{ $item->JudulEn }}"
                                                             data-deskripsi="{{ $item->Deskripsi }}"
+                                                            data-deskripsi-en="{{ $item->DeskripsiEn }}"
                                                             data-tahun="{{ $item->TahunPeriode ? $item->TahunPeriode->format('Y-m-d') : '' }}"
-                                                            data-bahasa="{{ $item->Bahasa }}"
+                                                            data-bahasa="{{ $item->Bahasa ?: 'BOTH' }}"
                                                             data-label="{{ $item->LabelStatus }}"
+                                                            data-label-en="{{ $item->LabelStatusEn }}"
                                                             data-urutan="{{ $item->Urutan }}"
                                                             data-status="{{ $item->Status }}"
                                                             data-cover="{{ $item->PathCover ? asset('storage/' . $item->PathCover) : '' }}"
@@ -178,29 +190,42 @@
                         <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
                     </div>
                     <div class="modal-body">
-                        <div class="form-group">
-                            <label>Judul Dokumen <span class="text-danger">*</span></label>
-                            <input type="text" name="Judul" class="form-control" required placeholder="Contoh: Laporan Tahunan 2023">
-                        </div>
-                        <div class="form-group">
-                            <label>Deskripsi</label>
-                            <textarea name="Deskripsi" class="form-control" rows="2"></textarea>
+                        <input type="hidden" name="Bahasa" value="BOTH">
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#add-lang-id" role="tab">Bahasa Indonesia <span class="text-danger">*</span></a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#add-lang-en" role="tab">English</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content mb-3">
+                            <div class="tab-pane fade show active" id="add-lang-id" role="tabpanel">
+                                <div class="form-group">
+                                    <label>Judul Dokumen (ID) <span class="text-danger">*</span></label>
+                                    <input type="text" name="Judul" class="form-control" required placeholder="Contoh: Laporan Tahunan 2023">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label>Deskripsi (ID)</label>
+                                    <textarea name="Deskripsi" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="add-lang-en" role="tabpanel">
+                                <div class="form-group">
+                                    <label>Document Title (EN)</label>
+                                    <input type="text" name="JudulEn" class="form-control" placeholder="Example: Annual Report 2023 (kosongkan untuk fallback ID)">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label>Description (EN)</label>
+                                    <textarea name="DeskripsiEn" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
                                 <div class="form-group">
                                     <label>Tahun Periode <span class="text-danger">*</span></label>
                                     <input type="date" name="TahunPeriode" class="form-control" required>
-                                </div>
-                            </div>
-                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
-                                <div class="form-group">
-                                    <label>Bahasa <span class="text-danger">*</span></label>
-                                    <select name="Bahasa" class="form-control" required>
-                                        <option value="ID">Indonesia</option>
-                                        <option value="EN">English</option>
-                                    </select>
-                                    <small class="text-muted">Unggah 1 dokumen per bahasa (ID &amp; EN terpisah).</small>
                                 </div>
                             </div>
                             @if ($isProspektus)
@@ -213,13 +238,22 @@
                                     </div>
                                 </div>
                             @endif
+                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select name="Status" class="form-control">
+                                        <option value="Aktif">Aktif</option>
+                                        <option value="Nonaktif">Nonaktif</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="{{ $isAnnual ? 'col-md-6' : 'col-12' }}">
                                 <div class="form-group">
-                                    <label>Upload File <span class="text-danger">*</span></label>
+                                    <label>Upload File (1x untuk ID &amp; EN) <span class="text-danger">*</span></label>
                                     <input type="file" name="PathFile" class="form-control" accept=".pdf,.xlsx,.xls,.doc,.docx" required>
-                                    <small class="text-muted">PDF, Excel, Word. Maksimal 10MB.</small>
+                                    <small class="text-muted">PDF, Excel, Word. Maksimal 10MB. Nama file unduhan otomatis mengikuti judul ID/EN.</small>
                                 </div>
                             </div>
                             @if($isAnnual)
@@ -232,20 +266,24 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="form-group">
-                            <label>Status</label>
-                            <select name="Status" class="form-control">
-                                <option value="Aktif">Aktif</option>
-                                <option value="Nonaktif">Nonaktif</option>
-                            </select>
-                        </div>
                         @if($isQuarterly)
-                            <div class="form-group">
-                                <label>Label Status Laporan (Audit / Review / dlsb)</label>
-                                <input type="text" name="LabelStatus" class="form-control" list="labelStatusOptions"
-                                       placeholder="Contoh: Audit, Review, Unaudited">
-                                <small class="text-muted">Tampil sebagai badge pada kartu laporan triwulanan (kosongkan untuk default).</small>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-0">
+                                        <label>Label Status (ID)</label>
+                                        <input type="text" name="LabelStatus" class="form-control" list="labelStatusOptions"
+                                               placeholder="Contoh: Audit, Review, Unaudited">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-0">
+                                        <label>Label Status (EN)</label>
+                                        <input type="text" name="LabelStatusEn" class="form-control" list="labelStatusOptions"
+                                               placeholder="Example: Audited, Reviewed, Unaudited">
+                                    </div>
+                                </div>
                             </div>
+                            <small class="text-muted d-block mt-1">Tampil sebagai badge pada kartu laporan triwulanan (kosongkan untuk default).</small>
                         @endif
                     </div>
                     <div class="modal-footer">
@@ -269,29 +307,42 @@
                         <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
                     </div>
                     <div class="modal-body">
-                        <div class="form-group">
-                            <label>Judul Dokumen <span class="text-danger">*</span></label>
-                            <input type="text" name="Judul" id="edit_Judul" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Deskripsi</label>
-                            <textarea name="Deskripsi" id="edit_Deskripsi" class="form-control" rows="2"></textarea>
+                        <input type="hidden" name="Bahasa" id="edit_Bahasa" value="BOTH">
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#edit-lang-id" role="tab">Bahasa Indonesia <span class="text-danger">*</span></a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#edit-lang-en" role="tab">English</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content mb-3">
+                            <div class="tab-pane fade show active" id="edit-lang-id" role="tabpanel">
+                                <div class="form-group">
+                                    <label>Judul Dokumen (ID) <span class="text-danger">*</span></label>
+                                    <input type="text" name="Judul" id="edit_Judul" class="form-control" required>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label>Deskripsi (ID)</label>
+                                    <textarea name="Deskripsi" id="edit_Deskripsi" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="edit-lang-en" role="tabpanel">
+                                <div class="form-group">
+                                    <label>Document Title (EN)</label>
+                                    <input type="text" name="JudulEn" id="edit_JudulEn" class="form-control" placeholder="Kosongkan untuk fallback ID">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label>Description (EN)</label>
+                                    <textarea name="DeskripsiEn" id="edit_DeskripsiEn" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
                                 <div class="form-group">
                                     <label>Tahun Periode <span class="text-danger">*</span></label>
                                     <input type="date" name="TahunPeriode" id="edit_TahunPeriode" class="form-control" required>
-                                </div>
-                            </div>
-                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
-                                <div class="form-group">
-                                    <label>Bahasa <span class="text-danger">*</span></label>
-                                    <select name="Bahasa" id="edit_Bahasa" class="form-control" required>
-                                        <option value="ID">Indonesia</option>
-                                        <option value="EN">English</option>
-                                    </select>
-                                    <small class="text-muted">Unggah 1 dokumen per bahasa (ID &amp; EN terpisah).</small>
                                 </div>
                             </div>
                             @if ($isProspektus)
@@ -304,13 +355,22 @@
                                     </div>
                                 </div>
                             @endif
+                            <div class="{{ $isProspektus ? 'col-md-6' : 'col-md-4' }}">
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select name="Status" id="edit_Status" class="form-control">
+                                        <option value="Aktif">Aktif</option>
+                                        <option value="Nonaktif">Nonaktif</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="{{ $isAnnual ? 'col-md-6' : 'col-12' }}">
                                 <div class="form-group">
-                                    <label>Ganti File (Opsional)</label>
+                                    <label>Ganti File (Opsional, 1x untuk ID &amp; EN)</label>
                                     <input type="file" name="PathFile" class="form-control" accept=".pdf,.xlsx,.xls,.doc,.docx">
-                                    <small class="text-muted">Kosongkan jika tidak ingin mengganti file.</small>
+                                    <small class="text-muted">Kosongkan jika tidak ingin mengganti file. Nama file unduhan otomatis mengikuti judul ID/EN.</small>
                                 </div>
                             </div>
                             @if($isAnnual)
@@ -323,20 +383,24 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="form-group">
-                            <label>Status</label>
-                            <select name="Status" id="edit_Status" class="form-control">
-                                <option value="Aktif">Aktif</option>
-                                <option value="Nonaktif">Nonaktif</option>
-                            </select>
-                        </div>
                         @if($isQuarterly)
-                            <div class="form-group">
-                                <label>Label Status Laporan (Audit / Review / dlsb)</label>
-                                <input type="text" name="LabelStatus" id="edit_LabelStatus" class="form-control" list="labelStatusOptions"
-                                       placeholder="Contoh: Audit, Review, Unaudited">
-                                <small class="text-muted">Tampil sebagai badge pada kartu laporan triwulanan (kosongkan untuk default).</small>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-0">
+                                        <label>Label Status (ID)</label>
+                                        <input type="text" name="LabelStatus" id="edit_LabelStatus" class="form-control" list="labelStatusOptions"
+                                               placeholder="Contoh: Audit, Review, Unaudited">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-0">
+                                        <label>Label Status (EN)</label>
+                                        <input type="text" name="LabelStatusEn" id="edit_LabelStatusEn" class="form-control" list="labelStatusOptions"
+                                               placeholder="Example: Audited, Reviewed, Unaudited">
+                                    </div>
+                                </div>
                             </div>
+                            <small class="text-muted d-block mt-1">Tampil sebagai badge pada kartu laporan triwulanan (kosongkan untuk default).</small>
                         @endif
                     </div>
                     <div class="modal-footer">
@@ -416,11 +480,14 @@
                 var btn = $(this);
                 $('#edit_detail_id').val(btn.data('id'));
                 $('#edit_Judul').val(btn.data('judul'));
+                $('#edit_JudulEn').val(btn.data('judul-en') || '');
                 $('#edit_Deskripsi').val(btn.data('deskripsi') || '');
+                $('#edit_DeskripsiEn').val(btn.data('deskripsi-en') || '');
                 $('#edit_TahunPeriode').val(btn.data('tahun'));
-                $('#edit_Bahasa').val(btn.data('bahasa'));
+                $('#edit_Bahasa').val(btn.data('bahasa') || 'BOTH');
                 if ($('#edit_LabelStatus').length) {
                     $('#edit_LabelStatus').val(btn.data('label') || '');
+                    $('#edit_LabelStatusEn').val(btn.data('label-en') || '');
                 }
                 $('#edit_Urutan').val(btn.data('urutan'));
                 $('#edit_Status').val(btn.data('status'));

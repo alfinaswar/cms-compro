@@ -302,6 +302,8 @@ class HalamanSolusiController extends Controller
             'Sec3SubJudul', 'Sec3Judul', 'Sec3Deskripsi',
             // Header FAQ
             'FaqSubJudul', 'FaqJudul', 'FaqDeskripsi',
+            // SEO
+            'SEOTitle', 'SEODescription',
         ];
         $longTextFields = ['Deskripsi', 'Konten', 'Sec1Deskripsi', 'Sec2Deskripsi', 'Sec3Deskripsi', 'FaqDeskripsi'];
 
@@ -324,6 +326,10 @@ class HalamanSolusiController extends Controller
                 // Judul versi Indonesia wajib diisi
                 if ($locale === 'id' && $field === 'Judul') {
                     $rule = 'required|string|max:255';
+                } elseif ($field === 'SEOTitle') {
+                    $rule = 'nullable|string|max:70';
+                } elseif ($field === 'SEODescription') {
+                    $rule = 'nullable|string|max:255';
                 }
                 $rules["translations.$locale.$field"] = $rule;
             }
@@ -369,6 +375,7 @@ class HalamanSolusiController extends Controller
             'Sec2SubJudul', 'Sec2Judul', 'Sec2Deskripsi',
             'Sec3SubJudul', 'Sec3Judul', 'Sec3Deskripsi',
             'FaqSubJudul', 'FaqJudul', 'FaqDeskripsi',
+            'SEOTitle', 'SEODescription',
         ] as $field) {
             $subpage->$field = $idTrans[$field] ?? null;
         }

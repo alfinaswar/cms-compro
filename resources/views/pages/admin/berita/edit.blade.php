@@ -514,6 +514,16 @@
                 $('#counterDesc').text($(this).val().length + '/160');
             });
 
+            // Sinkronkan isi Summernote ID & EN (termasuk jika sedang dalam mode CodeView / tab tersembunyi) sebelum submit
+            $('#formBerita').on('submit', function() {
+                if ($('#summernote').next('.note-editor').length) {
+                    $('#summernote').val($('#summernote').summernote('code'));
+                }
+                if ($('#summernoteEN').next('.note-editor').length) {
+                    $('#summernoteEN').val($('#summernoteEN').summernote('code'));
+                }
+            });
+
             // Button Action (Draf/Publish)
             $('button[name="action"]').on('click', function() {
                 var action = $(this).val();

@@ -400,6 +400,39 @@
                         </div>
 
                     </div>
+
+                    {{-- SEO Settings (ID & EN) --}}
+                    <div class="border-top pt-4 mt-4">
+                        <h5 class="font-weight-bold mb-3"><i class="fas fa-search mr-1 text-primary"></i> SEO Settings</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><strong>SEO Title (ID)</strong></label>
+                                    <input type="text" name="translations[id][SEOTitle]" class="form-control" maxlength="70"
+                                        value="{{ old('translations.id.SEOTitle', $tv($subpage, 'id', 'SEOTitle')) }}"
+                                        placeholder="Kosongkan untuk pakai Judul">
+                                </div>
+                                <div class="form-group mb-md-0">
+                                    <label><strong>Meta Description (ID)</strong></label>
+                                    <textarea name="translations[id][SEODescription]" class="form-control" rows="2" maxlength="255"
+                                        placeholder="Kosongkan untuk pakai Deskripsi">{{ old('translations.id.SEODescription', $tv($subpage, 'id', 'SEODescription')) }}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><strong>SEO Title (EN)</strong></label>
+                                    <input type="text" name="translations[en][SEOTitle]" class="form-control" maxlength="70"
+                                        value="{{ old('translations.en.SEOTitle', $tv($subpage, 'en', 'SEOTitle')) }}"
+                                        placeholder="Leave blank to use English Title">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label><strong>Meta Description (EN)</strong></label>
+                                    <textarea name="translations[en][SEODescription]" class="form-control" rows="2" maxlength="255"
+                                        placeholder="Leave blank to use Description">{{ old('translations.en.SEODescription', $tv($subpage, 'en', 'SEODescription')) }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="card-footer text-right">
                     <a href="{{ route('halaman-solusi.index') }}" class="btn btn-secondary mr-2">
