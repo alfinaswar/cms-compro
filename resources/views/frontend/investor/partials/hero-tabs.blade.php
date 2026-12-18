@@ -70,24 +70,37 @@
 <!-- 4 TABS NAVIGATION BAR (STICKY) -->
 <!-- ========================================== -->
 <div class="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm sticky top-20 z-40">
-    <div class="flex items-center justify-center container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center overflow-x-auto py-3 no-scrollbar space-x-2">
+    <div class="relative container mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="investor-tabs-scroll" class="flex items-center justify-start md:justify-center overflow-x-auto py-3 no-scrollbar space-x-2 pr-8 md:pr-0">
             <a href="{{ \App\Services\LocalizedUrlService::route('frontend.laporan-keuangan', [], $currentLocale) }}"
-                class="px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'laporan-keuangan' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
+                @if (($activeTab ?? '') === 'laporan-keuangan') data-active-tab @endif
+                class="flex-shrink-0 px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'laporan-keuangan' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
                 {{ __('investor.tab_financial_report') }}
             </a>
             <a href="{{ \App\Services\LocalizedUrlService::route('frontend.investor.informasi-finansial', [], $currentLocale) }}"
-                class="px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'informasi-finansial' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
+                @if (($activeTab ?? '') === 'informasi-finansial') data-active-tab @endif
+                class="flex-shrink-0 px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'informasi-finansial' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
                 {{ __('investor.tab_financial_info') }}
             </a>
             <a href="{{ \App\Services\LocalizedUrlService::route('frontend.investor.tata-kelola', [], $currentLocale) }}"
-                class="px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'tata-kelola' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
+                @if (($activeTab ?? '') === 'tata-kelola') data-active-tab @endif
+                class="flex-shrink-0 px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'tata-kelola' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
                 {{ __('investor.tab_governance') }}
             </a>
             <a href="{{ \App\Services\LocalizedUrlService::route('frontend.investor.informasi-lainnya', [], $currentLocale) }}"
-                class="px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'informasi-lainnya' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
+                @if (($activeTab ?? '') === 'informasi-lainnya') data-active-tab @endif
+                class="flex-shrink-0 px-5 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all duration-200 {{ ($activeTab ?? '') === 'informasi-lainnya' ? 'bg-[#0099ff] text-white shadow-sm' : 'text-[#45464d] hover:bg-slate-100 hover:text-slate-900' }}">
                 {{ __('investor.tab_other_info') }}
             </a>
         </div>
+        <div class="md:hidden pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white via-white/80 to-transparent"></div>
     </div>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var active = document.querySelector('#investor-tabs-scroll [data-active-tab]');
+        if (active && typeof active.scrollIntoView === 'function') {
+            active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+        }
+    });
+</script>

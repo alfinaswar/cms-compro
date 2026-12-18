@@ -312,7 +312,7 @@
                                 <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">
                                     {{ __('Email Us') }}</p>
                                 <a href="mailto:{{ $kantorUtama->AlamatEmail ?? 'info@jasuindo.co.id' }}"
-                                    class="text-base sm:text-lg font-bold text-slate-900 hover:text-green-600 transition-colors block break-all sm:break-words">
+                                    class="text-sm sm:text-lg font-bold text-slate-900 hover:text-green-600 transition-colors block break-words">
                                     {{ $kantorUtama->AlamatEmail ?? 'info@jasuindo.co.id' }}
                                 </a>
                             </div>
@@ -594,8 +594,8 @@
                 <div class="lg:col-span-3">
                     <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 md:p-10">
                         <div class="mb-8">
-                            <div class="flex items-center mb-4">
-                                <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mr-4">
+                            <div class="flex items-start sm:items-center mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 bg-brand-100 rounded-xl flex items-center justify-center mr-4">
                                     <i class="fa-regular fa-paper-plane text-brand-600 text-xl"></i>
                                 </div>
                                 <div>
@@ -938,9 +938,9 @@
                                         @endif
                                         @if ($cabang->AlamatEmail)
                                             <a href="mailto:{{ $cabang->AlamatEmail }}"
-                                                class="flex items-center gap-1.5 hover:text-brand-600 truncate max-w-[140px]">
-                                                <i class="fa-solid fa-envelope text-[10px]"></i>
-                                                <span class="truncate">{{ $cabang->AlamatEmail }}</span>
+                                                class="flex items-center gap-1.5 hover:text-brand-600 min-w-0">
+                                                <i class="fa-solid fa-envelope text-[10px] flex-shrink-0"></i>
+                                                <span class="break-all sm:break-words">{{ $cabang->AlamatEmail }}</span>
                                             </a>
                                         @endif
                                     </div>

@@ -167,7 +167,7 @@
                                 <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
                             </div>
                             <input type="text" name="search" value="{{ request('search') }}"
-                                placeholder="{{ __('Search position, description, or keyword...') }}"
+                                placeholder="{{ ($locale ?? 'id') === 'en' ? 'Search position...' : 'Cari posisi...' }}"
                                 class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
                         </div>
 
@@ -287,10 +287,13 @@
                             <div class="flex-shrink-0">
                                 <div
                                     class="w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl flex items-center justify-center shadow-lg">
-                                    <img src="{{ asset('assets/img/career/career-logo.jpg') }}"
-                                        alt="{{ $trans->Posisi ?? 'Job' }}"
-                                        class="w-12 h-12 object-contain rounded-lg bg-white p-1"
-                                        onerror="this.outerHTML='<i class=\'fa-solid fa-building text-white text-2xl\'></i>'">
+                                    @if (!empty($websiteSettings?->PathLogo) && \Illuminate\Support\Facades\Storage::disk('public')->exists($websiteSettings->PathLogo))
+                                        <img src="{{ asset('storage/' . $websiteSettings->PathLogo) }}"
+                                            alt="{{ $websiteSettings->NamaPerusahaan ?? 'Jasuindo' }}"
+                                            class="w-12 h-12 object-contain rounded-lg bg-white p-1">
+                                    @else
+                                        <i class="fa-solid fa-building text-white text-2xl"></i>
+                                    @endif
                                 </div>
                             </div>
 
@@ -336,7 +339,7 @@
 
                         <!-- Right Side: Deadline & CTA -->
                         <div
-                            class="flex flex-col sm:flex-row lg:flex-col lg:items-end gap-4 lg:border-l lg:border-slate-200 lg:pl-6">
+                            class="flex flex-col sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-end lg:justify-center gap-4 lg:border-l lg:border-slate-200 lg:pl-6">
                             <!-- Deadline Info -->
                             <div class="text-left lg:text-right">
                                 <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">

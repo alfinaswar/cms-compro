@@ -781,14 +781,14 @@
                             </div>
 
                             {{-- Action Buttons: Download Excel & Download PDF --}}
-                            <div class="flex items-center gap-2.5 self-start sm:self-auto">
+                            <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto flex-shrink-0">
                                 <button type="button" onclick="downloadFinancialExcel()"
-                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-all">
+                                    class="inline-flex items-center whitespace-nowrap gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-all">
                                     <i class="fa-solid fa-file-excel text-xs"></i>
                                     Download Excel
                                 </button>
                                 <button type="button" onclick="downloadFinancialPdf()"
-                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0099ff] hover:bg-[#0080d6] text-white rounded-xl text-xs font-semibold shadow-xs transition-all">
+                                    class="inline-flex items-center whitespace-nowrap gap-1.5 px-3.5 py-2 bg-[#0099ff] hover:bg-[#0080d6] text-white rounded-xl text-xs font-semibold shadow-xs transition-all">
                                     <i class="fa-solid fa-file-pdf text-xs"></i>
                                     Download PDF
                                 </button>
@@ -884,13 +884,17 @@
                         </div>
 
                         {{-- 2. TABEL LENGKAP TAHUNAN (GABUNG DALAM 1 CONTAINER) --}}
+                        <p class="text-[11px] text-slate-400 text-right mb-1.5 md:hidden">
+                            <i class="fa-solid fa-arrows-left-right mr-1"></i>
+                            {{ $currentLocale === 'en' ? 'Swipe horizontally to view all columns' : 'Geser ke samping untuk melihat semua kolom' }}
+                        </p>
                         <div id="financialTableView" class="overflow-hidden rounded-2xl border border-slate-200">
                             <div class="overflow-x-auto table-scrollbar">
                                 <table id="financialDataTable"
                                     class="w-full text-left text-xs text-slate-700 divide-y divide-slate-200">
                                     <thead class="bg-slate-100 text-slate-800 font-bold tracking-wider">
                                         <tr>
-                                            <th class="py-3 px-4 min-w-[240px]">
+                                            <th class="py-3 px-4 min-w-[170px] sm:min-w-[240px]">
                                                 {{ $currentLocale === 'en' ? 'Financial Metrics' : 'Pos Keuangan' }}
                                             </th>
                                             @foreach ($financialYears as $yr)

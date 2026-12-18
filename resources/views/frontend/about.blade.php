@@ -303,7 +303,7 @@
                 </nav>
 
                 @if ($heroDetails->count())
-                    <div class="flex flex-wrap justify-center gap-4 text-left mt-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left mt-10">
                         @foreach ($heroDetails as $stat)
                             @php
                                 $rawSubJudul = trim((string) ($tr($stat, 'SubJudul') ?? ''));
@@ -324,7 +324,7 @@
                                 }
                             @endphp
                             <div
-                                class="w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(25%-0.75rem)] max-w-xs flex-1 min-w-[200px] bg-white/95 backdrop-blur-sm border border-white/20 rounded-lg px-5 py-4 shadow-lg shadow-brand-950/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                                class="w-full bg-white/95 backdrop-blur-sm border border-white/20 rounded-lg px-5 py-4 shadow-lg shadow-brand-950/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">
                                 @if ($statLabel !== '')
                                     <p class="mono-label text-[10px] font-bold text-blue-600 uppercase mb-2">
                                         {{ $statLabel }}
@@ -349,8 +349,8 @@
     <!-- 2. TAB NAVIGATION (Simple Centered Pills) -->
     <!-- ========================================== -->
     <section class="bg-slate-50 border-b border-slate-200 sticky top-20 z-40">
-        <div class="container mx-auto px-6">
-            <div class="flex justify-start lg:justify-center py-4 overflow-x-auto scrollbar-hide">
+        <div class="relative container mx-auto px-6">
+            <div class="flex justify-start lg:justify-center py-4 overflow-x-auto scrollbar-hide pr-8 lg:pr-0">
                 <div class="flex items-center gap-1 md:gap-4 min-w-max lg:mx-auto">
                     @foreach ($tabs as $i => $tab)
                         <a href="{{ $tab['href'] }}" data-tab-link data-target="{{ ltrim($tab['href'], '#') }}"
@@ -360,6 +360,7 @@
                     @endforeach
                 </div>
             </div>
+            <div class="lg:hidden pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-slate-50 via-slate-50/80 to-transparent"></div>
         </div>
     </section>
 
@@ -406,13 +407,13 @@
                             </div>
                         </div>
 
-                        <div class="bg-white px-5 py-3 flex items-center justify-between gap-3">
+                        <div class="bg-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
                             <span class="flex items-center gap-2 text-sm text-slate-600 font-medium">
-                                <i class="fa-regular fa-file-pdf text-blue-600"></i>
+                                <i class="fa-regular fa-file-pdf text-blue-600 flex-shrink-0"></i>
                                 {{ $en ? 'Download Company Profile' : 'Download Profil Perusahaan' }}
                             </span>
                             <button type="button" onclick="openDownloadModal()"
-                                class="inline-flex items-center px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer">
+                                class="inline-flex items-center whitespace-nowrap px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer">
                                 {{ $en ? 'Download Profile' : 'Unduh Profil' }} <i class="fa-solid fa-download ml-2"></i>
                             </button>
                         </div>
@@ -760,7 +761,7 @@
 
                 {{-- Gambar Icon Shield Lock PNG --}}
                 <div
-                    class="relative z-10 flex-shrink-0 flex items-center justify-center w-52 h-52 md:w-60 md:h-60 lg:w-64 lg:h-64">
+                    class="relative z-10 flex-shrink-0 flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 lg:w-64 lg:h-64">
                     <img src="{{ asset('assets/dist/icon/icon-cta.png') }}" alt="Security Credential"
                         class="w-full h-full object-contain drop-shadow-sm select-none pointer-events-none">
                 </div>

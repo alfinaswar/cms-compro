@@ -367,6 +367,23 @@
         .prose th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
         .prose img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1rem 0; }
 
+        /* Subtle visible horizontal scrollbar for data tables */
+        .table-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 #f1f5f9;
+        }
+        .table-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .table-scrollbar::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+
         /* Headline & Sub-headline Line-Height: 1.4em */
         h1,
         h2,
@@ -1239,7 +1256,7 @@
 
             <!-- Bottom Footer -->
             <div class="border-t border-slate-800 mt-12 pt-8">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-4">
                     <p class="text-slate-500 text-xs">
                         @if (!empty($websiteSettings?->TeksCopyright))
                             {{ $websiteSettings->TeksCopyright }}
@@ -1249,7 +1266,7 @@
                             {{ __('All rights reserved') }}
                         @endif
                     </p>
-                    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">
+                    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs whitespace-nowrap">
                         @php
                             $termsUrl = !empty($websiteSettings?->TautanSyaratKetentuan)
                                 ? $websiteSettings->TautanSyaratKetentuan

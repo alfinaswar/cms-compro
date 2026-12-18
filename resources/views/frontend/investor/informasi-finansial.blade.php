@@ -277,15 +277,19 @@
                             </div>
                         </div>
 
+                        <p class="text-[11px] text-slate-400 text-right mb-1.5 md:hidden">
+                            <i class="fa-solid fa-arrows-left-right mr-1"></i>
+                            {{ $cLocale === 'en' ? 'Swipe horizontally to view all columns' : 'Geser ke samping untuk melihat semua kolom' }}
+                        </p>
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                            <div class="overflow-x-auto">
+                            <div class="overflow-x-auto table-scrollbar">
                                 <table id="ownership-table" class="w-full text-xs text-left">
                                     <thead
                                         class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
                                         <tr>
-                                            <th class="py-3.5 px-6">{{ __('investor.th_shareholder') }}</th>
-                                            <th class="py-3.5 px-6 text-right">{{ __('investor.th_shares') }}</th>
-                                            <th class="py-3.5 px-6 text-right">{{ __('investor.th_ownership') }}</th>
+                                            <th class="py-3 px-3 sm:py-3.5 sm:px-6">{{ __('investor.th_shareholder') }}</th>
+                                            <th class="py-3 px-3 sm:py-3.5 sm:px-6 text-right">{{ __('investor.th_shares') }}</th>
+                                            <th class="py-3 px-3 sm:py-3.5 sm:px-6 text-right whitespace-nowrap">{{ __('investor.th_ownership') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-100">
@@ -543,8 +547,12 @@
                         </div>
 
                         <!-- TABEL ENTITAS ANAK PERUSAHAAN (SORTABLE) -->
+                        <p class="text-[11px] text-slate-400 text-right mb-1.5 lg:hidden">
+                            <i class="fa-solid fa-arrows-left-right mr-1"></i>
+                            {{ $cLocale === 'en' ? 'Swipe horizontally to view all columns' : 'Geser ke samping untuk melihat semua kolom' }}
+                        </p>
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                            <div class="overflow-x-auto">
+                            <div class="overflow-x-auto table-scrollbar">
                                 <table id="entitas-table" class="w-full text-xs text-left">
                                     <thead class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider text-[11px]">
                                         <tr>
