@@ -313,9 +313,9 @@
     <!-- ========================================== -->
     <!-- 4. EMPAT PILAR LAYANAN (Solutions) -->
     <!-- ========================================== -->
-    <section id="solusi" class="py-20 bg-slate-50 p-[40px]">
+    <section id="solusi" class="py-12 md:py-20 md:px-[40px] bg-slate-50">
         <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-end mb-[80px]">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-end mb-10 md:mb-[80px]">
                 <div>
                     <span
                         class="text-xs font-bold text-brand-600 uppercase tracking-widest">{{ __('Our Services') }}</span>
@@ -519,7 +519,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-[40px]">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-4 md:p-[40px]">
                 @foreach ($Why as $item)
                     @php
                         $trans = $item->translate($locale);
@@ -548,7 +548,7 @@
             </div>
 
             {{-- Gabung kapabilitas ke dalam Mengapa Memilih Kami --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-[40px] pt-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:px-[40px] pt-4">
                 @foreach ($capabilities as $c)
                     <div
                         class="bg-white border border-slate-200 rounded-xl p-7 hover:shadow-lg hover:border-brand-300 transition-all duration-300">
