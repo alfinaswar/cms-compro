@@ -32,6 +32,11 @@ class HomepageRevisionTest extends TestCase
         $resId->assertStatus(200);
         $resId->assertSee('Pendekatan Unik & Agil');
         $resId->assertSee('R&D Berkelas Dunia Bersama Mitra Global');
+        $resId->assertSee('Paspor & Dokumen Perjalanan');
+        $resId->assertSee('Cek, Bilyet Giro & Passbook');
+        $resId->assertSee('Materai Pajak');
+        $resId->assertSee('Promo Plus');
+        $resId->assertDontSee('ICAO Doc 9303');
 
         $resEn = $this->get('/en/');
         $resEn->assertStatus(200);
@@ -39,6 +44,11 @@ class HomepageRevisionTest extends TestCase
         $resEn->assertDontSee('Physical Security Products');
         $resEn->assertSee('Unique & Agile Approach');
         $resEn->assertSee('World-Class R&D with Global Partners');
+        $resEn->assertSee('Passports');
+        $resEn->assertSee('Banking Cards');
+        $resEn->assertSee('Tax Stamps');
+        $resEn->assertSee('Game Plus');
+        $resEn->assertDontSee('ICAO Doc 9303');
     }
 
     public function test_why_choose_us_supports_kapabilitas_crud_and_index_badge(): void

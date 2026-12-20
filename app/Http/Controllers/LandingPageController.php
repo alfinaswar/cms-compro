@@ -27,7 +27,7 @@ class LandingPageController extends Controller
         // dd($heroSliders);
         $websiteSettings = PengaturanWebsite::first();
         $KeyFigures = KeyFigures::get();
-        $Solution = HalamanSolusi::get();
+        $Solution = HalamanSolusi::with(['translations', 'details.translations'])->get();
         $Why = WhyChooseUs::with('translations')
             ->where('Status', 1)
             ->where(function ($q) {

@@ -334,7 +334,7 @@
                         $trans = $solusi->translate($locale);
                         $sJudul = $trans->Judul ?: $solusi->Judul;
                         $sDeskripsi = $trans->DeskripsiSingkat ?: $solusi->DeskripsiSingkat;
-                        $poin = !empty($solusi->PoinUtama) ? array_filter(explode("\n", $solusi->PoinUtama)) : [];
+                        $subSolusi = $solusi->details->filter(fn ($d) => filled($d->t('Judul', $locale)));
                     @endphp
                     <div
                         class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col">
@@ -351,53 +351,19 @@
                             <h3 class="text-xl font-bold text-slate-900 mb-3">{{ $sJudul }}</h3>
                             <p class="text-sm text-slate-600 leading-relaxed mb-[40px]">{{ $sDeskripsi }}</p>
 
-                            <ul class="space-y-3 mb-[60px]">
-                                <!-- Item 1 -->
-                                <li class="flex items-start gap-3">
-                                    <svg class="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-slate-700 text-sm font-semibold leading-snug">
-                                        {{ __('E–Passport & Polycarbonate Data Pages: Standar ICAO Doc 9303.') }}
-                                    </span>
-                                </li>
-
-                                <!-- Item 2 -->
-                                <li class="flex items-start gap-3">
-                                    <svg class="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-slate-700 text-sm font-semibold leading-snug">
-                                        {{ __('Smart ID Card: KTP–el, Kartu Pegawai, Kredensial Terenkripsi.') }}
-                                    </span>
-                                </li>
-
-                                <!-- Item 3 -->
-                                <li class="flex items-start gap-3">
-                                    <svg class="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 10-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-slate-700 text-sm font-semibold leading-snug">
-                                        {{ __('Dokumen Vital: Ijazah Nasional SIVIL & PIN, Sertifikat Tanah Resmi.') }}
-                                    </span>
-                                </li>
-                            </ul>
-
-                            @if (count($poin) > 0)
-                                <ul class="space-y-2 mb-5">
-                                    @foreach ($poin as $p)
-                                        <li class="flex items-start text-sm text-slate-700">
-                                            <i
-                                                class="fa-solid fa-circle-check text-brand-500 mr-2 mt-0.5"></i>{{ trim($p) }}
+                            @if ($subSolusi->isNotEmpty())
+                                <ul class="space-y-3 mb-[60px]">
+                                    @foreach ($subSolusi as $sub)
+                                        <li class="flex items-start gap-3">
+                                            <svg class="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            <span class="text-slate-700 text-sm font-semibold leading-snug">
+                                                {{ $sub->t('Judul', $locale) }}
+                                            </span>
                                         </li>
                                     @endforeach
                                 </ul>
