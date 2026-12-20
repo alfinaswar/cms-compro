@@ -284,7 +284,7 @@
                                 </div>
                             </div>
 
-                            <div id="grid-komisaris" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div id="grid-komisaris" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 @foreach ($komisaris as $person)
                                     <div
                                         class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-shadow">
@@ -325,7 +325,7 @@
                                 @endforeach
                             </div>
 
-                            <div id="grid-direksi" class="grid grid-cols-1 md:grid-cols-3 gap-4 hidden">
+                            <div id="grid-direksi" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 hidden">
                                 @foreach ($direksi as $person)
                                     <div
                                         class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-shadow">

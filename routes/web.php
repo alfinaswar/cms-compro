@@ -57,7 +57,7 @@ Route::get('/', function () {
 });
 
 // 2. Auth Routes (di luar group locale)
-Auth::routes();
+Auth::routes(['register' => false]);
 Route::get('/admin/home/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 // Download dokumen laporan keuangan (public, tanpa auth/locale agar counter FE & admin sama)

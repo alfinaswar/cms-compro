@@ -125,6 +125,7 @@
 
                 <!-- Main Content: News List -->
                 <div class="lg:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
                     @forelse($news as $item)
                         @php
                             // Ambil terjemahan sesuai bahasa aktif, fallback ke data utama jika kosong
@@ -138,7 +139,7 @@
                         @endphp
 
                         <article
-                            class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 mb-6 hover:shadow-md transition-shadow">
+                            class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col">
                             <!-- Image -->
                             <!-- ✅ PERBAIKAN 2: Gunakan route('frontend.detail') -->
                             <a href="{{ \App\Services\LocalizedUrlService::route('frontend.detail', ['slug' => $item->Slug], $newsLocale) }}" class="block overflow-hidden">
@@ -183,12 +184,13 @@
                         </article>
                     @empty
                         <!-- Empty State -->
-                        <div class="text-center py-16 bg-white rounded-xl border border-slate-200">
+                        <div class="md:col-span-2 text-center py-16 bg-white rounded-xl border border-slate-200">
                             <i class="fa-regular fa-newspaper text-5xl text-slate-400 mb-4"></i>
                             <h3 class="text-xl font-bold text-slate-900 mb-2">{{ __('No News Yet') }}</h3>
                             <p class="text-slate-600">{{ __('Currently there is no news available.') }}</p>
                         </div>
                     @endforelse
+                    </div>
 
                     <!-- Pagination (Laravel otomatis menangani locale di sini) -->
                     @if ($news->hasPages())

@@ -100,7 +100,7 @@
                     <small class="text-secondary">- atau -</small>
                 </div>
 
-                <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="d-flex {{ Route::has('register') ? 'justify-content-between' : 'justify-content-center' }} align-items-center mt-3">
                     <a href="{{ route('password.request') }}" class="link-secondary small">Lupa Kata Sandi?</a>
                     @if (Route::has('register'))
                         <a href="{{ route('register') }}" class="link-primary small text-decoration-underline">

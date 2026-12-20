@@ -206,7 +206,7 @@
                                         @if ($dispKantorPusat)
                                             <div class="bg-slate-50/70 p-4 sm:p-5 rounded-xl border border-slate-100">
                                                 <span class="font-bold text-slate-900 block mb-2 text-base">
-                                                    {{ $lembaga->Kategori === 'Biro Administrasi Efek (BAE)' ? __('investor.other_address_operational') : __('investor.other_address_hq') }}:
+                                                    {{ rtrim($lembaga->Kategori === 'Biro Administrasi Efek (BAE)' ? __('investor.other_address_operational') : __('investor.other_address_hq'), ':') }}:
                                                 </span>
                                                 <p class="whitespace-pre-line leading-relaxed text-slate-600 text-base">
                                                     {{ $dispKantorPusat }}</p>
@@ -216,7 +216,7 @@
                                         @if ($dispCabang)
                                             <div class="bg-slate-50/70 p-4 sm:p-5 rounded-xl border border-slate-100">
                                                 <span
-                                                    class="font-bold text-slate-900 block mb-2 text-base">{{ __('investor.other_address_branch') }}:</span>
+                                                    class="font-bold text-slate-900 block mb-2 text-base">{{ rtrim(__('investor.other_address_branch'), ':') }}:</span>
                                                 <p class="whitespace-pre-line leading-relaxed text-slate-600 text-base">
                                                     {{ $dispCabang }}</p>
                                             </div>
@@ -256,7 +256,7 @@
                         <!-- FILTER & LIVE SEARCH KETERBUKAAN INFORMASI (TANPA RELOAD) -->
                         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 mb-6" id="form-keterbukaan-search-box">
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                                <div class="sm:col-span-6 relative">
+                                <div class="sm:col-span-5 relative">
                                     <i
                                         class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                                     <input type="text" id="search-keterbukaan" value="{{ request('q') }}"
@@ -281,7 +281,7 @@
                                     </div>
                                 </div>
 
-                                <div class="sm:col-span-3 flex gap-2">
+                                <div class="sm:col-span-4 flex gap-2">
                                     <div class="relative w-full">
                                         <select id="filter-kategori-keterbukaan"
                                             class="w-full pl-3.5 pr-8 py-2 bg-[#EEF4FF] hover:bg-[#e1edff] border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 outline-none focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] appearance-none cursor-pointer transition-colors">
